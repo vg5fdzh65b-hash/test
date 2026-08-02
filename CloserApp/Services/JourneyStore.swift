@@ -1,0 +1,75 @@
+import Foundation
+import Observation
+
+@MainActor
+@Observable
+final class JourneyStore {
+    private enum Keys {
+        static let completions = "journeyCompletions"
+        static let activeStep = "activeJourneyStep"
+        static let reflection = "activeReflection"
+        static let hasSeenWelcome = "hasSeenWelcome"
+    }
+
+    private let defaults: UserDefaults
+
+    var completions: [JourneyCompletion] {
+        didSet { saveCompletions() }
+    }
+    var activeStep: Int {
+        didSet { defaults.set(activeStep, forKey: Keys.activeStep) }
+    }
+    var reflection: String {
+        didSet { defaults.set(reflection, forKey: Keys.reflection) }
+    }
+    var hasSeenWelcome: Bool {
+        didSet { defaults.set(hasSeenWelcome, forKey: Keys.hasSeenWelcome) }
+    }
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        activeStep = defaults.integer(forKey: Keys.activeStep)
+        reflection = defaults.string(forKey: Keys.reflection) ?? ""
+        hasSeenWelcome = defaults.bool(forKey: Keys.hasSeenWelcome)
+
+        if let data = defaults.data(forKey: Keys.completions),
+           let decoded = try? JSONDecoder().decode([JourneyCompletion].self, from: data) {
+            completions = decoded
+        } else {
+            completions = []
+        }
+    }
+
+    var hasCompletedToday: Bool {
+        completions.contains { Calendar.current.isDateInToday($0.completedAt) }
+    }
+
+    func complete(_ journey: Journey) {
+        if !hasCompletedToday {
+            completions.insert(
+                JourneyCompletion(
+                    id: UUID(),
+                    journeyID: journey.id,
+                    journeyTitle: journey.title,
+                    completedAt: .now,
+                    reflection: reflection.trimmingCharacters(in: .whitespacesAndNewlines)
+                ),
+                at: 0
+            )
+        }
+        activeStep = 0
+        reflection = ""
+    }
+
+    func resetAllData() {
+        completions = []
+        activeStep = 0
+        reflection = ""
+        hasSeenWelcome = false
+    }
+
+    private func saveCompletions() {
+        guard let data = try? JSONEncoder().encode(completions) else { return }
+        defaults.set(data, forKey: Keys.completions)
+    }
+}

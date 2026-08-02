@@ -2,7 +2,7 @@
 
 **Mission:** Helping people grow closer to God, one day at a time.
 
-Closer ist als täglicher geistlicher Begleiter für iPhone und iPad geplant. Dieses Repository enthält zunächst die Produktdefinition aus Sprint 0; die Implementierung folgt auf dieser Grundlage.
+Closer ist ein nativer täglicher geistlicher Begleiter für iPhone und iPad. Das SwiftUI-MVP wird auf Grundlage der Produktdefinition aus Sprint 0 entwickelt.
 
 ## Plattformen
 
@@ -26,4 +26,14 @@ Closer ist als täglicher geistlicher Begleiter für iPhone und iPad geplant. Di
 
 ## Status
 
-Sprint 0 – Produktdefinition; MVP-PRD als Arbeitsentwurf erstellt
+Erster nativer SwiftUI-Prototyp mit Onboarding, Daily Journey, lokaler Reflexion, Rückblick und Datenlöschung.
+
+## Lokale Entwicklung
+
+1. `Closer.xcodeproj` mit Xcode öffnen.
+2. Im Target `Closer` ein Apple Development Team und eine eigene Bundle-ID auswählen.
+3. Einen iPhone- oder iPad-Simulator auswählen und die App starten.
+
+Voraussetzung ist eine vollständige Xcode-Installation. Die alleinstehenden Apple Command Line Tools reichen für iOS-Simulator- und Archiv-Builds nicht aus.
+
+Mit vollständigem Xcode lässt sich die XCTest-Suite über `swift test` prüfen. Ohne Xcode kann der frameworkfreie Core-Check direkt mit `swiftc` aus den Dateien unter `CloserApp/Models`, `CloserApp/Data`, `CloserApp/Services` und `Checks/CoreVerification.swift` gebaut werden.
