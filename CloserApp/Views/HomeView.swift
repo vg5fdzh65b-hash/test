@@ -5,7 +5,9 @@ struct HomeView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     private let journey = SampleJourney.today
     private let season = LiturgicalSeason.current()
-    private let naturalSeason = NaturalSeason.current()
+    private var naturalSeason: NaturalSeason {
+        NaturalSeason.current(hemisphere: store.hemisphere)
+    }
 
     var body: some View {
         ScrollView {

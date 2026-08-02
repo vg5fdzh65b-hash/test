@@ -9,6 +9,7 @@ final class JourneyStore {
         static let activeStep = "activeJourneyStep"
         static let reflection = "activeReflection"
         static let hasSeenWelcome = "hasSeenWelcome"
+        static let hemisphere = "hemisphere"
     }
 
     private let defaults: UserDefaults
@@ -25,6 +26,9 @@ final class JourneyStore {
     var hasSeenWelcome: Bool {
         didSet { defaults.set(hasSeenWelcome, forKey: Keys.hasSeenWelcome) }
     }
+    var hemisphere: Hemisphere {
+        didSet { defaults.set(hemisphere.rawValue, forKey: Keys.hemisphere) }
+    }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -33,6 +37,7 @@ final class JourneyStore {
             activeStep = 0
             reflection = ""
             hasSeenWelcome = true
+            hemisphere = .northern
             completions = []
             return
         }
@@ -40,6 +45,7 @@ final class JourneyStore {
         activeStep = defaults.integer(forKey: Keys.activeStep)
         reflection = defaults.string(forKey: Keys.reflection) ?? ""
         hasSeenWelcome = defaults.bool(forKey: Keys.hasSeenWelcome)
+        hemisphere = Hemisphere(rawValue: defaults.string(forKey: Keys.hemisphere) ?? "") ?? .northern
 
         if let data = defaults.data(forKey: Keys.completions),
            let decoded = try? JSONDecoder().decode([JourneyCompletion].self, from: data) {
@@ -81,6 +87,7 @@ final class JourneyStore {
         activeStep = 0
         reflection = ""
         hasSeenWelcome = false
+        hemisphere = .northern
     }
 
     private func saveCompletions() {

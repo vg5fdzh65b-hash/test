@@ -3,6 +3,13 @@ import Foundation
 enum Hemisphere: String, Codable, CaseIterable {
     case northern
     case southern
+
+    var title: String {
+        switch self {
+        case .northern: AppText.localized("Nordhalbkugel")
+        case .southern: AppText.localized("Südhalbkugel")
+        }
+    }
 }
 
 enum NaturalSeason: String, Codable, CaseIterable {

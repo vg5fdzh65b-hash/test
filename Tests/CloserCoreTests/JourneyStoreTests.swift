@@ -43,6 +43,16 @@ final class JourneyStoreTests: XCTestCase {
         XCTAssertEqual(NaturalSeason.current(on: august, hemisphere: .southern, calendar: calendar), .winter)
     }
 
+    func testHemispherePreferencePersists() {
+        let defaults = makeDefaults()
+        let store = JourneyStore(defaults: defaults)
+        store.hemisphere = .southern
+
+        let restored = JourneyStore(defaults: defaults)
+
+        XCTAssertEqual(restored.hemisphere, .southern)
+    }
+
     func testFeedbackIsStoredWithoutChangingReflection() {
         let store = JourneyStore(defaults: makeDefaults())
         store.reflection = "Privat"
@@ -77,6 +87,7 @@ final class JourneyStoreTests: XCTestCase {
         store.hasSeenWelcome = true
         store.activeStep = 3
         store.reflection = "Privater Gedanke"
+        store.hemisphere = .southern
         store.complete(SampleJourney.today)
 
         store.resetAllData()
@@ -85,5 +96,6 @@ final class JourneyStoreTests: XCTestCase {
         XCTAssertEqual(store.activeStep, 0)
         XCTAssertTrue(store.reflection.isEmpty)
         XCTAssertFalse(store.hasSeenWelcome)
+        XCTAssertEqual(store.hemisphere, .northern)
     }
 }
