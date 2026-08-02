@@ -67,6 +67,33 @@ final class JourneyStoreTests: XCTestCase {
         XCTAssertEqual(restored.reminderMinute, 15)
     }
 
+    func testCatholicModePersistsAndResets() {
+        let defaults = makeDefaults()
+        let store = JourneyStore(defaults: defaults)
+        store.catholicMode = true
+
+        XCTAssertTrue(JourneyStore(defaults: defaults).catholicMode)
+
+        store.resetAllData()
+        XCTAssertFalse(store.catholicMode)
+    }
+
+    func testLocalInsightsCountFeedbackAndRecentCompletions() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        let now = calendar.date(from: DateComponents(year: 2026, month: 8, day: 2, hour: 12))!
+        let store = JourneyStore(defaults: makeDefaults())
+        store.completions = [
+            JourneyCompletion(id: UUID(), journeyID: "a", journeyTitle: "A", completedAt: now, reflection: "", feedback: .helpful),
+            JourneyCompletion(id: UUID(), journeyID: "b", journeyTitle: "B", completedAt: calendar.date(byAdding: .day, value: -6, to: now)!, reflection: "", feedback: .notHelpful),
+            JourneyCompletion(id: UUID(), journeyID: "c", journeyTitle: "C", completedAt: calendar.date(byAdding: .day, value: -7, to: now)!, reflection: "", feedback: nil)
+        ]
+
+        XCTAssertEqual(store.completionCount(inLastDays: 7, now: now, calendar: calendar), 2)
+        XCTAssertEqual(store.helpfulCount, 1)
+        XCTAssertEqual(store.notHelpfulCount, 1)
+    }
+
     func testFeedbackIsStoredWithoutChangingReflection() {
         let store = JourneyStore(defaults: makeDefaults())
         store.reflection = "Privat"
@@ -105,6 +132,7 @@ final class JourneyStoreTests: XCTestCase {
         store.reminderEnabled = true
         store.reminderHour = 22
         store.reminderMinute = 30
+        store.catholicMode = true
         store.complete(SampleJourney.today)
 
         store.resetAllData()
@@ -117,5 +145,6 @@ final class JourneyStoreTests: XCTestCase {
         XCTAssertFalse(store.reminderEnabled)
         XCTAssertEqual(store.reminderHour, 8)
         XCTAssertEqual(store.reminderMinute, 0)
+        XCTAssertFalse(store.catholicMode)
     }
 }

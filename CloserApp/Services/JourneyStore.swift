@@ -13,6 +13,7 @@ final class JourneyStore {
         static let reminderEnabled = "reminderEnabled"
         static let reminderHour = "reminderHour"
         static let reminderMinute = "reminderMinute"
+        static let catholicMode = "catholicMode"
     }
 
     private let defaults: UserDefaults
@@ -41,10 +42,34 @@ final class JourneyStore {
     var reminderMinute: Int {
         didSet { defaults.set(reminderMinute, forKey: Keys.reminderMinute) }
     }
+    var catholicMode: Bool {
+        didSet { defaults.set(catholicMode, forKey: Keys.catholicMode) }
+    }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
 #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-closerInsightsMode") {
+            activeStep = 0
+            reflection = ""
+            hasSeenWelcome = true
+            hemisphere = .northern
+            reminderEnabled = false
+            reminderHour = 8
+            reminderMinute = 0
+            catholicMode = true
+            completions = (0..<5).map { offset in
+                JourneyCompletion(
+                    id: UUID(),
+                    journeyID: "preview-\(offset)",
+                    journeyTitle: SampleJourney.today.title,
+                    completedAt: Calendar.current.date(byAdding: .day, value: -offset, to: .now) ?? .now,
+                    reflection: offset == 0 ? AppText.localized("Mein Gedanke für heute: Ich muss nicht alles allein tragen.") : "",
+                    feedback: offset < 3 ? .helpful : (offset == 3 ? .notHelpful : nil)
+                )
+            }
+            return
+        }
         if ProcessInfo.processInfo.arguments.contains("-closerScreenshotMode") {
             activeStep = 0
             reflection = ""
@@ -53,6 +78,7 @@ final class JourneyStore {
             reminderEnabled = false
             reminderHour = 8
             reminderMinute = 0
+            catholicMode = false
             completions = []
             return
         }
@@ -64,6 +90,7 @@ final class JourneyStore {
         reminderEnabled = defaults.bool(forKey: Keys.reminderEnabled)
         reminderHour = defaults.object(forKey: Keys.reminderHour) == nil ? 8 : defaults.integer(forKey: Keys.reminderHour)
         reminderMinute = defaults.integer(forKey: Keys.reminderMinute)
+        catholicMode = defaults.bool(forKey: Keys.catholicMode)
 
         if let data = defaults.data(forKey: Keys.completions),
            let decoded = try? JSONDecoder().decode([JourneyCompletion].self, from: data) {
@@ -75,6 +102,27 @@ final class JourneyStore {
 
     var hasCompletedToday: Bool {
         completions.contains { Calendar.current.isDateInToday($0.completedAt) }
+    }
+
+    var helpfulCount: Int {
+        completions.filter { $0.feedback == .helpful }.count
+    }
+
+    var notHelpfulCount: Int {
+        completions.filter { $0.feedback == .notHelpful }.count
+    }
+
+    func completionCount(
+        inLastDays days: Int,
+        now: Date = .now,
+        calendar: Calendar = .current
+    ) -> Int {
+        guard let start = calendar.date(byAdding: .day, value: -(max(days, 1) - 1), to: now) else {
+            return 0
+        }
+        let startOfWindow = calendar.startOfDay(for: start)
+        let endOfToday = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: now)) ?? now
+        return completions.filter { $0.completedAt >= startOfWindow && $0.completedAt < endOfToday }.count
     }
 
     func complete(_ journey: Journey) {
@@ -109,6 +157,7 @@ final class JourneyStore {
         reminderEnabled = false
         reminderHour = 8
         reminderMinute = 0
+        catholicMode = false
     }
 
     private func saveCompletions() {

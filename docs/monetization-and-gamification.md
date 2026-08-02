@@ -21,9 +21,16 @@ Closer darf finanziell nachhaltig werden, ohne Glauben, Schuld, Vergebung oder g
 - Fortschritt beschreibt ausschließlich beobachtbares App-Verhalten, zum Beispiel absolvierte Reflexionen oder gewählte Themen.
 - Feedback „hilfreich / nicht hilfreich“ dient der Inhaltsqualität und bleibt zunächst lokal.
 
+## Im MVP umgesetzt
+
+- Lokaler, sanfter Rhythmus: Momente der letzten sieben Tage und Journeys insgesamt.
+- Lokale Qualitätsanzeige: Verhältnis „hilfreich“ zu allen beantworteten Feedbacks.
+- Kein Analytics-SDK, kein Konto und keine Übertragung privater Reflexionen.
+- Optionaler Catholic Mode; standardmäßig deaktiviert.
+
 ## „Fegefeuer-O-Meter“
 
-Die Idee bleibt als humorvoller Catholic-Mode-Prototyp im Parking Lot. Eine vertretbare Variante dürfte ausschließlich spielerische Selbstreflexion darstellen, müsste klar als nicht-theologische Unterhaltung gekennzeichnet sein und dürfte niemals mit Zahlung, Vergebung, Ablass oder einer Behauptung über den geistlichen Zustand verbunden werden.
+Der humorvolle Catholic-Mode-Prototyp zeigt bewusst keinen Score: „Nicht messbar – Gnade passt in keine Skala.“ Er ist klar als Humor ohne theologische Aussage gekennzeichnet und bleibt strikt von Zahlung, Vergebung, Ablass und geistlichem Status getrennt.
 
 ## Apple-Store-Konsequenzen
 

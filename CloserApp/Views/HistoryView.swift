@@ -2,33 +2,140 @@ import SwiftUI
 
 struct HistoryView: View {
     @Environment(JourneyStore.self) private var store
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        Group {
-            if store.completions.isEmpty {
-                ContentUnavailableView(
-                    "Noch kein Rückblick",
-                    systemImage: "book.pages",
-                    description: Text("Abgeschlossene Journeys erscheinen hier – ohne Druck und ohne verlorene Serien.")
-                )
-            } else {
-                List(store.completions) { completion in
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text(completion.journeyTitle)
-                            .font(.headline)
-                        Text(completion.completedAt.formatted(date: .long, time: .shortened))
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                        if !completion.reflection.isEmpty {
-                            Text(completion.reflection)
-                                .font(.body)
-                                .padding(.top, 4)
+        List {
+            Section("Dein sanfter Rhythmus") {
+                Group {
+                    if dynamicTypeSize.isAccessibilitySize {
+                        VStack(spacing: 12) { insightCards }
+                    } else if horizontalSizeClass == .regular {
+                        HStack(spacing: 12) { insightCards }
+                    } else {
+                        Grid(horizontalSpacing: 12, verticalSpacing: 12) {
+                            GridRow {
+                                recentInsightCard
+                                totalInsightCard
+                            }
+                            helpfulInsightCard
+                                .gridCellColumns(2)
                         }
+                    }
+                }
+                .listRowInsets(EdgeInsets())
+                .listRowBackground(Color.clear)
+            }
+
+            if store.catholicMode {
+                Section("Fegefeuer-O-Meter") {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Gauge(value: 0.5) {
+                            Text("Fegefeuer-O-Meter")
+                        } currentValueLabel: {
+                            Image(systemName: "questionmark")
+                        } minimumValueLabel: {
+                            Image(systemName: "flame")
+                        } maximumValueLabel: {
+                            Image(systemName: "cloud.sun")
+                        }
+                        .tint(.closerIndigo)
+
+                        Text("Nicht messbar – Gnade passt in keine Skala.")
+                            .font(.headline)
+                        Text("100 % Humor, 0 % theologische Aussage. Niemals mit Zahlungen, Ablass oder geistlichem Status verbunden.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
                     }
                     .padding(.vertical, 8)
                 }
             }
+
+            Section("Deine Journeys") {
+                if store.completions.isEmpty {
+                    ContentUnavailableView(
+                        "Noch kein Rückblick",
+                        systemImage: "book.pages",
+                        description: Text("Abgeschlossene Journeys erscheinen hier – ohne Druck und ohne verlorene Serien.")
+                    )
+                } else {
+                    ForEach(store.completions) { completion in
+                        VStack(alignment: .leading, spacing: 6) {
+                            Text(completion.journeyTitle)
+                                .font(.headline)
+                            Text(completion.completedAt.formatted(date: .long, time: .shortened))
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                            if !completion.reflection.isEmpty {
+                                Text(completion.reflection)
+                                    .font(.body)
+                                    .padding(.top, 4)
+                            }
+                            if let feedback = completion.feedback {
+                                Label(
+                                    feedback == .helpful ? "Hilfreich" : "Nicht hilfreich",
+                                    systemImage: feedback == .helpful ? "hand.thumbsup" : "hand.thumbsdown"
+                                )
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                                .padding(.top, 3)
+                            }
+                        }
+                        .padding(.vertical, 8)
+                    }
+                }
+            }
         }
         .navigationTitle("Rückblick")
+    }
+
+    @ViewBuilder
+    private var insightCards: some View {
+        recentInsightCard
+        totalInsightCard
+        helpfulInsightCard
+    }
+
+    private var recentInsightCard: some View {
+        insightCard(
+            value: "\(store.completionCount(inLastDays: 7))",
+            label: "Momente in 7 Tagen",
+            systemImage: "calendar"
+        )
+    }
+
+    private var totalInsightCard: some View {
+        insightCard(
+            value: "\(store.completions.count)",
+            label: "Journeys insgesamt",
+            systemImage: "leaf"
+        )
+    }
+
+    private var helpfulInsightCard: some View {
+        insightCard(
+            value: "\(store.helpfulCount) / \(store.helpfulCount + store.notHelpfulCount)",
+            label: "Als hilfreich markiert",
+            systemImage: "hand.thumbsup"
+        )
+    }
+
+    private func insightCard(value: String, label: LocalizedStringKey, systemImage: String) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Image(systemName: systemImage)
+                .foregroundStyle(Color.closerIndigo)
+                .accessibilityHidden(true)
+            Text(value)
+                .font(.system(.title2, design: .rounded, weight: .bold))
+            Text(label)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, minHeight: 108, alignment: .leading)
+        .padding(16)
+        .background(Color.closerIndigo.opacity(0.08))
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .accessibilityElement(children: .combine)
     }
 }

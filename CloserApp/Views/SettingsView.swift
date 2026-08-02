@@ -36,6 +36,13 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
             }
 
+            Section("Glaubenstradition") {
+                Toggle("Catholic Mode", isOn: $store.catholicMode)
+                Text("Zeigt optionale katholische Akzente. Die tägliche Kern-Journey bleibt ökumenisch offen.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+
             Section("Deine Daten") {
                 Label("Reflexionen bleiben auf diesem Gerät", systemImage: "lock.shield")
                 Button("Alle lokalen Daten löschen", role: .destructive) {
