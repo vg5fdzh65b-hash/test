@@ -41,3 +41,7 @@ Nativer SwiftUI-Prototyp mit Onboarding, sieben zum Kirchenjahr passenden Journe
 Voraussetzung ist eine vollständige Xcode-Installation. Die alleinstehenden Apple Command Line Tools reichen für iOS-Simulator- und Archiv-Builds nicht aus.
 
 Mit vollständigem Xcode lässt sich die XCTest-Suite über `swift test` prüfen. Ohne Xcode kann der frameworkfreie Core-Check direkt mit `swiftc` aus den Dateien unter `CloserApp/Models`, `CloserApp/Data`, `CloserApp/Services` und `Checks/CoreVerification.swift` gebaut werden.
+
+Vor Archivierung oder TestFlight-Upload prüft `scripts/app_store_preflight.sh` Xcode, Bundle-ID, Team, Signierungsidentität, Version, Screenshots, Lokalisierungen und Privacy Manifest.
+
+Sobald der Preflight grün ist, erstellt `scripts/archive_and_upload.sh` ein signiertes Release-Archiv und lädt es über Xcode zu App Store Connect hoch.

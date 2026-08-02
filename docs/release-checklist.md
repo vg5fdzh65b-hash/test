@@ -2,6 +2,10 @@
 
 ## Technisch
 
+Preflight ausführen: `scripts/app_store_preflight.sh`
+
+Nach grünem Preflight archivieren und hochladen: `scripts/archive_and_upload.sh`
+
 - [x] iPhone- und iPad-Target
 - [x] iOS-Simulator-Build
 - [x] Release-Archiv ohne Signatur
