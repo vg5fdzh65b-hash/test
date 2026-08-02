@@ -9,6 +9,8 @@
 - [x] Privacy Manifest
 - [x] Deutsch und Englisch
 - [x] lokale Unit-Tests
+- [x] Dynamic-Type-Test bis zur größten Bedienungshilfe-Schrift im Simulator
+- [x] VoiceOver-Beschriftungen für Fortschritt und dekorative Bilder geprüft
 - [ ] Build und UI-Test auf physischem iPhone und iPad
 - [ ] finale Bundle-ID
 - [ ] Apple Development Team

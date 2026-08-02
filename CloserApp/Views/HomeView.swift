@@ -3,6 +3,7 @@ import SwiftUI
 struct HomeView: View {
     @Environment(JourneyStore.self) private var store
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     private let journey = SampleJourney.today
     private let season = LiturgicalSeason.current()
     private var naturalSeason: NaturalSeason {
@@ -16,11 +17,20 @@ struct HomeView: View {
                     Text(Date.now.formatted(.dateTime.weekday(.wide).day().month(.wide)))
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Color.closerIndigo)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.72)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     Text(greeting)
                         .font(.system(.largeTitle, design: .serif, weight: .semibold))
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.72)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                .padding(.horizontal, dynamicTypeSize.isAccessibilitySize ? 12 : 0)
 
-                if horizontalSizeClass == .regular {
+                if usesWideLayout {
                     HStack(alignment: .top, spacing: 28) {
                         seasonHero
                         journeyCard
@@ -32,9 +42,9 @@ struct HomeView: View {
                 }
 
             }
+            .frame(maxWidth: 1100)
             .padding(24)
             .padding(.bottom, 88)
-            .frame(maxWidth: 1100)
             .frame(maxWidth: .infinity)
         }
         .background(Color.closerCream.opacity(0.45))
@@ -75,7 +85,12 @@ struct HomeView: View {
     }
 
     private var seasonalCardHeight: CGFloat {
-        horizontalSizeClass == .regular ? 330 : 220
+        if dynamicTypeSize.isAccessibilitySize { return 300 }
+        return usesWideLayout ? 330 : 220
+    }
+
+    private var usesWideLayout: Bool {
+        horizontalSizeClass == .regular && !dynamicTypeSize.isAccessibilitySize
     }
 
     private var journeyOverview: some View {
@@ -84,7 +99,10 @@ struct HomeView: View {
                 .font(.system(.title2, design: .serif, weight: .semibold))
 
             LazyVGrid(
-                columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: 3),
+                columns: Array(
+                    repeating: GridItem(.flexible(), spacing: 14),
+                    count: dynamicTypeSize.isAccessibilitySize ? 1 : 3
+                ),
                 spacing: 14
             ) {
                 ForEach(journey.steps) { step in
@@ -141,7 +159,7 @@ struct HomeView: View {
             }
         }
         .padding(28)
-        .frame(minHeight: horizontalSizeClass == .regular ? seasonalCardHeight : 0, alignment: .top)
+        .frame(minHeight: usesWideLayout ? seasonalCardHeight : 0, alignment: .top)
         .frame(maxWidth: .infinity)
         .background(.background)
         .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
@@ -153,24 +171,30 @@ struct HomeView: View {
             Text("War diese Journey heute hilfreich?")
                 .font(.headline)
 
-            HStack(spacing: 10) {
-                Button {
-                    store.setFeedback(.helpful, for: completion.id)
-                } label: {
-                    Label("Hilfreich", systemImage: "hand.thumbsup")
-                }
-                .buttonStyle(.borderedProminent)
-                .tint(season.accentColor)
-
-                Button {
-                    store.setFeedback(.notHelpful, for: completion.id)
-                } label: {
-                    Label("Nicht hilfreich", systemImage: "hand.thumbsdown")
-                }
-                .buttonStyle(.bordered)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) { feedbackButtons(for: completion) }
+                VStack(alignment: .leading, spacing: 10) { feedbackButtons(for: completion) }
             }
         }
         .accessibilityElement(children: .contain)
+    }
+
+    @ViewBuilder
+    private func feedbackButtons(for completion: JourneyCompletion) -> some View {
+        Button {
+            store.setFeedback(.helpful, for: completion.id)
+        } label: {
+            Label("Hilfreich", systemImage: "hand.thumbsup")
+        }
+        .buttonStyle(.borderedProminent)
+        .tint(season.accentColor)
+
+        Button {
+            store.setFeedback(.notHelpful, for: completion.id)
+        } label: {
+            Label("Nicht hilfreich", systemImage: "hand.thumbsdown")
+        }
+        .buttonStyle(.bordered)
     }
 
     private var greeting: String {

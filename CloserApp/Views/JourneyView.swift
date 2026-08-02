@@ -13,7 +13,13 @@ struct JourneyView: View {
             ProgressView(value: Double(store.activeStep + 1), total: Double(journey.steps.count))
                 .tint(.closerIndigo)
                 .padding(.horizontal, 24)
-                .accessibilityLabel("Schritt \(store.activeStep + 1) von \(journey.steps.count)")
+                .accessibilityLabel(
+                    String(
+                        format: AppText.localized("Schritt %d von %d"),
+                        store.activeStep + 1,
+                        journey.steps.count
+                    )
+                )
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
@@ -63,24 +69,30 @@ struct JourneyView: View {
     }
 
     private var navigationBar: some View {
-        HStack(spacing: 12) {
-            if store.activeStep > 0 {
-                Button("Zurück") { store.activeStep -= 1 }
-                    .buttonStyle(.bordered)
-            }
-
-            Button(store.activeStep == journey.steps.count - 1 ? "Journey abschließen" : "Weiter") {
-                if store.activeStep == journey.steps.count - 1 {
-                    store.complete(journey)
-                    dismiss()
-                } else {
-                    store.activeStep += 1
-                }
-            }
-            .buttonStyle(PrimaryButtonStyle())
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) { navigationButtons }
+            VStack(spacing: 12) { navigationButtons }
         }
         .padding(20)
         .background(.ultraThinMaterial)
+    }
+
+    @ViewBuilder
+    private var navigationButtons: some View {
+        if store.activeStep > 0 {
+            Button("Zurück") { store.activeStep -= 1 }
+                .buttonStyle(.bordered)
+        }
+
+        Button(store.activeStep == journey.steps.count - 1 ? "Journey abschließen" : "Weiter") {
+            if store.activeStep == journey.steps.count - 1 {
+                store.complete(journey)
+                dismiss()
+            } else {
+                store.activeStep += 1
+            }
+        }
+        .buttonStyle(PrimaryButtonStyle())
     }
 }
 
