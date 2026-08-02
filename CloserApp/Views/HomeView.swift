@@ -4,6 +4,7 @@ struct HomeView: View {
     @Environment(JourneyStore.self) private var store
     private let journey = SampleJourney.today
     private let season = LiturgicalSeason.current()
+    private let naturalSeason = NaturalSeason.current()
 
     var body: some View {
         ScrollView {
@@ -20,11 +21,6 @@ struct HomeView: View {
 
                 journeyCard
 
-                Text("Ein Schritt nach dem anderen. Es gibt nichts nachzuholen.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity)
-                    .multilineTextAlignment(.center)
             }
             .padding(24)
             .padding(.bottom, 88)
@@ -52,7 +48,7 @@ struct HomeView: View {
             )
 
             VStack(alignment: .leading, spacing: 5) {
-                Text(season.title.uppercased())
+                Text("\(naturalSeason.title) · \(season.title)".uppercased())
                     .font(.caption.weight(.bold))
                     .tracking(1.2)
                 Text(season.emotion)
@@ -82,7 +78,13 @@ struct HomeView: View {
                     .foregroundStyle(.secondary)
             }
 
-            Label("Etwa \(journey.estimatedMinutes) Minuten", systemImage: "clock")
+            Label(
+                String(
+                    format: AppText.localized("Etwa %d Minuten"),
+                    journey.estimatedMinutes
+                ),
+                systemImage: "clock"
+            )
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(.secondary)
 
@@ -94,6 +96,10 @@ struct HomeView: View {
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(PrimaryButtonStyle())
+            } else if let completion = store.completions.first,
+                      Calendar.current.isDateInToday(completion.completedAt),
+                      completion.feedback == nil {
+                feedbackPrompt(for: completion)
             }
         }
         .padding(28)
@@ -102,10 +108,35 @@ struct HomeView: View {
         .shadow(color: .black.opacity(0.07), radius: 20, y: 10)
     }
 
+    private func feedbackPrompt(for completion: JourneyCompletion) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("War diese Journey heute hilfreich?")
+                .font(.headline)
+
+            HStack(spacing: 10) {
+                Button {
+                    store.setFeedback(.helpful, for: completion.id)
+                } label: {
+                    Label("Hilfreich", systemImage: "hand.thumbsup")
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(season.accentColor)
+
+                Button {
+                    store.setFeedback(.notHelpful, for: completion.id)
+                } label: {
+                    Label("Nicht hilfreich", systemImage: "hand.thumbsdown")
+                }
+                .buttonStyle(.bordered)
+            }
+        }
+        .accessibilityElement(children: .contain)
+    }
+
     private var greeting: String {
         let hour = Calendar.current.component(.hour, from: .now)
-        if hour < 11 { return "Guten Morgen" }
-        if hour < 18 { return "Schön, dass du da bist" }
-        return "Komm zur Ruhe"
+        if hour < 11 { return AppText.localized("Guten Morgen") }
+        if hour < 18 { return AppText.localized("Schön, dass du da bist") }
+        return AppText.localized("Komm zur Ruhe")
     }
 }

@@ -52,13 +52,19 @@ final class JourneyStore {
                     journeyID: journey.id,
                     journeyTitle: journey.title,
                     completedAt: .now,
-                    reflection: reflection.trimmingCharacters(in: .whitespacesAndNewlines)
+                    reflection: reflection.trimmingCharacters(in: .whitespacesAndNewlines),
+                    feedback: nil
                 ),
                 at: 0
             )
         }
         activeStep = 0
         reflection = ""
+    }
+
+    func setFeedback(_ feedback: JourneyFeedback, for completionID: UUID) {
+        guard let index = completions.firstIndex(where: { $0.id == completionID }) else { return }
+        completions[index].feedback = feedback
     }
 
     func resetAllData() {

@@ -4,8 +4,11 @@ extension LiturgicalSeason {
     var imageName: String {
         switch self {
         case .advent: "SeasonAdvent"
-        case .easter, .pentecost: "SeasonEaster"
-        default: "SeasonOrdinary"
+        case .christmas: "SeasonChristmas"
+        case .lent, .holyWeek: "SeasonLent"
+        case .easter: "SeasonEaster"
+        case .pentecost: "SeasonPentecost"
+        case .ordinaryTime: "SeasonOrdinary"
         }
     }
 

@@ -11,25 +11,25 @@ enum LiturgicalSeason: String, Codable, CaseIterable {
 
     var title: String {
         switch self {
-        case .advent: "Advent"
-        case .christmas: "Weihnachtszeit"
-        case .ordinaryTime: "Zeit im Jahreskreis"
-        case .lent: "Fastenzeit"
-        case .holyWeek: "Karwoche"
-        case .easter: "Osterzeit"
-        case .pentecost: "Pfingsten"
+        case .advent: AppText.localized("Advent")
+        case .christmas: AppText.localized("Weihnachtszeit")
+        case .ordinaryTime: AppText.localized("Zeit im Jahreskreis")
+        case .lent: AppText.localized("Fastenzeit")
+        case .holyWeek: AppText.localized("Karwoche")
+        case .easter: AppText.localized("Osterzeit")
+        case .pentecost: AppText.localized("Pfingsten")
         }
     }
 
     var emotion: String {
         switch self {
-        case .advent: "Sehnsucht & Erwartung"
-        case .christmas: "Nähe & Freude"
-        case .ordinaryTime: "Wachstum & Beständigkeit"
-        case .lent: "Ehrlichkeit & Umkehr"
-        case .holyWeek: "Mitgefühl & Hingabe"
-        case .easter: "Hoffnung & neues Leben"
-        case .pentecost: "Mut & Begeisterung"
+        case .advent: AppText.localized("Sehnsucht & Erwartung")
+        case .christmas: AppText.localized("Nähe & Freude")
+        case .ordinaryTime: AppText.localized("Wachstum & Beständigkeit")
+        case .lent: AppText.localized("Ehrlichkeit & Umkehr")
+        case .holyWeek: AppText.localized("Mitgefühl & Hingabe")
+        case .easter: AppText.localized("Hoffnung & neues Leben")
+        case .pentecost: AppText.localized("Mut & Begeisterung")
         }
     }
 

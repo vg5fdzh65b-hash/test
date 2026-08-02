@@ -34,6 +34,27 @@ final class JourneyStoreTests: XCTestCase {
         XCTAssertEqual(LiturgicalSeason.current(on: date(12, 25), calendar: calendar), .christmas)
     }
 
+    func testNaturalSeasonRespectsHemisphere() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        let august = calendar.date(from: DateComponents(year: 2026, month: 8, day: 2))!
+
+        XCTAssertEqual(NaturalSeason.current(on: august, hemisphere: .northern, calendar: calendar), .summer)
+        XCTAssertEqual(NaturalSeason.current(on: august, hemisphere: .southern, calendar: calendar), .winter)
+    }
+
+    func testFeedbackIsStoredWithoutChangingReflection() {
+        let store = JourneyStore(defaults: makeDefaults())
+        store.reflection = "Privat"
+        store.complete(SampleJourney.today)
+        let completion = store.completions[0]
+
+        store.setFeedback(.helpful, for: completion.id)
+
+        XCTAssertEqual(store.completions[0].feedback, .helpful)
+        XCTAssertEqual(store.completions[0].reflection, "Privat")
+    }
+
     func testCompletionPersistsOnePrivateReflection() {
         let defaults = makeDefaults()
         let store = JourneyStore(defaults: defaults)

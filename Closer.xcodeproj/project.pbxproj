@@ -36,7 +36,6 @@
 		A10000000000000000000004 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A10000000000000000000005 /* Closer.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -63,7 +62,6 @@
 			packageProductDependencies = (
 			);
 			productName = Closer;
-			productReference = A10000000000000000000005 /* Closer.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */

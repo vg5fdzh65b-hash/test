@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "CloserCore",
+    defaultLocalization: "de",
     platforms: [.macOS(.v14)],
     products: [
         .library(name: "CloserCore", targets: ["CloserCore"])

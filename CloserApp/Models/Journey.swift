@@ -20,12 +20,12 @@ struct JourneyStep: Identifiable, Codable, Hashable {
 
         var title: String {
             switch self {
-            case .arrive: "Ankommen"
-            case .scripture: "Wort"
-            case .reflection: "Impuls"
-            case .journal: "Reflexion"
-            case .prayer: "Gebet"
-            case .action: "Mitnehmen"
+            case .arrive: AppText.localized("Ankommen")
+            case .scripture: AppText.localized("Wort")
+            case .reflection: AppText.localized("Impuls")
+            case .journal: AppText.localized("Reflexion")
+            case .prayer: AppText.localized("Gebet")
+            case .action: AppText.localized("Mitnehmen")
             }
         }
 
@@ -55,4 +55,10 @@ struct JourneyCompletion: Identifiable, Codable, Hashable {
     let journeyTitle: String
     let completedAt: Date
     let reflection: String
+    var feedback: JourneyFeedback?
+}
+
+enum JourneyFeedback: String, Codable, CaseIterable {
+    case helpful
+    case notHelpful
 }
