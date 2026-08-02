@@ -11,6 +11,8 @@
 - Geschäftsmodell auswählen
 - Produkterfolg messbar definieren
 
+Aktueller Arbeitsentwurf: [MVP-PRD](mvp-prd.md)
+
 ## Danach – vorgesehen, noch nicht terminiert
 
 1. Informationsarchitektur und User Journeys
@@ -20,4 +22,3 @@
 5. Interne Tests und TestFlight
 6. App-Store-Vorbereitung und Einreichung
 7. Erweiterungen für Apple Watch, macOS und Android
-

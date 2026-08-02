@@ -20,10 +20,10 @@ Closer ist als täglicher geistlicher Begleiter für iPhone und iPad geplant. Di
 ## Dokumentation
 
 - [Sprint 0: Produktdefinition](docs/product-definition.md)
+- [MVP-PRD](docs/mvp-prd.md)
 - [Offene Produktentscheidungen](docs/open-decisions.md)
 - [Roadmap](docs/roadmap.md)
 
 ## Status
 
-Sprint 0 – Produktdefinition
-
+Sprint 0 – Produktdefinition; MVP-PRD als Arbeitsentwurf erstellt
