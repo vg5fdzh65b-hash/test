@@ -10,6 +10,9 @@ final class JourneyStore {
         static let reflection = "activeReflection"
         static let hasSeenWelcome = "hasSeenWelcome"
         static let hemisphere = "hemisphere"
+        static let reminderEnabled = "reminderEnabled"
+        static let reminderHour = "reminderHour"
+        static let reminderMinute = "reminderMinute"
     }
 
     private let defaults: UserDefaults
@@ -29,6 +32,15 @@ final class JourneyStore {
     var hemisphere: Hemisphere {
         didSet { defaults.set(hemisphere.rawValue, forKey: Keys.hemisphere) }
     }
+    var reminderEnabled: Bool {
+        didSet { defaults.set(reminderEnabled, forKey: Keys.reminderEnabled) }
+    }
+    var reminderHour: Int {
+        didSet { defaults.set(reminderHour, forKey: Keys.reminderHour) }
+    }
+    var reminderMinute: Int {
+        didSet { defaults.set(reminderMinute, forKey: Keys.reminderMinute) }
+    }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -38,6 +50,9 @@ final class JourneyStore {
             reflection = ""
             hasSeenWelcome = true
             hemisphere = .northern
+            reminderEnabled = false
+            reminderHour = 8
+            reminderMinute = 0
             completions = []
             return
         }
@@ -46,6 +61,9 @@ final class JourneyStore {
         reflection = defaults.string(forKey: Keys.reflection) ?? ""
         hasSeenWelcome = defaults.bool(forKey: Keys.hasSeenWelcome)
         hemisphere = Hemisphere(rawValue: defaults.string(forKey: Keys.hemisphere) ?? "") ?? .northern
+        reminderEnabled = defaults.bool(forKey: Keys.reminderEnabled)
+        reminderHour = defaults.object(forKey: Keys.reminderHour) == nil ? 8 : defaults.integer(forKey: Keys.reminderHour)
+        reminderMinute = defaults.integer(forKey: Keys.reminderMinute)
 
         if let data = defaults.data(forKey: Keys.completions),
            let decoded = try? JSONDecoder().decode([JourneyCompletion].self, from: data) {
@@ -88,6 +106,9 @@ final class JourneyStore {
         reflection = ""
         hasSeenWelcome = false
         hemisphere = .northern
+        reminderEnabled = false
+        reminderHour = 8
+        reminderMinute = 0
     }
 
     private func saveCompletions() {

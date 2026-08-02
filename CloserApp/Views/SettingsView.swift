@@ -3,11 +3,28 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(JourneyStore.self) private var store
     @State private var showingResetConfirmation = false
+    @State private var showingReminderPermissionAlert = false
 
     var body: some View {
         @Bindable var store = store
 
         Form {
+            Section("Tägliche Erinnerung") {
+                Toggle("Erinnerung aktivieren", isOn: reminderEnabledBinding)
+
+                if store.reminderEnabled {
+                    DatePicker(
+                        "Zeit",
+                        selection: reminderTimeBinding,
+                        displayedComponents: .hourAndMinute
+                    )
+                }
+
+                Text("Eine freundliche lokale Erinnerung – ohne Druck und ohne verlorene Serien.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+
             Section("Jahreszeiten") {
                 Picker("Halbkugel", selection: $store.hemisphere) {
                     ForEach(Hemisphere.allCases, id: \.self) { hemisphere in
@@ -44,5 +61,51 @@ struct SettingsView: View {
         } message: {
             Text("Fortschritt und Reflexionen werden von diesem Gerät entfernt.")
         }
+        .alert("Benachrichtigungen sind deaktiviert", isPresented: $showingReminderPermissionAlert) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Du kannst Benachrichtigungen später in den iOS-Einstellungen für Closer erlauben.")
+        }
+    }
+
+    private var reminderEnabledBinding: Binding<Bool> {
+        Binding(
+            get: { store.reminderEnabled },
+            set: { enabled in
+                if enabled {
+                    Task {
+                        let granted = await ReminderService.enableDailyReminder(
+                            hour: store.reminderHour,
+                            minute: store.reminderMinute
+                        )
+                        store.reminderEnabled = granted
+                        showingReminderPermissionAlert = !granted
+                    }
+                } else {
+                    ReminderService.disableDailyReminder()
+                    store.reminderEnabled = false
+                }
+            }
+        )
+    }
+
+    private var reminderTimeBinding: Binding<Date> {
+        Binding(
+            get: {
+                Calendar.current.date(
+                    from: DateComponents(hour: store.reminderHour, minute: store.reminderMinute)
+                ) ?? .now
+            },
+            set: { date in
+                store.reminderHour = Calendar.current.component(.hour, from: date)
+                store.reminderMinute = Calendar.current.component(.minute, from: date)
+                Task {
+                    _ = await ReminderService.enableDailyReminder(
+                        hour: store.reminderHour,
+                        minute: store.reminderMinute
+                    )
+                }
+            }
+        )
     }
 }

@@ -53,6 +53,20 @@ final class JourneyStoreTests: XCTestCase {
         XCTAssertEqual(restored.hemisphere, .southern)
     }
 
+    func testReminderPreferencePersists() {
+        let defaults = makeDefaults()
+        let store = JourneyStore(defaults: defaults)
+        store.reminderEnabled = true
+        store.reminderHour = 21
+        store.reminderMinute = 15
+
+        let restored = JourneyStore(defaults: defaults)
+
+        XCTAssertTrue(restored.reminderEnabled)
+        XCTAssertEqual(restored.reminderHour, 21)
+        XCTAssertEqual(restored.reminderMinute, 15)
+    }
+
     func testFeedbackIsStoredWithoutChangingReflection() {
         let store = JourneyStore(defaults: makeDefaults())
         store.reflection = "Privat"
@@ -88,6 +102,9 @@ final class JourneyStoreTests: XCTestCase {
         store.activeStep = 3
         store.reflection = "Privater Gedanke"
         store.hemisphere = .southern
+        store.reminderEnabled = true
+        store.reminderHour = 22
+        store.reminderMinute = 30
         store.complete(SampleJourney.today)
 
         store.resetAllData()
@@ -97,5 +114,8 @@ final class JourneyStoreTests: XCTestCase {
         XCTAssertTrue(store.reflection.isEmpty)
         XCTAssertFalse(store.hasSeenWelcome)
         XCTAssertEqual(store.hemisphere, .northern)
+        XCTAssertFalse(store.reminderEnabled)
+        XCTAssertEqual(store.reminderHour, 8)
+        XCTAssertEqual(store.reminderMinute, 0)
     }
 }
