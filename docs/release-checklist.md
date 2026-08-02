@@ -31,7 +31,8 @@ Nach grünem Preflight archivieren und hochladen: `scripts/archive_and_upload.sh
 - [ ] öffentliche Datenschutz-URL
 - [ ] Anbieterkennzeichnung/Impressum prüfen
 - [ ] App-Store-Datenschutzangaben mit Manifest abgleichen
-- [ ] Altersfreigabe beantworten
+- [x] Altersfreigabe-Antworten vorbereitet
+- [ ] Altersfreigabe in App Store Connect bestätigen
 
 ## Store-Auftritt
 
@@ -39,6 +40,6 @@ Nach grünem Preflight archivieren und hochladen: `scripts/archive_and_upload.sh
 - [x] finale Screenshots iPhone Deutsch/Englisch (6,9″, 1320 × 2868, ohne Alpha)
 - [x] finale Screenshots iPad Deutsch/Englisch (13″, 2064 × 2752, ohne Alpha)
 - [ ] App Preview optional
-- [ ] Review Notes
+- [x] Review Notes vorbereitet
 - [ ] Preis und Länderfreigabe
 - [ ] In-App-Käufe erst nach StoreKit- und Review-Konfiguration
