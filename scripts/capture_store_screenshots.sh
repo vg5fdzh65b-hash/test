@@ -5,7 +5,6 @@ set -euo pipefail
 repository_dir="${0:A:h:h}"
 derived_data="$repository_dir/build/store-screenshots-derived-data"
 output_dir="$repository_dir/store/screenshots"
-bundle_id="com.example.Closer"
 runtime_key="com.apple.CoreSimulator.SimRuntime.iOS-26-5"
 
 cd "$repository_dir"
@@ -20,6 +19,11 @@ xcodebuild \
   build >/tmp/closer-screenshot-build.log
 
 app_path="$derived_data/Build/Products/Debug-iphonesimulator/Closer.app"
+bundle_id="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app_path/Info.plist")"
+if [[ -z "$bundle_id" ]]; then
+  echo "Could not read bundle identifier from $app_path" >&2
+  exit 1
+fi
 mkdir -p "$output_dir/de-DE" "$output_dir/en-US"
 
 device_id() {
@@ -61,7 +65,9 @@ capture() {
     -closerScreenshotMode \
     -AppleLanguages "($language)" \
     -AppleLocale "$locale" >/dev/null
-  sleep 2
+  # A freshly installed simulator app can need several seconds before its first
+  # SwiftUI frame is rendered. Waiting here prevents blank store screenshots.
+  sleep 12
   xcrun simctl io "$udid" screenshot "$png_path" >/dev/null
   sips -s format jpeg -s formatOptions 95 "$png_path" --out "$jpg_path" >/dev/null
   rm "$png_path"
