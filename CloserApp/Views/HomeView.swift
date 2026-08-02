@@ -10,7 +10,7 @@ struct HomeView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(Date.now.formatted(.dateTime.weekday(.wide).day().month(.wide)))
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.closerIndigo)
+                        .foregroundStyle(Color.closerIndigo)
                     Text(greeting)
                         .font(.system(.largeTitle, design: .serif, weight: .semibold))
                 }
@@ -36,7 +36,7 @@ struct HomeView: View {
         VStack(alignment: .leading, spacing: 22) {
             Image(systemName: store.hasCompletedToday ? "checkmark.circle.fill" : "sun.horizon.fill")
                 .font(.system(size: 38, weight: .light))
-                .foregroundStyle(.closerIndigo)
+                .foregroundStyle(Color.closerIndigo)
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 8) {

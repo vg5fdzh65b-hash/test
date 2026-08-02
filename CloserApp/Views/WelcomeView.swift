@@ -17,7 +17,7 @@ struct WelcomeView: View {
 
                 Image(systemName: "rays")
                     .font(.system(size: 54, weight: .light))
-                    .foregroundStyle(.closerIndigo)
+                    .foregroundStyle(Color.closerIndigo)
                     .accessibilityHidden(true)
 
                 VStack(spacing: 12) {

@@ -19,7 +19,7 @@ struct JourneyView: View {
                 VStack(alignment: .leading, spacing: 24) {
                     Label(step.kind.title, systemImage: step.kind.systemImage)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(.closerIndigo)
+                        .foregroundStyle(Color.closerIndigo)
 
                     Text(step.heading)
                         .font(.system(.largeTitle, design: .serif, weight: .semibold))
