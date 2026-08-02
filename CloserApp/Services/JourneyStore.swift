@@ -28,6 +28,15 @@ final class JourneyStore {
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
+#if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-closerScreenshotMode") {
+            activeStep = 0
+            reflection = ""
+            hasSeenWelcome = true
+            completions = []
+            return
+        }
+#endif
         activeStep = defaults.integer(forKey: Keys.activeStep)
         reflection = defaults.string(forKey: Keys.reflection) ?? ""
         hasSeenWelcome = defaults.bool(forKey: Keys.hasSeenWelcome)

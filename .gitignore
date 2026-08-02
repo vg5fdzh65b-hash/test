@@ -1,8 +1,8 @@
 .DS_Store
 .build/
+build/
 DerivedData/
 xcuserdata/
 *.xcuserstate
 *.ipa
 *.dSYM.zip
-

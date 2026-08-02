@@ -2,6 +2,7 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(JourneyStore.self) private var store
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     private let journey = SampleJourney.today
     private let season = LiturgicalSeason.current()
     private let naturalSeason = NaturalSeason.current()
@@ -17,14 +18,21 @@ struct HomeView: View {
                         .font(.system(.largeTitle, design: .serif, weight: .semibold))
                 }
 
-                seasonHero
-
-                journeyCard
+                if horizontalSizeClass == .regular {
+                    HStack(alignment: .top, spacing: 28) {
+                        seasonHero
+                        journeyCard
+                    }
+                    journeyOverview
+                } else {
+                    seasonHero
+                    journeyCard
+                }
 
             }
             .padding(24)
             .padding(.bottom, 88)
-            .frame(maxWidth: 760)
+            .frame(maxWidth: 1100)
             .frame(maxWidth: .infinity)
         }
         .background(Color.closerCream.opacity(0.45))
@@ -37,7 +45,7 @@ struct HomeView: View {
             Image(season.imageName)
                 .resizable()
                 .scaledToFill()
-                .frame(height: 220)
+                .frame(height: seasonalCardHeight)
                 .frame(maxWidth: .infinity)
                 .clipped()
 
@@ -57,10 +65,38 @@ struct HomeView: View {
             .foregroundStyle(.white)
             .padding(20)
         }
-        .frame(height: 220)
+        .frame(height: seasonalCardHeight)
+        .frame(maxWidth: .infinity)
         .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(season.title), \(season.emotion)")
+    }
+
+    private var seasonalCardHeight: CGFloat {
+        horizontalSizeClass == .regular ? 330 : 220
+    }
+
+    private var journeyOverview: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            Text("Deine Journey heute")
+                .font(.system(.title2, design: .serif, weight: .semibold))
+
+            LazyVGrid(
+                columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: 3),
+                spacing: 14
+            ) {
+                ForEach(journey.steps) { step in
+                    Label(step.kind.title, systemImage: step.kind.systemImage)
+                        .font(.headline)
+                        .foregroundStyle(season.accentColor)
+                        .frame(maxWidth: .infinity, minHeight: 54, alignment: .leading)
+                        .padding(.horizontal, 16)
+                        .background(season.accentColor.opacity(0.08))
+                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+                }
+            }
+        }
+        .padding(.top, 6)
     }
 
     private var journeyCard: some View {
@@ -103,6 +139,8 @@ struct HomeView: View {
             }
         }
         .padding(28)
+        .frame(minHeight: horizontalSizeClass == .regular ? seasonalCardHeight : 0, alignment: .top)
+        .frame(maxWidth: .infinity)
         .background(.background)
         .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
         .shadow(color: .black.opacity(0.07), radius: 20, y: 10)

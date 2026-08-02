@@ -1,0 +1,76 @@
+#!/bin/zsh
+
+set -euo pipefail
+
+repository_dir="${0:A:h:h}"
+derived_data="$repository_dir/build/store-screenshots-derived-data"
+output_dir="$repository_dir/store/screenshots"
+bundle_id="com.example.Closer"
+runtime_key="com.apple.CoreSimulator.SimRuntime.iOS-26-5"
+
+cd "$repository_dir"
+
+xcodebuild \
+  -project Closer.xcodeproj \
+  -scheme Closer \
+  -sdk iphonesimulator \
+  -destination 'generic/platform=iOS Simulator' \
+  -derivedDataPath "$derived_data" \
+  CODE_SIGNING_ALLOWED=NO \
+  build >/tmp/closer-screenshot-build.log
+
+app_path="$derived_data/Build/Products/Debug-iphonesimulator/Closer.app"
+mkdir -p "$output_dir/de-DE" "$output_dir/en-US"
+
+device_id() {
+  local device_name="$1"
+  xcrun simctl list -j devices available | python3 -c '
+import json, sys
+data = json.load(sys.stdin)
+runtime, name = sys.argv[1], sys.argv[2]
+matches = [d["udid"] for d in data["devices"].get(runtime, []) if d["name"] == name and d.get("isAvailable")]
+if not matches:
+    raise SystemExit(f"No available simulator named {name} for {runtime}")
+print(matches[0])
+' "$runtime_key" "$device_name"
+}
+
+capture() {
+  local device_name="$1"
+  local locale="$2"
+  local language="$3"
+  local filename="$4"
+  local udid
+  local png_path
+  local jpg_path
+  udid="$(device_id "$device_name")"
+  png_path="$output_dir/$filename"
+  jpg_path="${png_path%.png}.jpg"
+
+  xcrun simctl boot "$udid" 2>/dev/null || true
+  xcrun simctl bootstatus "$udid" -b >/dev/null
+  xcrun simctl status_bar "$udid" override \
+    --time '9:41' \
+    --batteryState charged \
+    --batteryLevel 100 \
+    --wifiBars 3 \
+    --cellularBars 4
+  xcrun simctl uninstall "$udid" "$bundle_id" 2>/dev/null || true
+  xcrun simctl install "$udid" "$app_path"
+  xcrun simctl launch "$udid" "$bundle_id" \
+    -closerScreenshotMode \
+    -AppleLanguages "($language)" \
+    -AppleLocale "$locale" >/dev/null
+  sleep 2
+  xcrun simctl io "$udid" screenshot "$png_path" >/dev/null
+  sips -s format jpeg -s formatOptions 95 "$png_path" --out "$jpg_path" >/dev/null
+  rm "$png_path"
+  xcrun simctl terminate "$udid" "$bundle_id" >/dev/null
+}
+
+capture "iPhone 17 Pro Max" "de_DE" "de" "de-DE/iphone-home.png"
+capture "iPhone 17 Pro Max" "en_US" "en" "en-US/iphone-home.png"
+capture "iPad Pro 13-inch (M5)" "de_DE" "de" "de-DE/ipad-home.png"
+capture "iPad Pro 13-inch (M5)" "en_US" "en" "en-US/ipad-home.png"
+
+echo "Store screenshots written to $output_dir"
