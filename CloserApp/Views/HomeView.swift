@@ -3,6 +3,7 @@ import SwiftUI
 struct HomeView: View {
     @Environment(JourneyStore.self) private var store
     private let journey = SampleJourney.today
+    private let season = LiturgicalSeason.current()
 
     var body: some View {
         ScrollView {
@@ -15,6 +16,8 @@ struct HomeView: View {
                         .font(.system(.largeTitle, design: .serif, weight: .semibold))
                 }
 
+                seasonHero
+
                 journeyCard
 
                 Text("Ein Schritt nach dem anderen. Es gibt nichts nachzuholen.")
@@ -24,12 +27,44 @@ struct HomeView: View {
                     .multilineTextAlignment(.center)
             }
             .padding(24)
+            .padding(.bottom, 88)
             .frame(maxWidth: 760)
             .frame(maxWidth: .infinity)
         }
         .background(Color.closerCream.opacity(0.45))
         .navigationTitle("Heute")
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private var seasonHero: some View {
+        ZStack(alignment: .bottomLeading) {
+            Image(season.imageName)
+                .resizable()
+                .scaledToFill()
+                .frame(height: 220)
+                .frame(maxWidth: .infinity)
+                .clipped()
+
+            LinearGradient(
+                colors: [.clear, .black.opacity(0.72)],
+                startPoint: .center,
+                endPoint: .bottom
+            )
+
+            VStack(alignment: .leading, spacing: 5) {
+                Text(season.title.uppercased())
+                    .font(.caption.weight(.bold))
+                    .tracking(1.2)
+                Text(season.emotion)
+                    .font(.system(.title3, design: .serif, weight: .semibold))
+            }
+            .foregroundStyle(.white)
+            .padding(20)
+        }
+        .frame(height: 220)
+        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(season.title), \(season.emotion)")
     }
 
     private var journeyCard: some View {

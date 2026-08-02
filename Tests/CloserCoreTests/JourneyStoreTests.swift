@@ -18,6 +18,22 @@ final class JourneyStoreTests: XCTestCase {
         ])
     }
 
+    func testLiturgicalSeasonsFor2026() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        func date(_ month: Int, _ day: Int) -> Date {
+            calendar.date(from: DateComponents(year: 2026, month: month, day: day))!
+        }
+
+        XCTAssertEqual(LiturgicalSeason.current(on: date(2, 18), calendar: calendar), .lent)
+        XCTAssertEqual(LiturgicalSeason.current(on: date(4, 3), calendar: calendar), .holyWeek)
+        XCTAssertEqual(LiturgicalSeason.current(on: date(4, 5), calendar: calendar), .easter)
+        XCTAssertEqual(LiturgicalSeason.current(on: date(5, 24), calendar: calendar), .pentecost)
+        XCTAssertEqual(LiturgicalSeason.current(on: date(8, 2), calendar: calendar), .ordinaryTime)
+        XCTAssertEqual(LiturgicalSeason.current(on: date(11, 29), calendar: calendar), .advent)
+        XCTAssertEqual(LiturgicalSeason.current(on: date(12, 25), calendar: calendar), .christmas)
+    }
+
     func testCompletionPersistsOnePrivateReflection() {
         let defaults = makeDefaults()
         let store = JourneyStore(defaults: defaults)
