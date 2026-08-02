@@ -4,8 +4,8 @@ struct HomeView: View {
     @Environment(JourneyStore.self) private var store
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    private let journey = SampleJourney.today
     private let season = LiturgicalSeason.current()
+    private var journey: Journey { SampleJourney.journey(for: season) }
     private var naturalSeason: NaturalSeason {
         NaturalSeason.current(hemisphere: store.hemisphere)
     }

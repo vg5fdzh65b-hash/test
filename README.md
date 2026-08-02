@@ -30,7 +30,7 @@ Closer ist ein nativer täglicher geistlicher Begleiter für iPhone und iPad. Da
 
 ## Status
 
-Erster nativer SwiftUI-Prototyp mit Onboarding, Daily Journey, lokaler Reflexion, Rückblick und Datenlöschung.
+Nativer SwiftUI-Prototyp mit Onboarding, sieben zum Kirchenjahr passenden Journey-Varianten, deutscher und englischer Lokalisierung, lokaler Reflexion, sanften Fortschritts-Insights, optionalem Catholic Mode, Rückblick und Datenlöschung.
 
 ## Lokale Entwicklung
 

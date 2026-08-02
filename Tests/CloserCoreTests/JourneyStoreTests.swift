@@ -18,6 +18,17 @@ final class JourneyStoreTests: XCTestCase {
         ])
     }
 
+    func testEveryLiturgicalSeasonHasItsOwnCompleteJourney() {
+        let journeys = LiturgicalSeason.allCases.map { SampleJourney.journey(for: $0) }
+
+        XCTAssertEqual(Set(journeys.map(\.id)).count, LiturgicalSeason.allCases.count)
+        XCTAssertEqual(Set(journeys.map(\.title)).count, LiturgicalSeason.allCases.count)
+        XCTAssertTrue(journeys.allSatisfy { $0.steps.count == 6 })
+        XCTAssertTrue(journeys.allSatisfy { journey in
+            journey.steps.allSatisfy { !$0.heading.isEmpty && !$0.body.isEmpty }
+        })
+    }
+
     func testLiturgicalSeasonsFor2026() throws {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(secondsFromGMT: 0)!
