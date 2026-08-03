@@ -29,6 +29,18 @@ final class JourneyStoreTests: XCTestCase {
         })
     }
 
+    func testEverySeasonUsesDocumentedScriptureEdition() {
+        let scriptureSteps = LiturgicalSeason.allCases.compactMap {
+            SampleJourney.journey(for: $0).steps.first { $0.kind == .scripture }
+        }
+
+        XCTAssertEqual(scriptureSteps.count, LiturgicalSeason.allCases.count)
+        XCTAssertTrue(scriptureSteps.allSatisfy { step in
+            guard let citation = step.citation else { return false }
+            return citation.contains("Lutherbibel 1912") && !citation.contains("Arbeitsübersetzung")
+        })
+    }
+
     func testLiturgicalSeasonsFor2026() throws {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(secondsFromGMT: 0)!

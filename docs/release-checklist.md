@@ -16,8 +16,8 @@ Nach grünem Preflight archivieren und hochladen: `scripts/archive_and_upload.sh
 - [x] Dynamic-Type-Test bis zur größten Bedienungshilfe-Schrift im Simulator
 - [x] VoiceOver-Beschriftungen für Fortschritt und dekorative Bilder geprüft
 - [ ] Build und UI-Test auf physischem iPhone und iPad
-- [ ] finale Bundle-ID
-- [ ] Apple Development Team
+- [x] finale Bundle-ID
+- [x] Apple Development Team
 - [ ] Distribution-Zertifikat und Provisioning Profile
 - [ ] signiertes App-Store-Archiv
 - [ ] App-Store-Validierung
@@ -25,7 +25,7 @@ Nach grünem Preflight archivieren und hochladen: `scripts/archive_and_upload.sh
 
 ## Inhalte und Recht
 
-- [ ] lizenzierte oder rechtssichere Bibelübersetzung statt Arbeitsübersetzung
+- [x] gemeinfreie Bibeltexte mit dokumentierten Quellen
 - [ ] theologische/redaktionelle Freigabe aller Journeys
 - [ ] öffentliche Support-URL
 - [ ] öffentliche Datenschutz-URL

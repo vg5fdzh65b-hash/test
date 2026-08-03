@@ -19,7 +19,7 @@ All progress, preferences, optional journal text, and feedback remain on the dev
 
 The optional “Purgatory-O-Meter” in Catholic Mode is explicitly presented as humor without a score or theological claim. It is not connected to payment, indulgences, forgiveness, or spiritual status. Version 0.1.0 contains no donation or monetization function.
 
-The bundled Scripture excerpts are marked as working translations for pre-release testing. Licensed/final editorial text must replace them before production review.
+The bundled Scripture excerpts use public-domain editions: Lutherbibel 1912 in German and the World English Bible in English. Their sources and exact excerpts are documented in `docs/scripture-sources.md`.
 
 ## Sign-in
 
