@@ -47,11 +47,20 @@ else
   fail "Version or build number could not be read"
 fi
 
-identity_count="$(security find-identity -v -p codesigning 2>/dev/null | awk '/valid identities found/ { print $1 }')"
-if [[ "${identity_count:-0}" -gt 0 ]]; then
-  pass "$identity_count valid code-signing identity/identities available"
+identity_output="$(security find-identity -v -p codesigning 2>/dev/null || true)"
+development_count="$(print -r -- "$identity_output" | awk '/"Apple Development:/ { count++ } END { print count + 0 }')"
+distribution_count="$(print -r -- "$identity_output" | awk '/"Apple Distribution:/ { count++ } END { print count + 0 }')"
+
+if [[ "$development_count" -gt 0 ]]; then
+  pass "$development_count Apple Development identity/identities available"
 else
-  fail "No valid code-signing identity is available in the login keychain"
+  fail "No Apple Development identity is available in the login keychain"
+fi
+
+if [[ "$distribution_count" -gt 0 ]]; then
+  pass "$distribution_count Apple Distribution identity/identities available"
+else
+  fail "No Apple Distribution identity is available; Personal Teams cannot upload to TestFlight"
 fi
 
 if [[ -d "$archive_path" ]]; then

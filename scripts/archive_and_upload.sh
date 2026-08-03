@@ -20,6 +20,14 @@ xcodebuild \
   -allowProvisioningUpdates \
   archive
 
+app_path="$archive_path/Products/Applications/Closer.app"
+if ! codesign --verify --deep --strict "$app_path"; then
+  print "Archive was created but is not validly signed: $app_path" >&2
+  exit 1
+fi
+
+print "Signed archive verified."
+
 print "Validating and uploading archive to App Store Connect …"
 xcodebuild \
   -exportArchive \
