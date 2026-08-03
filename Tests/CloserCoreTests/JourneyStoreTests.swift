@@ -95,14 +95,17 @@ final class JourneyStoreTests: XCTestCase {
         let now = calendar.date(from: DateComponents(year: 2026, month: 8, day: 2, hour: 12))!
         let store = JourneyStore(defaults: makeDefaults())
         store.completions = [
-            JourneyCompletion(id: UUID(), journeyID: "a", journeyTitle: "A", completedAt: now, reflection: "", feedback: .helpful),
-            JourneyCompletion(id: UUID(), journeyID: "b", journeyTitle: "B", completedAt: calendar.date(byAdding: .day, value: -6, to: now)!, reflection: "", feedback: .notHelpful),
+            JourneyCompletion(id: UUID(), journeyID: "a", journeyTitle: "A", completedAt: now, reflection: "", feedback: .helpful, feedbackReason: .reflection),
+            JourneyCompletion(id: UUID(), journeyID: "b", journeyTitle: "B", completedAt: calendar.date(byAdding: .day, value: -6, to: now)!, reflection: "", feedback: .notHelpful, feedbackReason: .reflection),
             JourneyCompletion(id: UUID(), journeyID: "c", journeyTitle: "C", completedAt: calendar.date(byAdding: .day, value: -7, to: now)!, reflection: "", feedback: nil)
         ]
 
         XCTAssertEqual(store.completionCount(inLastDays: 7, now: now, calendar: calendar), 2)
         XCTAssertEqual(store.helpfulCount, 1)
         XCTAssertEqual(store.notHelpfulCount, 1)
+        XCTAssertEqual(store.feedbackCount(for: .reflection, outcome: .helpful), 1)
+        XCTAssertEqual(store.feedbackCount(for: .reflection, outcome: .notHelpful), 1)
+        XCTAssertEqual(store.feedbackCount(for: .prayer, outcome: .helpful), 0)
     }
 
     func testFeedbackIsStoredWithoutChangingReflection() {

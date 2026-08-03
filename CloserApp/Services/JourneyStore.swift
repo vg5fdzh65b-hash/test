@@ -134,6 +134,10 @@ final class JourneyStore {
         completions.filter { $0.feedback == .notHelpful }.count
     }
 
+    func feedbackCount(for reason: JourneyFeedbackReason, outcome: JourneyFeedback) -> Int {
+        completions.filter { $0.feedbackReason == reason && $0.feedback == outcome }.count
+    }
+
     func completionCount(
         inLastDays days: Int,
         now: Date = .now,

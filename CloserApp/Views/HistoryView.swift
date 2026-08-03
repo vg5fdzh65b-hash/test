@@ -28,6 +28,36 @@ struct HistoryView: View {
                 .listRowBackground(Color.clear)
             }
 
+            if !reasonsWithFeedback.isEmpty {
+                Section("Was wirkt?") {
+                    ForEach(reasonsWithFeedback) { reason in
+                        HStack(spacing: 14) {
+                            Image(systemName: reason.systemImage)
+                                .font(.title3)
+                                .foregroundStyle(Color.closerIndigo)
+                                .frame(width: 28)
+                                .accessibilityHidden(true)
+
+                            Text(reason.title)
+                                .font(.headline)
+
+                            Spacer(minLength: 8)
+
+                            ViewThatFits(in: .horizontal) {
+                                HStack(spacing: 12) { feedbackCounts(for: reason) }
+                                VStack(alignment: .trailing, spacing: 4) { feedbackCounts(for: reason) }
+                            }
+                        }
+                        .padding(.vertical, 4)
+                        .accessibilityElement(children: .combine)
+                    }
+
+                    Text("Freiwilliges Feedback, ausschließlich lokal ausgewertet.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
             if store.catholicMode {
                 Section("Fegefeuer-O-Meter") {
                     VStack(alignment: .leading, spacing: 12) {
@@ -126,6 +156,28 @@ struct HistoryView: View {
             label: "Als hilfreich markiert",
             systemImage: "hand.thumbsup"
         )
+    }
+
+    private var reasonsWithFeedback: [JourneyFeedbackReason] {
+        JourneyFeedbackReason.allCases.filter { reason in
+            store.feedbackCount(for: reason, outcome: .helpful)
+                + store.feedbackCount(for: reason, outcome: .notHelpful) > 0
+        }
+    }
+
+    @ViewBuilder
+    private func feedbackCounts(for reason: JourneyFeedbackReason) -> some View {
+        Label(
+            "\(store.feedbackCount(for: reason, outcome: .helpful))",
+            systemImage: "hand.thumbsup.fill"
+        )
+        .foregroundStyle(.green)
+
+        Label(
+            "\(store.feedbackCount(for: reason, outcome: .notHelpful))",
+            systemImage: "hand.thumbsdown.fill"
+        )
+        .foregroundStyle(.secondary)
     }
 
     private func insightCard(value: String, label: LocalizedStringKey, systemImage: String) -> some View {
