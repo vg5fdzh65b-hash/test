@@ -43,6 +43,8 @@ Voraussetzung ist eine vollständige Xcode-Installation. Die alleinstehenden App
 
 Mit vollständigem Xcode lässt sich die XCTest-Suite über `swift test` prüfen. Ohne Xcode kann der frameworkfreie Core-Check direkt mit `swiftc` aus den Dateien unter `CloserApp/Models`, `CloserApp/Data`, `CloserApp/Services` und `Checks/CoreVerification.swift` gebaut werden.
 
+Ein entsperrtes, verbundenes iPhone lässt sich mit `scripts/install_on_device.sh` automatisch erkennen, provisionieren, signieren, installieren und starten. Beim ersten Start muss das Apple-Development-Profil einmalig unter **Einstellungen > Allgemein > VPN & Geräteverwaltung** als vertrauenswürdig bestätigt werden. Der Geräte-Build liegt bewusst außerhalb von `Documents`, damit FileProvider-Metadaten die Codesignatur nicht beschädigen.
+
 Vor Archivierung oder TestFlight-Upload prüft `scripts/app_store_preflight.sh` Xcode, Bundle-ID, Team, Signierungsidentität, Version, Screenshots, Lokalisierungen und Privacy Manifest.
 
 Sobald der Preflight grün ist, erstellt `scripts/archive_and_upload.sh` ein signiertes Release-Archiv und lädt es über Xcode zu App Store Connect hoch.
