@@ -2,7 +2,11 @@ import SwiftUI
 
 struct RootView: View {
     @Environment(JourneyStore.self) private var store
-    @State private var selectedTab = ProcessInfo.processInfo.arguments.contains("-closerInsightsMode") ? 1 : 0
+    @State private var selectedTab: Int = {
+        if ProcessInfo.processInfo.arguments.contains("-closerInsightsMode") { return 1 }
+        if ProcessInfo.processInfo.arguments.contains("-closerExploreMode") { return 2 }
+        return 0
+    }()
 
     var body: some View {
         @Bindable var store = store
@@ -21,9 +25,15 @@ struct RootView: View {
             .tabItem { Label("Rückblick", systemImage: "clock.arrow.circlepath") }
 
             NavigationStack {
-                SettingsView()
+                ExploreView()
             }
             .tag(2)
+            .tabItem { Label("Entdecken", systemImage: "safari.fill") }
+
+            NavigationStack {
+                SettingsView()
+            }
+            .tag(3)
             .tabItem { Label("Einstellungen", systemImage: "gearshape") }
         }
         .tint(.closerIndigo)

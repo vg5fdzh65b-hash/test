@@ -33,6 +33,7 @@ Nach grünem Preflight archivieren und hochladen: `scripts/archive_and_upload.sh
 - [ ] öffentliche Datenschutz-URL
 - [ ] Anbieterkennzeichnung/Impressum prüfen
 - [ ] App-Store-Datenschutzangaben mit Manifest abgleichen
+- [ ] externe Explore-Links und Altersfreigabe vor Review erneut prüfen
 - [x] Altersfreigabe-Antworten vorbereitet
 - [ ] Altersfreigabe in App Store Connect bestätigen
 

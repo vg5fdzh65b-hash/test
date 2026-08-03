@@ -15,7 +15,9 @@ To test the main flow:
 5. Open Reflect to see the locally stored completion and feedback.
 6. Open Settings to configure the local reminder, hemisphere, or optional Catholic Mode.
 
-All progress, preferences, optional journal text, and feedback remain on the device. “Delete all local data” in Settings removes them. The app contains no analytics or advertising SDK and does not transmit journal content.
+All progress, preferences, optional journal text, feedback, and Explore interaction events remain on the device. “Delete all local data” in Settings removes them. The app contains no analytics or advertising SDK and does not transmit journal content.
+
+Explore contains editorial cards with fixed context links and user-initiated YouTube/TikTok search links. These open in the system browser or installed platform app. Closer does not embed a general-purpose browser, ingest social feeds, or transmit local interaction history.
 
 The optional “Purgatory-O-Meter” in Catholic Mode is explicitly presented as humor without a score or theological claim. It is not connected to payment, indulgences, forgiveness, or spiritual status. Version 0.1.0 contains no donation or monetization function.
 
@@ -44,7 +46,7 @@ Apple states that data processed only on device and never sent to a server is no
 The current binary has:
 
 - Parental controls or age assurance: No
-- Unrestricted web access: No
+- Unrestricted web access: No; fixed external links open outside Closer and the app has no embedded browser
 - User-generated content shared with others: No
 - Messaging or chat: No
 - Advertising: No

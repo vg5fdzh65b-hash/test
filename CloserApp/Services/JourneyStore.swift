@@ -14,6 +14,7 @@ final class JourneyStore {
         static let reminderHour = "reminderHour"
         static let reminderMinute = "reminderMinute"
         static let catholicMode = "catholicMode"
+        static let topicInteractions = "topicInteractions"
     }
 
     private let defaults: UserDefaults
@@ -45,10 +46,26 @@ final class JourneyStore {
     var catholicMode: Bool {
         didSet { defaults.set(catholicMode, forKey: Keys.catholicMode) }
     }
+    var topicInteractions: [TopicInteraction] {
+        didSet { saveTopicInteractions() }
+    }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
 #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-closerExploreMode") {
+            activeStep = 0
+            reflection = ""
+            hasSeenWelcome = true
+            hemisphere = .northern
+            reminderEnabled = false
+            reminderHour = 8
+            reminderMinute = 0
+            catholicMode = false
+            topicInteractions = []
+            completions = []
+            return
+        }
         if ProcessInfo.processInfo.arguments.contains("-closerFeedbackMode") {
             activeStep = 0
             reflection = ""
@@ -58,6 +75,7 @@ final class JourneyStore {
             reminderHour = 8
             reminderMinute = 0
             catholicMode = false
+            topicInteractions = []
             completions = [
                 JourneyCompletion(
                     id: UUID(),
@@ -79,6 +97,7 @@ final class JourneyStore {
             reminderHour = 8
             reminderMinute = 0
             catholicMode = true
+            topicInteractions = []
             completions = (0..<5).map { offset in
                 JourneyCompletion(
                     id: UUID(),
@@ -101,6 +120,7 @@ final class JourneyStore {
             reminderHour = 8
             reminderMinute = 0
             catholicMode = false
+            topicInteractions = []
             completions = []
             return
         }
@@ -113,6 +133,13 @@ final class JourneyStore {
         reminderHour = defaults.object(forKey: Keys.reminderHour) == nil ? 8 : defaults.integer(forKey: Keys.reminderHour)
         reminderMinute = defaults.integer(forKey: Keys.reminderMinute)
         catholicMode = defaults.bool(forKey: Keys.catholicMode)
+
+        if let data = defaults.data(forKey: Keys.topicInteractions),
+           let decoded = try? JSONDecoder().decode([TopicInteraction].self, from: data) {
+            topicInteractions = decoded
+        } else {
+            topicInteractions = []
+        }
 
         if let data = defaults.data(forKey: Keys.completions),
            let decoded = try? JSONDecoder().decode([JourneyCompletion].self, from: data) {
@@ -179,6 +206,51 @@ final class JourneyStore {
         completions[index].feedbackReason = reason
     }
 
+    func recordTopicInteraction(
+        topicID: String,
+        kind: TopicInteractionKind,
+        now: Date = .now,
+        calendar: Calendar = .current
+    ) {
+        if kind == .viewed,
+           topicInteractions.contains(where: {
+               $0.topicID == topicID && $0.kind == .viewed && calendar.isDate($0.occurredAt, inSameDayAs: now)
+           }) {
+            return
+        }
+
+        if kind == .helpful || kind == .notHelpful {
+            topicInteractions.removeAll {
+                $0.topicID == topicID && ($0.kind == .helpful || $0.kind == .notHelpful)
+            }
+        }
+
+        topicInteractions.insert(
+            TopicInteraction(id: UUID(), topicID: topicID, kind: kind, occurredAt: now),
+            at: 0
+        )
+    }
+
+    func topicFeedback(for topicID: String) -> TopicInteractionKind? {
+        topicInteractions.first {
+            $0.topicID == topicID && ($0.kind == .helpful || $0.kind == .notHelpful)
+        }?.kind
+    }
+
+    func topicInteractionSummary() -> String {
+        let kinds: [TopicInteractionKind] = [
+            .viewed, .openedYouTube, .openedTikTok, .openedContext, .helpful, .notHelpful
+        ]
+        let topicLines = RelevantTopics.current.map { topic in
+            let values = kinds.map { kind in
+                let count = topicInteractions.filter { $0.topicID == topic.id && $0.kind == kind }.count
+                return "\(kind.rawValue)=\(count)"
+            }
+            return "\(topic.id): \(values.joined(separator: ", "))"
+        }
+        return (["Closer Explore feedback · schema 1"] + topicLines).joined(separator: "\n")
+    }
+
     func resetAllData() {
         completions = []
         activeStep = 0
@@ -189,10 +261,16 @@ final class JourneyStore {
         reminderHour = 8
         reminderMinute = 0
         catholicMode = false
+        topicInteractions = []
     }
 
     private func saveCompletions() {
         guard let data = try? JSONEncoder().encode(completions) else { return }
         defaults.set(data, forKey: Keys.completions)
+    }
+
+    private func saveTopicInteractions() {
+        guard let data = try? JSONEncoder().encode(topicInteractions) else { return }
+        defaults.set(data, forKey: Keys.topicInteractions)
     }
 }

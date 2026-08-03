@@ -41,6 +41,42 @@ final class JourneyStoreTests: XCTestCase {
         })
     }
 
+    func testRelevantTopicsUseSecurePlatformAndContextLinks() {
+        XCTAssertFalse(RelevantTopics.current.isEmpty)
+        XCTAssertTrue(RelevantTopics.current.allSatisfy { topic in
+            topic.youtubeURL.scheme == "https" &&
+            topic.youtubeURL.host == "www.youtube.com" &&
+            topic.tiktokURL.scheme == "https" &&
+            topic.tiktokURL.host == "www.tiktok.com" &&
+            topic.contextURL.scheme == "https" &&
+            !topic.contextSource.isEmpty
+        })
+    }
+
+    func testTopicInteractionsPersistAndDailyViewsAreDeduplicated() {
+        let defaults = makeDefaults()
+        let store = JourneyStore(defaults: defaults)
+        let topicID = RelevantTopics.current[0].id
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        store.reflection = "private reflection must never be exported"
+
+        store.recordTopicInteraction(topicID: topicID, kind: .viewed, now: now)
+        store.recordTopicInteraction(topicID: topicID, kind: .viewed, now: now.addingTimeInterval(30))
+        store.recordTopicInteraction(topicID: topicID, kind: .openedYouTube, now: now)
+        store.recordTopicInteraction(topicID: topicID, kind: .helpful, now: now)
+        store.recordTopicInteraction(topicID: topicID, kind: .notHelpful, now: now)
+
+        XCTAssertEqual(store.topicInteractions.filter { $0.kind == .viewed }.count, 1)
+        XCTAssertEqual(store.topicInteractions.filter { $0.kind == .openedYouTube }.count, 1)
+        XCTAssertEqual(store.topicFeedback(for: topicID), .notHelpful)
+        XCTAssertTrue(store.topicInteractionSummary().contains("openedYouTube=1"))
+        XCTAssertTrue(store.topicInteractionSummary().contains("notHelpful=1"))
+        XCTAssertFalse(store.topicInteractionSummary().contains(store.reflection))
+
+        let restored = JourneyStore(defaults: defaults)
+        XCTAssertEqual(restored.topicInteractions, store.topicInteractions)
+    }
+
     func testLiturgicalSeasonsFor2026() throws {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(secondsFromGMT: 0)!

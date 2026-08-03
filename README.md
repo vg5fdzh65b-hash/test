@@ -28,6 +28,7 @@ Closer ist ein nativer täglicher geistlicher Begleiter für iPhone und iPad. Da
 - [App-Review- und Privacy-Antworten](docs/app-review-submission.md)
 - [Datenschutzentwurf](docs/privacy-policy.md)
 - [Monetarisierung und verantwortbare Motivation](docs/monetization-and-gamification.md)
+- [Aktualität, Social Discovery und Feedback](docs/relevance-and-social.md)
 
 ## Status
 
