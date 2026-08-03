@@ -73,10 +73,17 @@ struct HistoryView: View {
                                     .padding(.top, 4)
                             }
                             if let feedback = completion.feedback {
-                                Label(
-                                    feedback == .helpful ? "Hilfreich" : "Nicht hilfreich",
-                                    systemImage: feedback == .helpful ? "hand.thumbsup" : "hand.thumbsdown"
-                                )
+                                HStack(spacing: 10) {
+                                    Label(
+                                        feedback == .helpful
+                                            ? AppText.localized("Hilfreich")
+                                            : AppText.localized("Nicht hilfreich"),
+                                        systemImage: feedback == .helpful ? "hand.thumbsup" : "hand.thumbsdown"
+                                    )
+                                    if let reason = completion.feedbackReason {
+                                        Label(reason.title, systemImage: reason.systemImage)
+                                    }
+                                }
                                 .font(.caption.weight(.semibold))
                                 .foregroundStyle(.secondary)
                                 .padding(.top, 3)

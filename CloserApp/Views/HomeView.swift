@@ -127,9 +127,9 @@ struct HomeView: View {
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 8) {
-                Text(store.hasCompletedToday ? "Journey abgeschlossen" : journey.title)
+                Text(store.hasCompletedToday ? AppText.localized("Journey abgeschlossen") : journey.title)
                     .font(.system(.title, design: .serif, weight: .semibold))
-                Text(store.hasCompletedToday ? "Dein Moment mit Gott ist sicher bewahrt." : journey.subtitle)
+                Text(store.hasCompletedToday ? AppText.localized("Dein Moment mit Gott ist sicher bewahrt.") : journey.subtitle)
                     .font(.title3)
                     .foregroundStyle(.secondary)
             }
@@ -148,13 +148,17 @@ struct HomeView: View {
                 NavigationLink {
                     JourneyView(journey: journey)
                 } label: {
-                    Text(store.activeStep > 0 ? "Journey fortsetzen" : "Journey beginnen")
+                    Text(
+                        store.activeStep > 0
+                            ? AppText.localized("Journey fortsetzen")
+                            : AppText.localized("Journey beginnen")
+                    )
                         .frame(maxWidth: .infinity)
                 }
                 .buttonStyle(PrimaryButtonStyle())
             } else if let completion = store.completions.first,
                       Calendar.current.isDateInToday(completion.completedAt),
-                      completion.feedback == nil {
+                      completion.feedback == nil || completion.feedbackReason == nil {
                 feedbackPrompt(for: completion)
             }
         }
@@ -168,12 +172,36 @@ struct HomeView: View {
 
     private func feedbackPrompt(for completion: JourneyCompletion) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("War diese Journey heute hilfreich?")
-                .font(.headline)
+            if completion.feedback == nil {
+                Text("War diese Journey heute hilfreich?")
+                    .font(.headline)
 
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 10) { feedbackButtons(for: completion) }
-                VStack(alignment: .leading, spacing: 10) { feedbackButtons(for: completion) }
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 10) { feedbackButtons(for: completion) }
+                    VStack(alignment: .leading, spacing: 10) { feedbackButtons(for: completion) }
+                }
+            } else {
+                Text(
+                    completion.feedback == .helpful
+                        ? AppText.localized("Was war besonders hilfreich?")
+                        : AppText.localized("Was sollten wir verbessern?")
+                )
+                    .font(.headline)
+                Text("Optional · bleibt auf diesem Gerät")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 132), spacing: 10)], spacing: 10) {
+                    ForEach(JourneyFeedbackReason.allCases) { reason in
+                        Button {
+                            store.setFeedbackReason(reason, for: completion.id)
+                        } label: {
+                            Label(reason.title, systemImage: reason.systemImage)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .buttonStyle(.bordered)
+                    }
+                }
             }
         }
         .accessibilityElement(children: .contain)

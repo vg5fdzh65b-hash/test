@@ -49,6 +49,27 @@ final class JourneyStore {
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
 #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-closerFeedbackMode") {
+            activeStep = 0
+            reflection = ""
+            hasSeenWelcome = true
+            hemisphere = .northern
+            reminderEnabled = false
+            reminderHour = 8
+            reminderMinute = 0
+            catholicMode = false
+            completions = [
+                JourneyCompletion(
+                    id: UUID(),
+                    journeyID: SampleJourney.today.id,
+                    journeyTitle: SampleJourney.today.title,
+                    completedAt: .now,
+                    reflection: "",
+                    feedback: .helpful
+                )
+            ]
+            return
+        }
         if ProcessInfo.processInfo.arguments.contains("-closerInsightsMode") {
             activeStep = 0
             reflection = ""
@@ -65,7 +86,8 @@ final class JourneyStore {
                     journeyTitle: SampleJourney.today.title,
                     completedAt: Calendar.current.date(byAdding: .day, value: -offset, to: .now) ?? .now,
                     reflection: offset == 0 ? AppText.localized("Mein Gedanke für heute: Ich muss nicht alles allein tragen.") : "",
-                    feedback: offset < 3 ? .helpful : (offset == 3 ? .notHelpful : nil)
+                    feedback: offset < 3 ? .helpful : (offset == 3 ? .notHelpful : nil),
+                    feedbackReason: offset < 2 ? .reflection : (offset == 2 ? .prayer : nil)
                 )
             }
             return
@@ -146,6 +168,11 @@ final class JourneyStore {
     func setFeedback(_ feedback: JourneyFeedback, for completionID: UUID) {
         guard let index = completions.firstIndex(where: { $0.id == completionID }) else { return }
         completions[index].feedback = feedback
+    }
+
+    func setFeedbackReason(_ reason: JourneyFeedbackReason, for completionID: UUID) {
+        guard let index = completions.firstIndex(where: { $0.id == completionID }) else { return }
+        completions[index].feedbackReason = reason
     }
 
     func resetAllData() {

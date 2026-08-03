@@ -56,9 +56,40 @@ struct JourneyCompletion: Identifiable, Codable, Hashable {
     let completedAt: Date
     let reflection: String
     var feedback: JourneyFeedback?
+    var feedbackReason: JourneyFeedbackReason? = nil
 }
 
 enum JourneyFeedback: String, Codable, CaseIterable {
     case helpful
     case notHelpful
+}
+
+enum JourneyFeedbackReason: String, Codable, CaseIterable, Identifiable {
+    case scripture
+    case reflection
+    case prayer
+    case pacing
+    case relevance
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .scripture: AppText.localized("Bibelwort")
+        case .reflection: AppText.localized("Impuls")
+        case .prayer: AppText.localized("Gebet")
+        case .pacing: AppText.localized("Länge & Tempo")
+        case .relevance: AppText.localized("Alltagsbezug")
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .scripture: "book.closed"
+        case .reflection: "sparkles"
+        case .prayer: "hands.sparkles"
+        case .pacing: "timer"
+        case .relevance: "heart.text.square"
+        }
+    }
 }

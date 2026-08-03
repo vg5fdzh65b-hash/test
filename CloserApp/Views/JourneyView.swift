@@ -84,7 +84,11 @@ struct JourneyView: View {
                 .buttonStyle(.bordered)
         }
 
-        Button(store.activeStep == journey.steps.count - 1 ? "Journey abschließen" : "Weiter") {
+        Button(
+            store.activeStep == journey.steps.count - 1
+                ? AppText.localized("Journey abschließen")
+                : AppText.localized("Weiter")
+        ) {
             if store.activeStep == journey.steps.count - 1 {
                 store.complete(journey)
                 dismiss()

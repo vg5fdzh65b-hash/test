@@ -112,8 +112,10 @@ final class JourneyStoreTests: XCTestCase {
         let completion = store.completions[0]
 
         store.setFeedback(.helpful, for: completion.id)
+        store.setFeedbackReason(.scripture, for: completion.id)
 
         XCTAssertEqual(store.completions[0].feedback, .helpful)
+        XCTAssertEqual(store.completions[0].feedbackReason, .scripture)
         XCTAssertEqual(store.completions[0].reflection, "Privat")
     }
 
