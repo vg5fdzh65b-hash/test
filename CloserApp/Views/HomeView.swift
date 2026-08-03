@@ -150,6 +150,11 @@ struct HomeView: View {
                         .foregroundStyle(.tertiary)
                 }
             }
+
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) { dailyPsalmActions }
+                VStack(alignment: .leading, spacing: 10) { dailyPsalmActions }
+            }
         }
         .padding(22)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -159,8 +164,29 @@ struct HomeView: View {
             RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .stroke(season.accentColor.opacity(0.16), lineWidth: 1)
         }
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(AppText.localized("Psalm des Tages")), \(dailyPsalm.citation), \(dailyPsalm.text), \(dailyPsalm.selectionReason)")
+        .accessibilityElement(children: .contain)
+    }
+
+    @ViewBuilder
+    private var dailyPsalmActions: some View {
+        Button {
+            store.toggleSavedPsalm(dailyPsalm)
+        } label: {
+            Label(
+                store.isPsalmSaved(dailyPsalm)
+                    ? AppText.localized("Gemerkt")
+                    : AppText.localized("Psalm merken"),
+                systemImage: store.isPsalmSaved(dailyPsalm) ? "heart.fill" : "heart"
+            )
+        }
+        .buttonStyle(.bordered)
+        .tint(season.accentColor)
+
+        ShareLink(item: "\(dailyPsalm.text)\n\n\(dailyPsalm.citation)\n\nCloser – A Daily Journey with God") {
+            Label(AppText.localized("Psalm teilen"), systemImage: "square.and.arrow.up")
+        }
+        .buttonStyle(.bordered)
+        .tint(season.accentColor)
     }
 
     private var journeyCard: some View {

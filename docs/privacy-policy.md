@@ -8,7 +8,7 @@ Closer verarbeitet Fortschritt, Einstellungen, freiwillige Reflexionen, Bewertun
 
 Öffnet ein Nutzer freiwillig einen externen Link, wechselt iOS zur jeweiligen Website beziehungsweise App. Ab diesem Zeitpunkt gelten die Datenschutzbedingungen des externen Anbieters, zum Beispiel YouTube, TikTok oder der verlinkten Informationsquelle. Closer übermittelt dabei keine Journal- oder Profildaten.
 
-Nutzer können sämtliche lokal gespeicherten Daten jederzeit in den Einstellungen löschen. Werden künftig Synchronisierung, Produktanalyse, Spenden oder Abonnements ergänzt, wird diese Erklärung vor Aktivierung der jeweiligen Funktion aktualisiert und erforderliche Einwilligungen werden eingeholt.
+Nutzer können sämtliche lokal gespeicherten Daten – einschließlich gemerkter Psalmen – jederzeit in den Einstellungen löschen. Werden künftig Synchronisierung, Produktanalyse, Spenden oder Abonnements ergänzt, wird diese Erklärung vor Aktivierung der jeweiligen Funktion aktualisiert und erforderliche Einwilligungen werden eingeholt.
 
 ## English
 
@@ -16,7 +16,7 @@ Closer stores progress, preferences, optional reflections, ratings, and interact
 
 When a user voluntarily opens an external link, iOS switches to the relevant website or app. From that point, the external provider's privacy terms apply, for example YouTube, TikTok, or the linked information source. Closer does not pass journal or profile data with the link.
 
-Users can delete all locally stored data at any time in Settings. If synchronization, product analytics, donations, or subscriptions are introduced in the future, this policy will be updated before those features are enabled and any required consent will be requested.
+Users can delete all locally stored data, including saved Psalms, at any time in Settings. If synchronization, product analytics, donations, or subscriptions are introduced in the future, this policy will be updated before those features are enabled and any required consent will be requested.
 
 ## Technischer Abgleich
 

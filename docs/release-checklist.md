@@ -30,6 +30,7 @@ Nach grünem Preflight archivieren und hochladen: `scripts/archive_and_upload.sh
 - [x] TestFlight-Upload (Build 0.1.0 (1), bereit zur Übermittlung)
 - [x] Watch-TestFlight-Upload (Build 0.1.0 (2), bereit zur Übermittlung)
 - [x] Psalm-des-Tages-TestFlight-Upload (Build 0.1.0 (3), bereit zur Übermittlung)
+- [x] Psalm-Favoriten-TestFlight-Upload (Build 0.1.0 (4), bereit zur Übermittlung)
 
 ## Inhalte und Recht
 

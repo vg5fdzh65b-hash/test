@@ -58,6 +58,38 @@ struct HistoryView: View {
                 }
             }
 
+            if !store.savedPsalms.isEmpty {
+                Section("Gemerkte Psalmen") {
+                    ForEach(store.savedPsalms) { psalm in
+                        VStack(alignment: .leading, spacing: 8) {
+                            HStack(alignment: .firstTextBaseline) {
+                                Text(psalm.theme)
+                                    .font(.headline)
+                                Spacer(minLength: 12)
+                                Image(systemName: "heart.fill")
+                                    .foregroundStyle(Color.closerIndigo)
+                                    .accessibilityHidden(true)
+                            }
+                            Text(psalm.text)
+                                .font(.system(.body, design: .serif))
+                            Text(psalm.citation)
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                            Text(psalm.savedAt.formatted(date: .abbreviated, time: .omitted))
+                                .font(.caption2)
+                                .foregroundStyle(.tertiary)
+                        }
+                        .padding(.vertical, 6)
+                        .accessibilityElement(children: .combine)
+                    }
+                    .onDelete(perform: store.removeSavedPsalms)
+
+                    Text("Deine Auswahl bleibt ausschließlich auf diesem Gerät.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+
             if store.catholicMode {
                 Section("Fegefeuer-O-Meter") {
                     VStack(alignment: .leading, spacing: 12) {

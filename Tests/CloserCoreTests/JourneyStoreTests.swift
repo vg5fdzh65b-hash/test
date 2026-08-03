@@ -141,6 +141,30 @@ final class JourneyStoreTests: XCTestCase {
         XCTAssertEqual(first.cycle, LiturgicalReadingCycle(sunday: .a, weekday: .two))
     }
 
+    func testSavedPsalmTogglesPersistsAndResetsLocally() {
+        let defaults = makeDefaults()
+        let store = JourneyStore(defaults: defaults)
+        let psalm = DailyPsalm.current()
+        let savedAt = Date(timeIntervalSince1970: 1_800_000_000)
+
+        XCTAssertFalse(store.isPsalmSaved(psalm))
+        store.toggleSavedPsalm(psalm, now: savedAt)
+
+        XCTAssertTrue(store.isPsalmSaved(psalm))
+        XCTAssertEqual(store.savedPsalms.count, 1)
+        XCTAssertEqual(store.savedPsalms[0].savedAt, savedAt)
+
+        let restored = JourneyStore(defaults: defaults)
+        XCTAssertEqual(restored.savedPsalms, store.savedPsalms)
+
+        restored.toggleSavedPsalm(psalm)
+        XCTAssertTrue(restored.savedPsalms.isEmpty)
+
+        restored.toggleSavedPsalm(psalm)
+        restored.resetAllData()
+        XCTAssertTrue(restored.savedPsalms.isEmpty)
+    }
+
     func testNaturalSeasonRespectsHemisphere() {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(secondsFromGMT: 0)!

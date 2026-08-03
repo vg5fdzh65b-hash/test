@@ -157,3 +157,21 @@ struct DailyPsalm: Identifiable, Equatable {
         139: Entry(number: 139, text: "HERR, du erforschest mich und kennest mich. Du verstehst meine Gedanken von ferne.", citation: "Psalm 139 · Lutherbibel 1912", theme: "Gesehen sein")
     ]
 }
+
+struct SavedPsalm: Identifiable, Codable, Hashable {
+    let number: Int
+    let text: String
+    let citation: String
+    let theme: String
+    let savedAt: Date
+
+    var id: Int { number }
+
+    init(psalm: DailyPsalm, savedAt: Date = .now) {
+        number = psalm.number
+        text = psalm.text
+        citation = psalm.citation
+        theme = psalm.theme
+        self.savedAt = savedAt
+    }
+}

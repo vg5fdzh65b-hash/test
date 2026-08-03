@@ -23,3 +23,8 @@ Aktueller Arbeitsentwurf: [MVP-PRD](mvp-prd.md)
 6. App-Store-Vorbereitung und Einreichung
 7. Apple-Watch-Begleiter: erster nativer Prototyp umgesetzt; Geräte- und TestFlight-Test ausstehend
 8. Erweiterungen für macOS und Android
+
+## Bereits ergänzte P1-Bausteine
+
+- Psalm des Tages mit liturgischen Lesezyklen und Watch-Synchronisierung
+- Lokale Psalm-Favoriten und datensparsames Teilen über das iOS-Share-Sheet

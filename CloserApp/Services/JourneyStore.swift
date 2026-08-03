@@ -15,6 +15,7 @@ final class JourneyStore {
         static let reminderMinute = "reminderMinute"
         static let catholicMode = "catholicMode"
         static let topicInteractions = "topicInteractions"
+        static let savedPsalms = "savedPsalms"
     }
 
     private let defaults: UserDefaults
@@ -54,6 +55,9 @@ final class JourneyStore {
     var topicInteractions: [TopicInteraction] {
         didSet { saveTopicInteractions() }
     }
+    var savedPsalms: [SavedPsalm] {
+        didSet { saveSavedPsalms() }
+    }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -68,6 +72,7 @@ final class JourneyStore {
             reminderMinute = 0
             catholicMode = false
             topicInteractions = []
+            savedPsalms = []
             completions = []
             return
         }
@@ -81,6 +86,7 @@ final class JourneyStore {
             reminderMinute = 0
             catholicMode = false
             topicInteractions = []
+            savedPsalms = []
             completions = [
                 JourneyCompletion(
                     id: UUID(),
@@ -103,6 +109,7 @@ final class JourneyStore {
             reminderMinute = 0
             catholicMode = true
             topicInteractions = []
+            savedPsalms = [SavedPsalm(psalm: DailyPsalm.current())]
             completions = (0..<5).map { offset in
                 JourneyCompletion(
                     id: UUID(),
@@ -126,6 +133,7 @@ final class JourneyStore {
             reminderMinute = 0
             catholicMode = false
             topicInteractions = []
+            savedPsalms = []
             completions = []
             return
         }
@@ -144,6 +152,13 @@ final class JourneyStore {
             topicInteractions = decoded
         } else {
             topicInteractions = []
+        }
+
+        if let data = defaults.data(forKey: Keys.savedPsalms),
+           let decoded = try? JSONDecoder().decode([SavedPsalm].self, from: data) {
+            savedPsalms = decoded
+        } else {
+            savedPsalms = []
         }
 
         if let data = defaults.data(forKey: Keys.completions),
@@ -278,6 +293,24 @@ final class JourneyStore {
         return (["Closer Explore feedback · schema 1"] + topicLines).joined(separator: "\n")
     }
 
+    func isPsalmSaved(_ psalm: DailyPsalm) -> Bool {
+        savedPsalms.contains { $0.number == psalm.number }
+    }
+
+    func toggleSavedPsalm(_ psalm: DailyPsalm, now: Date = .now) {
+        if let index = savedPsalms.firstIndex(where: { $0.number == psalm.number }) {
+            savedPsalms.remove(at: index)
+        } else {
+            savedPsalms.insert(SavedPsalm(psalm: psalm, savedAt: now), at: 0)
+        }
+    }
+
+    func removeSavedPsalms(at offsets: IndexSet) {
+        for index in offsets.sorted(by: >) where savedPsalms.indices.contains(index) {
+            savedPsalms.remove(at: index)
+        }
+    }
+
     func resetAllData() {
         completions = []
         activeStep = 0
@@ -289,6 +322,7 @@ final class JourneyStore {
         reminderMinute = 0
         catholicMode = false
         topicInteractions = []
+        savedPsalms = []
     }
 
     private func saveCompletions() {
@@ -299,5 +333,10 @@ final class JourneyStore {
     private func saveTopicInteractions() {
         guard let data = try? JSONEncoder().encode(topicInteractions) else { return }
         defaults.set(data, forKey: Keys.topicInteractions)
+    }
+
+    private func saveSavedPsalms() {
+        guard let data = try? JSONEncoder().encode(savedPsalms) else { return }
+        defaults.set(data, forKey: Keys.savedPsalms)
     }
 }

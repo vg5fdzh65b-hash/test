@@ -14,7 +14,7 @@ Täglich Zeit mit Gott
 
 ### Beschreibung
 
-Closer begleitet dich mit einer ruhigen, geführten Journey durch den Tag. Ein saisonal kuratierter Psalm des Tages, eine Bibelstelle, ein kurzer Impuls, Raum für private Reflexion und ein schlichtes Gebet helfen dir, bewusst Zeit mit Gott zu verbringen – ohne Leistungsdruck und ohne verlorene Serien.
+Closer begleitet dich mit einer ruhigen, geführten Journey durch den Tag. Ein saisonal kuratierter Psalm des Tages, eine Bibelstelle, ein kurzer Impuls, Raum für private Reflexion und ein schlichtes Gebet helfen dir, bewusst Zeit mit Gott zu verbringen – ohne Leistungsdruck und ohne verlorene Serien. Psalmen kannst du lokal merken und über das iOS-Share-Sheet teilen.
 
 Die App orientiert ihre Bildwelt und Psalmauswahl am christlichen Jahreskreis und an der natürlichen Jahreszeit. Im optionalen Catholic Mode werden Lesejahr A/B/C und Werktagsjahr I/II sichtbar. Auf der Apple Watch begleiten dich Psalm, Gebet und Tagesaktion. Deine Journaltexte bleiben auf deinem Gerät. Für den Einstieg brauchst du kein Konto.
 
@@ -38,7 +38,7 @@ Daily time with God
 
 ### Description
 
-Closer offers a calm, guided journey through your day. A seasonally curated Psalm of the Day, Scripture, a short reflection, space for private journaling, and a simple prayer help you spend intentional time with God — without performance pressure or lost streaks.
+Closer offers a calm, guided journey through your day. A seasonally curated Psalm of the Day, Scripture, a short reflection, space for private journaling, and a simple prayer help you spend intentional time with God — without performance pressure or lost streaks. You can save Psalms locally and share them through the iOS share sheet.
 
 The app adapts its visual atmosphere and Psalm selection to the Christian liturgical calendar and the natural season. Optional Catholic Mode shows Sunday cycle A/B/C and weekday cycle I/II. Psalm, prayer, and the daily action also accompany you on Apple Watch. Your journal entries stay on your device, and no account is required to begin.
 
