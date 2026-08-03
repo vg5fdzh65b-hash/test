@@ -93,6 +93,54 @@ final class JourneyStoreTests: XCTestCase {
         XCTAssertEqual(LiturgicalSeason.current(on: date(12, 25), calendar: calendar), .christmas)
     }
 
+    func testLiturgicalReadingCyclesChangeWithAdventAndCalendarYear() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        func date(_ year: Int, _ month: Int, _ day: Int) -> Date {
+            calendar.date(from: DateComponents(year: year, month: month, day: day, hour: 12))!
+        }
+
+        XCTAssertEqual(
+            LiturgicalReadingCycle.current(on: date(2026, 8, 3), calendar: calendar),
+            LiturgicalReadingCycle(sunday: .a, weekday: .two)
+        )
+        XCTAssertEqual(
+            LiturgicalReadingCycle.current(on: date(2026, 12, 1), calendar: calendar),
+            LiturgicalReadingCycle(sunday: .b, weekday: .two)
+        )
+        XCTAssertEqual(
+            LiturgicalReadingCycle.current(on: date(2027, 1, 10), calendar: calendar),
+            LiturgicalReadingCycle(sunday: .b, weekday: .one)
+        )
+    }
+
+    func testDailyPsalmHonorsMajorMovableFeasts() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        func date(_ month: Int, _ day: Int) -> Date {
+            calendar.date(from: DateComponents(year: 2026, month: month, day: day, hour: 12))!
+        }
+
+        XCTAssertEqual(DailyPsalm.current(on: date(2, 18), calendar: calendar).number, 51)
+        XCTAssertEqual(DailyPsalm.current(on: date(4, 5), calendar: calendar).number, 118)
+        XCTAssertEqual(DailyPsalm.current(on: date(5, 24), calendar: calendar).number, 104)
+        XCTAssertEqual(DailyPsalm.current(on: date(12, 25), calendar: calendar).number, 96)
+    }
+
+    func testDailyPsalmIsStableAndIncludesPublicDomainEdition() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        let date = calendar.date(from: DateComponents(year: 2026, month: 8, day: 3, hour: 12))!
+
+        let first = DailyPsalm.current(on: date, calendar: calendar, catholicMode: true)
+        let second = DailyPsalm.current(on: date, calendar: calendar, catholicMode: true)
+
+        XCTAssertEqual(first, second)
+        XCTAssertFalse(first.text.isEmpty)
+        XCTAssertTrue(first.citation.contains("Lutherbibel 1912") || first.citation.contains("World English Bible"))
+        XCTAssertEqual(first.cycle, LiturgicalReadingCycle(sunday: .a, weekday: .two))
+    }
+
     func testNaturalSeasonRespectsHemisphere() {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(secondsFromGMT: 0)!

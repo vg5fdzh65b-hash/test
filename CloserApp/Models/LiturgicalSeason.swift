@@ -56,14 +56,14 @@ enum LiturgicalSeason: String, Codable, CaseIterable {
         return .ordinaryTime
     }
 
-    private static func firstAdventSunday(year: Int, calendar: Calendar) -> Date {
+    static func firstAdventSunday(year: Int, calendar: Calendar) -> Date {
         let november27 = calendar.date(from: DateComponents(year: year, month: 11, day: 27))!
         let weekday = calendar.component(.weekday, from: november27)
         let daysUntilSunday = (8 - weekday) % 7
         return calendar.date(byAdding: .day, value: daysUntilSunday, to: november27)!
     }
 
-    private static func easterSunday(year: Int, calendar: Calendar) -> Date {
+    static func easterSunday(year: Int, calendar: Calendar) -> Date {
         let a = year % 19
         let b = year / 100
         let c = year % 100

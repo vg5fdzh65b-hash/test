@@ -25,6 +25,7 @@ final class PhoneWatchSyncService: NSObject, WCSessionDelegate {
         guard WCSession.isSupported() else { return }
         let season = LiturgicalSeason.current()
         let journey = SampleJourney.journey(for: season)
+        let dailyPsalm = DailyPsalm.current(catholicMode: store.catholicMode)
         let scripture = journey.steps.first(where: { $0.kind == .scripture })
         let reflection = journey.steps.first(where: { $0.kind == .reflection })
         let prayer = journey.steps.first(where: { $0.kind == .prayer })
@@ -38,6 +39,10 @@ final class PhoneWatchSyncService: NSObject, WCSessionDelegate {
             "season": season.title,
             "scripture": scripture?.body ?? "",
             "citation": scripture?.citation ?? "",
+            "psalmText": dailyPsalm.text,
+            "psalmCitation": dailyPsalm.citation,
+            "psalmLabel": "\(AppText.localized("Psalm des Tages")) · \(dailyPsalm.theme)",
+            "psalmCycle": dailyPsalm.selectionReason,
             "reflection": reflection?.body ?? "",
             "prayer": prayer?.body ?? "",
             "action": action?.body ?? "",

@@ -20,3 +20,15 @@ The app identifies each excerpt with its edition. English excerpts remain verbat
 | Pentecost | Apostelgeschichte 2,4.11 | Acts 2:4,11 |
 
 Copyright clearance does not replace final theological and editorial review.
+
+## Psalm of the Day
+
+The Psalm-of-the-Day feature uses short, unmodified excerpts from the same public-domain editions. Its selection is deterministic and offline:
+
+- fixed psalms for major celebrations such as Ash Wednesday, Easter, Pentecost and Christmas;
+- seasonally curated rotations for Advent, Christmas, Lent, Holy Week, Easter and Ordinary Time;
+- a Sunday cycle A/B/C and weekday cycle I/II indicator in Catholic Mode.
+
+The cycle follows the established lectionary year boundaries, but the curated excerpt is not presented as the official responsorial psalm for a particular Mass. Exact official lectionary assignments vary by date, celebration and local calendar and require separate licensed editorial data.
+
+Included Psalm excerpts: 1, 23, 25, 27, 42, 51, 63, 67, 80, 85, 96, 98, 104, 118, 121, 126, 130 and 139.

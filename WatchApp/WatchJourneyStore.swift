@@ -10,6 +10,10 @@ struct WatchJourneySnapshot: Codable, Equatable {
     var season: String
     var scripture: String
     var citation: String
+    var psalmText: String
+    var psalmCitation: String
+    var psalmLabel: String
+    var psalmCycle: String
     var reflection: String
     var prayer: String
     var action: String
@@ -25,6 +29,10 @@ struct WatchJourneySnapshot: Codable, Equatable {
             season: german ? "Heute" : "Today",
             scripture: german ? "Seid stille und erkennet, dass ich Gott bin." : "Be still, and know that I am God.",
             citation: german ? "Psalm 46,11" : "Psalm 46:10",
+            psalmText: german ? "Der HERR ist mein Hirte; mir wird nichts mangeln." : "The LORD is my shepherd; I shall lack nothing.",
+            psalmCitation: german ? "Psalm 23" : "Psalm 23",
+            psalmLabel: german ? "Psalm des Tages" : "Psalm of the Day",
+            psalmCycle: german ? "Saisonal kuratiert" : "Seasonally curated",
             reflection: german ? "Du musst diesen Moment nicht leisten. Du darfst einfach da sein." : "You do not have to achieve this moment. You may simply be present.",
             prayer: german ? "Gott, richte mein Herz auf dich aus und schenke mir Frieden für den nächsten Schritt." : "God, turn my heart toward you and give me peace for the next step.",
             action: german ? "Nimm einen ruhigen Atemzug mit in deinen Tag." : "Carry one quiet breath into your day.",
@@ -117,6 +125,10 @@ final class WatchJourneyStore: NSObject, WCSessionDelegate {
             season: context["season"] as? String ?? "",
             scripture: context["scripture"] as? String ?? "",
             citation: context["citation"] as? String ?? "",
+            psalmText: context["psalmText"] as? String ?? context["scripture"] as? String ?? "",
+            psalmCitation: context["psalmCitation"] as? String ?? context["citation"] as? String ?? "",
+            psalmLabel: context["psalmLabel"] as? String ?? "Psalm",
+            psalmCycle: context["psalmCycle"] as? String ?? "",
             reflection: context["reflection"] as? String ?? "",
             prayer: context["prayer"] as? String ?? "",
             action: context["action"] as? String ?? "",

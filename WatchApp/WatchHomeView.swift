@@ -8,7 +8,7 @@ struct WatchHomeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     header
-                    scriptureCard
+                    dailyPsalmCard
 
                     NavigationLink {
                         WatchPrayerView()
@@ -49,17 +49,23 @@ struct WatchHomeView: View {
         }
     }
 
-    private var scriptureCard: some View {
+    private var dailyPsalmCard: some View {
         VStack(alignment: .leading, spacing: 6) {
             Image(systemName: "book.closed.fill")
                 .foregroundStyle(.yellow)
                 .accessibilityHidden(true)
-            Text(store.snapshot.scripture)
+            Text(store.snapshot.psalmLabel.uppercased())
+                .font(.caption2.weight(.bold))
+                .foregroundStyle(.indigo)
+            Text(store.snapshot.psalmText)
                 .font(.system(.caption, design: .serif, weight: .medium))
                 .fixedSize(horizontal: false, vertical: true)
-            Text(store.snapshot.citation)
+            Text(store.snapshot.psalmCitation)
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(.secondary)
+            Text(store.snapshot.psalmCycle)
+                .font(.system(size: 9))
+                .foregroundStyle(.tertiary)
         }
         .padding(10)
         .background(.indigo.opacity(0.16), in: RoundedRectangle(cornerRadius: 14))

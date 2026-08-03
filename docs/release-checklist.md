@@ -29,10 +29,12 @@ Nach grünem Preflight archivieren und hochladen: `scripts/archive_and_upload.sh
 - [x] App-Store-Upload-Validierung
 - [x] TestFlight-Upload (Build 0.1.0 (1), bereit zur Übermittlung)
 - [x] Watch-TestFlight-Upload (Build 0.1.0 (2), bereit zur Übermittlung)
+- [x] Psalm-des-Tages-TestFlight-Upload (Build 0.1.0 (3), bereit zur Übermittlung)
 
 ## Inhalte und Recht
 
 - [x] gemeinfreie Bibeltexte mit dokumentierten Quellen
+- [x] Psalm-des-Tages-Auswahl, Lesejahrzyklen und Hochfeste automatisiert getestet
 - [ ] theologische/redaktionelle Freigabe aller Journeys
 - [ ] öffentliche Support-URL
 - [ ] öffentliche Datenschutz-URL

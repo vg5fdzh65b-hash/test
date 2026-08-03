@@ -6,6 +6,7 @@ struct HomeView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     private let season = LiturgicalSeason.current()
     private var journey: Journey { SampleJourney.journey(for: season) }
+    private var dailyPsalm: DailyPsalm { DailyPsalm.current(catholicMode: store.catholicMode) }
     private var naturalSeason: NaturalSeason {
         NaturalSeason.current(hemisphere: store.hemisphere)
     }
@@ -35,9 +36,11 @@ struct HomeView: View {
                         seasonHero
                         journeyCard
                     }
+                    dailyPsalmCard
                     journeyOverview
                 } else {
                     seasonHero
+                    dailyPsalmCard
                     journeyCard
                 }
 
@@ -117,6 +120,47 @@ struct HomeView: View {
             }
         }
         .padding(.top, 6)
+    }
+
+    private var dailyPsalmCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .firstTextBaseline) {
+                Label(AppText.localized("Psalm des Tages"), systemImage: "text.book.closed.fill")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundStyle(season.accentColor)
+                Spacer(minLength: 12)
+                Text(dailyPsalm.theme)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+
+            Text(dailyPsalm.text)
+                .font(.system(.title3, design: .serif, weight: .medium))
+                .fixedSize(horizontal: false, vertical: true)
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(dailyPsalm.citation)
+                    .font(.subheadline.weight(.semibold))
+                Text(dailyPsalm.selectionReason)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                if store.catholicMode {
+                    Text(AppText.localized("Saisonal kuratiert · kein offizieller Messtext"))
+                        .font(.caption2)
+                        .foregroundStyle(.tertiary)
+                }
+            }
+        }
+        .padding(22)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(season.accentColor.opacity(0.09))
+        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .stroke(season.accentColor.opacity(0.16), lineWidth: 1)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(AppText.localized("Psalm des Tages")), \(dailyPsalm.citation), \(dailyPsalm.text), \(dailyPsalm.selectionReason)")
     }
 
     private var journeyCard: some View {
