@@ -45,6 +45,11 @@ struct SettingsView: View {
 
             Section("Deine Daten") {
                 Label("Reflexionen bleiben auf diesem Gerät", systemImage: "lock.shield")
+                NavigationLink {
+                    PrivacyView()
+                } label: {
+                    Label("Datenschutz in Closer", systemImage: "hand.raised")
+                }
                 Button("Alle lokalen Daten löschen", role: .destructive) {
                     showingResetConfirmation = true
                 }
