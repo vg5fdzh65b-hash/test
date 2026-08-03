@@ -15,7 +15,9 @@ Nach grünem Preflight archivieren und hochladen: `scripts/archive_and_upload.sh
 - [x] lokale Unit-Tests
 - [x] Dynamic-Type-Test bis zur größten Bedienungshilfe-Schrift im Simulator
 - [x] VoiceOver-Beschriftungen für Fortschritt und dekorative Bilder geprüft
-- [ ] Build und UI-Test auf physischem iPhone und iPad
+- [x] signierter Build, Installation und App-Start auf physischem iPhone
+- [ ] manueller UI-Durchlauf auf physischem iPhone
+- [ ] Build und UI-Test auf physischem iPad
 - [x] finale Bundle-ID
 - [x] Apple Development Team
 - [ ] Distribution-Zertifikat und Provisioning Profile
