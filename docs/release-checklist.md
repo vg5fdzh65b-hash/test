@@ -20,10 +20,10 @@ Nach grünem Preflight archivieren und hochladen: `scripts/archive_and_upload.sh
 - [ ] Build und UI-Test auf physischem iPad
 - [x] finale Bundle-ID
 - [x] Apple Development Team
-- [ ] Distribution-Zertifikat und Provisioning Profile
-- [ ] signiertes App-Store-Archiv
-- [ ] App-Store-Validierung
-- [ ] TestFlight-Upload
+- [x] automatische App-Store-Signierung und Provisioning beim Export
+- [x] signiertes App-Store-Paket
+- [x] App-Store-Upload-Validierung
+- [x] TestFlight-Upload (Build 0.1.0 (1), Verarbeitung durch Apple läuft)
 
 ## Inhalte und Recht
 
