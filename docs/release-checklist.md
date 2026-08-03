@@ -7,6 +7,10 @@ Preflight ausführen: `scripts/app_store_preflight.sh`
 Nach grünem Preflight archivieren und hochladen: `scripts/archive_and_upload.sh`
 
 - [x] iPhone- und iPad-Target
+- [x] Apple-Watch-Target mit eingebettetem Companion-Build
+- [x] watchOS-Simulator-Build und App-Start
+- [x] iPhone-/Watch-Synchronisierung mit gekoppelten Simulatoren
+- [ ] Synchronisierung auf physischer Apple Watch testen
 - [x] iOS-Simulator-Build
 - [x] Release-Archiv ohne Signatur
 - [x] App-Icon 1024 × 1024, ohne Alpha
@@ -23,7 +27,8 @@ Nach grünem Preflight archivieren und hochladen: `scripts/archive_and_upload.sh
 - [x] automatische App-Store-Signierung und Provisioning beim Export
 - [x] signiertes App-Store-Paket
 - [x] App-Store-Upload-Validierung
-- [x] TestFlight-Upload (Build 0.1.0 (1), Verarbeitung durch Apple läuft)
+- [x] TestFlight-Upload (Build 0.1.0 (1), bereit zur Übermittlung)
+- [x] Watch-TestFlight-Upload (Build 0.1.0 (2), bereit zur Übermittlung)
 
 ## Inhalte und Recht
 

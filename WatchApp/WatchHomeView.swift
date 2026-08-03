@@ -1,0 +1,115 @@
+import SwiftUI
+
+struct WatchHomeView: View {
+    @Environment(WatchJourneyStore.self) private var store
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    header
+                    scriptureCard
+
+                    NavigationLink {
+                        WatchPrayerView()
+                    } label: {
+                        Label(
+                            store.completedToday ? localized("Heute vollendet", "Completed today") : localized("Gebetsmoment", "Prayer moment"),
+                            systemImage: store.completedToday ? "checkmark.circle.fill" : "hands.sparkles.fill"
+                        )
+                    }
+                    .tint(store.completedToday ? .green : .indigo)
+
+                    Label(
+                        String(format: localized("%d Momente diese Woche", "%d moments this week"), store.snapshot.recentMoments),
+                        systemImage: "heart.fill"
+                    )
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+                    .accessibilityLabel(String(format: localized("%d Momente in den letzten sieben Tagen", "%d moments in the last seven days"), store.snapshot.recentMoments))
+                }
+                .padding(.horizontal, 4)
+            }
+            .navigationTitle("Closer")
+            .navigationBarTitleDisplayMode(.inline)
+        }
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(store.snapshot.season.uppercased())
+                .font(.caption2.weight(.bold))
+                .foregroundStyle(.indigo)
+            Text(store.snapshot.title)
+                .font(.headline)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(store.snapshot.subtitle)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private var scriptureCard: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Image(systemName: "book.closed.fill")
+                .foregroundStyle(.yellow)
+                .accessibilityHidden(true)
+            Text(store.snapshot.scripture)
+                .font(.system(.caption, design: .serif, weight: .medium))
+                .fixedSize(horizontal: false, vertical: true)
+            Text(store.snapshot.citation)
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(.secondary)
+        }
+        .padding(10)
+        .background(.indigo.opacity(0.16), in: RoundedRectangle(cornerRadius: 14))
+        .accessibilityElement(children: .combine)
+    }
+
+    private func localized(_ german: String, _ english: String) -> String {
+        Locale.current.language.languageCode?.identifier == "de" ? german : english
+    }
+}
+
+struct WatchPrayerView: View {
+    @Environment(WatchJourneyStore.self) private var store
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                step(title: localized("Impuls", "Reflection"), symbol: "sparkles", text: store.snapshot.reflection)
+                step(title: localized("Gebet", "Prayer"), symbol: "hands.sparkles.fill", text: store.snapshot.prayer)
+                step(title: localized("Mitnehmen", "Carry with you"), symbol: "sun.max.fill", text: store.snapshot.action)
+
+                Button {
+                    store.completePrayerMoment()
+                } label: {
+                    Label(
+                        store.completedToday ? localized("Vollendet", "Completed") : localized("Amen · Vollenden", "Amen · Complete"),
+                        systemImage: store.completedToday ? "checkmark" : "heart.fill"
+                    )
+                }
+                .tint(store.completedToday ? .green : .indigo)
+                .disabled(store.completedToday)
+            }
+            .padding(.horizontal, 4)
+        }
+        .navigationTitle(localized("Heute", "Today"))
+    }
+
+    private func step(title: String, symbol: String, text: String) -> some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Label(title, systemImage: symbol)
+                .font(.caption.weight(.bold))
+                .foregroundStyle(.indigo)
+            Text(text)
+                .font(.system(.caption, design: .serif))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func localized(_ german: String, _ english: String) -> String {
+        Locale.current.language.languageCode?.identifier == "de" ? german : english
+    }
+}

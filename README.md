@@ -2,7 +2,7 @@
 
 **Mission:** Helping people grow closer to God, one day at a time.
 
-Closer ist ein nativer täglicher geistlicher Begleiter für iPhone und iPad. Das SwiftUI-MVP wird auf Grundlage der Produktdefinition aus Sprint 0 entwickelt.
+Closer ist ein nativer täglicher geistlicher Begleiter für iPhone, iPad und Apple Watch. Das SwiftUI-MVP wird auf Grundlage der Produktdefinition aus Sprint 0 entwickelt.
 
 ## Plattformen
 
@@ -10,10 +10,10 @@ Closer ist ein nativer täglicher geistlicher Begleiter für iPhone und iPad. Da
 
 - iPhone
 - iPad
+- Apple Watch (Tagesimpuls, Gebetsmoment und lokale iPhone-Synchronisierung)
 
 ### Später
 
-- Apple Watch
 - macOS
 - Android
 
@@ -32,13 +32,15 @@ Closer ist ein nativer täglicher geistlicher Begleiter für iPhone und iPad. Da
 
 ## Status
 
-Nativer SwiftUI-Prototyp mit Onboarding, sieben zum Kirchenjahr passenden Journey-Varianten, deutscher und englischer Lokalisierung, lokaler Reflexion, sanften Fortschritts-Insights, optionalem Catholic Mode, Rückblick und Datenlöschung.
+Nativer SwiftUI-Prototyp mit Onboarding, sieben zum Kirchenjahr passenden Journey-Varianten, deutscher und englischer Lokalisierung, lokaler Reflexion, sanften Fortschritts-Insights, optionalem Catholic Mode, Rückblick, Datenlöschung und einer begleitenden watchOS-App. Die Watch zeigt den Tagesimpuls und synchronisiert abgeschlossene Gebetsmomente; private Reflexionen verlassen das iPhone nicht.
 
 ## Lokale Entwicklung
 
 1. `Closer.xcodeproj` mit Xcode öffnen.
 2. Im Target `Closer` ein Apple Development Team und eine eigene Bundle-ID auswählen.
 3. Einen iPhone- oder iPad-Simulator auswählen und die App starten.
+
+Für die Watch-App das Scheme `Closer Watch App` und einen watchOS-Simulator auswählen. Das iPhone-Scheme bettet die Watch-App automatisch ein.
 
 Voraussetzung ist eine vollständige Xcode-Installation. Die alleinstehenden Apple Command Line Tools reichen für iOS-Simulator- und Archiv-Builds nicht aus.
 

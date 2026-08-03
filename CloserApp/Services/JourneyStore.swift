@@ -20,7 +20,12 @@ final class JourneyStore {
     private let defaults: UserDefaults
 
     var completions: [JourneyCompletion] {
-        didSet { saveCompletions() }
+        didSet {
+            saveCompletions()
+#if os(iOS) && canImport(WatchConnectivity)
+            PhoneWatchSyncService.shared.pushSnapshot(from: self)
+#endif
+        }
     }
     var activeStep: Int {
         didSet { defaults.set(activeStep, forKey: Keys.activeStep) }
@@ -147,6 +152,10 @@ final class JourneyStore {
         } else {
             completions = []
         }
+
+#if os(iOS) && canImport(WatchConnectivity)
+        PhoneWatchSyncService.shared.start(store: self)
+#endif
     }
 
     var hasCompletedToday: Bool {
@@ -194,6 +203,24 @@ final class JourneyStore {
         }
         activeStep = 0
         reflection = ""
+    }
+
+    func completeFromWatch(journeyID: String, title: String, now: Date = .now) {
+        guard !completions.contains(where: { Calendar.current.isDate($0.completedAt, inSameDayAs: now) }) else {
+            return
+        }
+        completions.insert(
+            JourneyCompletion(
+                id: UUID(),
+                journeyID: journeyID,
+                journeyTitle: title,
+                completedAt: now,
+                reflection: "",
+                feedback: nil
+            ),
+            at: 0
+        )
+        activeStep = 0
     }
 
     func setFeedback(_ feedback: JourneyFeedback, for completionID: UUID) {

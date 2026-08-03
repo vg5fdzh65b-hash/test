@@ -21,4 +21,5 @@ Aktueller Arbeitsentwurf: [MVP-PRD](mvp-prd.md)
 4. MVP-Implementierung
 5. Interne Tests und TestFlight
 6. App-Store-Vorbereitung und Einreichung
-7. Erweiterungen für Apple Watch, macOS und Android
+7. Apple-Watch-Begleiter: erster nativer Prototyp umgesetzt; Geräte- und TestFlight-Test ausstehend
+8. Erweiterungen für macOS und Android

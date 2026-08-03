@@ -187,6 +187,19 @@ final class JourneyStoreTests: XCTestCase {
         XCTAssertEqual(restored.completions.count, 1)
     }
 
+    func testWatchCompletionCreatesOneReflectionFreeMoment() {
+        let store = JourneyStore(defaults: makeDefaults())
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+
+        store.completeFromWatch(journeyID: "watch-journey", title: "Prayer moment", now: now)
+        store.completeFromWatch(journeyID: "watch-journey", title: "Prayer moment", now: now.addingTimeInterval(60))
+
+        XCTAssertEqual(store.completions.count, 1)
+        XCTAssertEqual(store.completions.first?.journeyID, "watch-journey")
+        XCTAssertEqual(store.completions.first?.journeyTitle, "Prayer moment")
+        XCTAssertEqual(store.completions.first?.reflection, "")
+    }
+
     func testResetRemovesAllLocalData() {
         let store = JourneyStore(defaults: makeDefaults())
         store.hasSeenWelcome = true
