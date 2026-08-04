@@ -31,6 +31,7 @@ Nach grünem Preflight archivieren und hochladen: `scripts/archive_and_upload.sh
 - [x] Watch-TestFlight-Upload (Build 0.1.0 (2), bereit zur Übermittlung)
 - [x] Psalm-des-Tages-TestFlight-Upload (Build 0.1.0 (3), bereit zur Übermittlung)
 - [x] Psalm-Favoriten-TestFlight-Upload (Build 0.1.0 (4), bereit zur Übermittlung)
+- [x] Support-/Datenschutz-Website gebaut, getestet und privat bereitgestellt
 
 ## Inhalte und Recht
 
@@ -39,6 +40,7 @@ Nach grünem Preflight archivieren und hochladen: `scripts/archive_and_upload.sh
 - [ ] theologische/redaktionelle Freigabe aller Journeys
 - [ ] öffentliche Support-URL
 - [ ] öffentliche Datenschutz-URL
+- [ ] Website-Zugriff nach ausdrücklicher Freigabe auf öffentlich stellen
 - [ ] Anbieterkennzeichnung/Impressum prüfen
 - [ ] App-Store-Datenschutzangaben mit Manifest abgleichen
 - [ ] externe Explore-Links und Altersfreigabe vor Review erneut prüfen

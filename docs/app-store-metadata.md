@@ -52,9 +52,9 @@ A peaceful daily journey with Scripture, reflection, and prayer, shaped by the C
 
 ## Noch erforderlich
 
-- Support-URL
+- Support-URL: `https://closer-daily-journey.pbrumsel.chatgpt.site/support` (produktiv vorbereitet; öffentlicher Zugriff ausstehend)
 - Marketing-URL (optional)
-- öffentlich erreichbare Datenschutz-URL
+- Datenschutz-URL: `https://closer-daily-journey.pbrumsel.chatgpt.site/privacy` (produktiv vorbereitet; öffentlicher Zugriff ausstehend)
 - Anbieter-/Copyright-Name
 - finale Kategorie und Altersfreigabe
 - Screenshots für iPhone und iPad auf Deutsch und Englisch
