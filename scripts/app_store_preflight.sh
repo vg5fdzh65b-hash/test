@@ -23,6 +23,16 @@ else
   fail "Full Xcode is not active. Run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer"
 fi
 
+macos_version="$(sw_vers -productVersion 2>/dev/null || true)"
+macos_build="$(sw_vers -buildVersion 2>/dev/null || true)"
+if [[ "$macos_build" == *[[:lower:]] ]]; then
+  fail "Pre-release macOS detected: ${macos_version:-unknown} (${macos_build:-unknown}). Create App Store archives on a stable macOS release."
+elif [[ -n "$macos_version" && -n "$macos_build" ]]; then
+  pass "Stable macOS build: $macos_version ($macos_build)"
+else
+  fail "macOS version/build could not be read"
+fi
+
 settings="$(xcodebuild -project Closer.xcodeproj -scheme Closer -configuration Release -showBuildSettings 2>/dev/null || true)"
 bundle_id="$(print -r -- "$settings" | awk -F ' = ' '/^[[:space:]]*PRODUCT_BUNDLE_IDENTIFIER = / { print $2; exit }')"
 team_id="$(print -r -- "$settings" | awk -F ' = ' '/^[[:space:]]*DEVELOPMENT_TEAM = / { print $2; exit }')"
