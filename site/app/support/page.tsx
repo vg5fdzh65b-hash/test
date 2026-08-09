@@ -3,17 +3,17 @@ import { Footer, Header, PageIntro } from "../site-chrome";
 
 export const metadata: Metadata = {
   title: "Support · Closer",
-  description: "Help and frequently asked questions for the Closer app.",
+  description: "Official support and frequently asked questions for Closer – A Daily Journey with God.",
 };
 
 const questions = [
   {
     q: "Where is my journal stored?",
-    a: "Your optional reflections, progress, feedback and saved Psalms are stored locally on your iPhone or iPad. Closer does not require an account and does not upload journal text.",
+    a: "Your optional reflections, progress, feedback, saved Psalms and general prayer focuses are stored locally on your iPhone or iPad. Closer does not require an account and does not upload journal or prayer text.",
   },
   {
     q: "How do I delete my data?",
-    a: "Open Settings in Closer, choose “Delete all local data” and confirm. This removes journey progress, reflections, feedback, preferences and saved Psalms from the device.",
+    a: "Open Settings in Closer, choose “Delete all local data” and confirm. This removes journey progress, reflections, feedback, preferences, saved Psalms and prayer focuses from the device.",
   },
   {
     q: "Why did my reminder not appear?",
@@ -22,6 +22,10 @@ const questions = [
   {
     q: "What is synchronized with Apple Watch?",
     a: "The public daily journey, Psalm, completion status and recent moment count can be exchanged directly between paired Apple devices. Private reflection text is never sent to the Watch.",
+  },
+  {
+    q: "Does Closer store names or written prayers?",
+    a: "No. Prayer focuses are limited to general themes such as gratitude, peace or healing. Closer does not provide a field for names, written prayers or personal prayer notes.",
   },
   {
     q: "Is the Psalm of the Day an official Mass text?",
@@ -41,18 +45,18 @@ export default function SupportPage() {
         <PageIntro
           eyebrow="Closer Support"
           title="How can we help?"
-          lead="Straightforward answers for a calm daily practice. During the beta, the fastest support channel is Send Beta Feedback in TestFlight."
+          lead="Official help for Closer on iPhone, iPad and Apple Watch. During the beta, the fastest support channel is Send Beta Feedback in TestFlight."
         />
 
         <section className="content-wrap wrap">
           <div className="contact-callout">
             <div>
               <p className="eyebrow">TestFlight beta</p>
-              <h2>Send feedback from the app’s TestFlight page</h2>
+              <h2>Send feedback securely through TestFlight</h2>
               <p>
                 This attaches the right build information without exposing your
-                reflections. A public support email will be added before the App
-                Store release.
+                reflections. Open TestFlight, select Closer, then choose “Send Beta
+                Feedback”. Please do not include journal or prayer text.
               </p>
             </div>
             <span aria-hidden="true">↗</span>
@@ -72,9 +76,9 @@ export default function SupportPage() {
             <h2>Hilfe während der TestFlight-Phase</h2>
             <p>
               Öffne TestFlight, wähle Closer und tippe auf „Beta-Feedback senden“.
-              Fortschritt, Reflexionen und gemerkte Psalmen bleiben lokal auf
-              deinem Gerät. Bitte füge einem Fehlerbericht keine privaten
-              Tagebuchtexte hinzu.
+              Fortschritt, Reflexionen, gemerkte Psalmen und allgemeine
+              Gebetsfokusse bleiben lokal auf deinem Gerät. Bitte füge einem
+              Fehlerbericht keine privaten Tagebuch- oder Gebetstexte hinzu.
             </p>
           </section>
         </section>

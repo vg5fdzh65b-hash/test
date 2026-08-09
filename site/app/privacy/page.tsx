@@ -12,7 +12,7 @@ export default function PrivacyPage() {
       <Header />
       <main>
         <PageIntro
-          eyebrow="Privacy Policy · Updated August 4, 2026"
+          eyebrow="Privacy Policy · Updated August 9, 2026"
           title="Your reflections stay yours."
           lead="Closer is designed around local storage, no account and no advertising tracking. The complete policy is available below in English and German."
         />
@@ -24,6 +24,7 @@ export default function PrivacyPage() {
               <li>No account required</li>
               <li>No advertising tracking</li>
               <li>No journal uploads</li>
+              <li>No names or written prayers collected</li>
               <li>Delete local data anytime</li>
               <li>Direct paired-device Watch sync only</li>
             </ul>
@@ -35,8 +36,10 @@ export default function PrivacyPage() {
               <h2>Privacy Policy</h2>
               <p>
                 Closer stores journey progress, preferences, optional reflections,
-                ratings, saved Psalms, and interactions with curated topics locally
-                on your device. In the current version, this content is not
+                ratings, saved Psalms, general prayer focuses, and interactions
+                with curated topics locally on your device. Prayer focuses are
+                limited to general themes; Closer does not collect names, written
+                prayers, or personal prayer notes. In the current version, this content is not
                 transmitted to Closer, its provider, or third parties. The app does
                 not use advertising tracking, does not create personal profiles,
                 and does not require an account.
@@ -46,7 +49,8 @@ export default function PrivacyPage() {
                 When the Apple Watch app is used, only the public daily journey,
                 Psalm, completion status, and the number of moments from the last
                 seven days are synchronized directly between your paired Apple
-                devices. Optional reflection text is never transferred to the Watch.
+                devices. Optional reflection text and prayer focuses are never
+                transferred to the Watch.
               </p>
               <h3>External links</h3>
               <p>
@@ -58,8 +62,8 @@ export default function PrivacyPage() {
               </p>
               <h3>Your choices</h3>
               <p>
-                You can delete all locally stored data, including saved Psalms, at
-                any time in Closer Settings. If synchronization, product analytics,
+                You can delete all locally stored data, including saved Psalms and
+                prayer focuses, at any time in Closer Settings. If synchronization, product analytics,
                 donations, or subscriptions are introduced in the future, this
                 policy will be updated before those features are enabled and any
                 required consent will be requested.
@@ -73,8 +77,11 @@ export default function PrivacyPage() {
               <h2>Datenschutzerklärung</h2>
               <p>
                 Closer speichert Journey-Fortschritt, Einstellungen, freiwillige
-                Reflexionen, Bewertungen, gemerkte Psalmen sowie Interaktionen mit
-                kuratierten Themen lokal auf deinem Gerät. Diese Inhalte werden in
+                Reflexionen, Bewertungen, gemerkte Psalmen, allgemeine
+                Gebetsfokusse sowie Interaktionen mit kuratierten Themen lokal auf
+                deinem Gerät. Gebetsfokusse sind auf allgemeine Themen begrenzt;
+                Closer erfasst keine Namen, ausformulierten Gebete oder persönlichen
+                Gebetsnotizen. Diese Inhalte werden in
                 der aktuellen Version nicht an Closer, den Anbieter oder Dritte
                 übertragen. Die App verwendet kein Werbe-Tracking, erstellt keine
                 personenbezogenen Profile und benötigt kein Benutzerkonto.
@@ -85,7 +92,7 @@ export default function PrivacyPage() {
                 öffentliche Tages-Journey, der Psalm, der Abschlussstatus und die
                 Anzahl der Momente der letzten sieben Tage direkt zwischen deinen
                 gekoppelten Apple-Geräten synchronisiert. Freiwillige
-                Reflexionstexte werden nie an die Watch übertragen.
+                Reflexionstexte und Gebetsfokusse werden nie an die Watch übertragen.
               </p>
               <h3>Externe Links</h3>
               <p>
@@ -98,7 +105,8 @@ export default function PrivacyPage() {
               <h3>Deine Wahlmöglichkeiten</h3>
               <p>
                 Du kannst sämtliche lokal gespeicherten Daten einschließlich
-                gemerkter Psalmen jederzeit in den Closer-Einstellungen löschen.
+                gemerkter Psalmen und Gebetsfokusse jederzeit in den
+                Closer-Einstellungen löschen.
                 Werden künftig Synchronisierung, Produktanalyse, Spenden oder
                 Abonnements ergänzt, wird diese Erklärung vor Aktivierung der
                 jeweiligen Funktion aktualisiert und erforderliche Zustimmung
