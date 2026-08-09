@@ -20,6 +20,7 @@ struct PrivacyView: View {
             Section("Auf diesem Gerät gespeichert") {
                 privacyRow("Freiwillige Reflexionen", systemImage: "square.and.pencil")
                 privacyRow("Journey-Fortschritt und Feedback", systemImage: "checkmark.circle")
+                privacyRow("Gebetsfokusse und lokale Zähler", systemImage: "hands.sparkles")
                 privacyRow("Einstellungen und Erinnerungszeit", systemImage: "gearshape")
             }
 

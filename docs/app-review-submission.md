@@ -13,9 +13,10 @@ To test the main flow:
 3. Move through the six steps. Journaling is optional.
 4. Complete the journey and choose Helpful or Not helpful.
 5. Open Reflect to see the locally stored completion and feedback.
-6. Open Settings to configure the local reminder, hemisphere, or optional Catholic Mode.
+6. Open Prayers to select a general focus and record one prayer moment per day. The app offers no text field for names, prayers, or personal notes.
+7. Open Settings to configure the local reminder, hemisphere, or optional Catholic Mode.
 
-All progress, preferences, optional journal text, saved Psalm favorites, feedback, and Explore interaction events remain on the device. “Delete all local data” in Settings removes them. The app contains no analytics or advertising SDK and does not transmit journal content.
+All progress, preferences, optional journal text, prayer focuses, saved Psalm favorites, feedback, and Explore interaction events remain on the device. “Delete all local data” in Settings removes them. The app contains no analytics or advertising SDK and does not transmit journal or prayer content.
 
 Explore contains editorial cards with fixed context links and user-initiated YouTube/TikTok search links. These open in the system browser or installed platform app. Closer does not embed a general-purpose browser, ingest social feeds, or transmit local interaction history.
 

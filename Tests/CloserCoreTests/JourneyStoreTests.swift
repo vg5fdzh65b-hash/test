@@ -272,6 +272,48 @@ final class JourneyStoreTests: XCTestCase {
         XCTAssertEqual(store.completions.first?.reflection, "")
     }
 
+    func testPrayerFocusPersistsWithoutFreeformContent() {
+        let defaults = makeDefaults()
+        let store = JourneyStore(defaults: defaults)
+
+        store.addPrayerIntention(focus: .peace)
+        store.addPrayerIntention(focus: .peace)
+
+        let restored = JourneyStore(defaults: defaults)
+        XCTAssertEqual(restored.prayerIntentions.count, 1)
+        XCTAssertEqual(restored.prayerIntentions.first?.focus, .peace)
+    }
+
+    func testPrayerMomentCountsAtMostOncePerCalendarDay() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        let firstDay = calendar.date(from: DateComponents(year: 2026, month: 8, day: 8, hour: 9))!
+        let nextDay = calendar.date(byAdding: .day, value: 1, to: firstDay)!
+        let store = JourneyStore(defaults: makeDefaults())
+        store.addPrayerIntention(focus: .gratitude, now: firstDay)
+        let id = try! XCTUnwrap(store.prayerIntentions.first?.id)
+
+        store.recordPrayerMoment(for: id, now: firstDay, calendar: calendar)
+        store.recordPrayerMoment(for: id, now: firstDay.addingTimeInterval(60), calendar: calendar)
+        XCTAssertEqual(store.prayerMomentCount, 1)
+
+        store.recordPrayerMoment(for: id, now: nextDay, calendar: calendar)
+        XCTAssertEqual(store.prayerMomentCount, 2)
+    }
+
+    func testPrayerFocusCanBeArchivedAndRemoved() {
+        let store = JourneyStore(defaults: makeDefaults())
+        store.addPrayerIntention(focus: .healing)
+        let id = try! XCTUnwrap(store.prayerIntentions.first?.id)
+
+        store.togglePrayerArchive(id)
+        XCTAssertTrue(store.activePrayerIntentions.isEmpty)
+        XCTAssertEqual(store.archivedPrayerIntentions.count, 1)
+
+        store.removePrayerIntention(id)
+        XCTAssertTrue(store.prayerIntentions.isEmpty)
+    }
+
     func testResetRemovesAllLocalData() {
         let store = JourneyStore(defaults: makeDefaults())
         store.hasSeenWelcome = true
@@ -282,6 +324,7 @@ final class JourneyStoreTests: XCTestCase {
         store.reminderHour = 22
         store.reminderMinute = 30
         store.catholicMode = true
+        store.addPrayerIntention(focus: .guidance)
         store.complete(SampleJourney.today)
 
         store.resetAllData()
@@ -295,5 +338,6 @@ final class JourneyStoreTests: XCTestCase {
         XCTAssertEqual(store.reminderHour, 8)
         XCTAssertEqual(store.reminderMinute, 0)
         XCTAssertFalse(store.catholicMode)
+        XCTAssertTrue(store.prayerIntentions.isEmpty)
     }
 }

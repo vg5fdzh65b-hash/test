@@ -3,8 +3,9 @@ import SwiftUI
 struct RootView: View {
     @Environment(JourneyStore.self) private var store
     @State private var selectedTab: Int = {
-        if ProcessInfo.processInfo.arguments.contains("-closerInsightsMode") { return 1 }
-        if ProcessInfo.processInfo.arguments.contains("-closerExploreMode") { return 2 }
+        if ProcessInfo.processInfo.arguments.contains("-closerPrayerMode") { return 1 }
+        if ProcessInfo.processInfo.arguments.contains("-closerInsightsMode") { return 2 }
+        if ProcessInfo.processInfo.arguments.contains("-closerExploreMode") { return 3 }
         return 0
     }()
 
@@ -19,21 +20,27 @@ struct RootView: View {
             .tabItem { Label("Heute", systemImage: "sun.max.fill") }
 
             NavigationStack {
-                HistoryView()
+                PrayerListView()
             }
             .tag(1)
+            .tabItem { Label("Gebete", systemImage: "hands.sparkles.fill") }
+
+            NavigationStack {
+                HistoryView()
+            }
+            .tag(2)
             .tabItem { Label("Rückblick", systemImage: "clock.arrow.circlepath") }
 
             NavigationStack {
                 ExploreView()
             }
-            .tag(2)
+            .tag(3)
             .tabItem { Label("Entdecken", systemImage: "safari.fill") }
 
             NavigationStack {
                 SettingsView()
             }
-            .tag(3)
+            .tag(4)
             .tabItem { Label("Einstellungen", systemImage: "gearshape") }
         }
         .tint(.closerIndigo)

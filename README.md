@@ -33,7 +33,7 @@ Closer ist ein nativer täglicher geistlicher Begleiter für iPhone, iPad und Ap
 
 ## Status
 
-Nativer SwiftUI-Prototyp mit Onboarding, sieben zum Kirchenjahr passenden Journey-Varianten, saisonalem Psalm des Tages, lokaler Psalm-Sammlung und Share-Sheet, deutscher und englischer Lokalisierung, lokaler Reflexion, sanften Fortschritts-Insights, optionalem Catholic Mode, Rückblick, Datenlöschung und einer begleitenden watchOS-App. Die Watch zeigt den Tagesimpuls und Psalm, synchronisiert abgeschlossene Gebetsmomente; private Reflexionen verlassen das iPhone nicht.
+Nativer SwiftUI-Prototyp mit Onboarding, sieben zum Kirchenjahr passenden Journey-Varianten, saisonalem Psalm des Tages, lokaler Psalm-Sammlung und Share-Sheet, deutscher und englischer Lokalisierung, lokaler Reflexion, textfreier Gebetsfokus-Liste, sanften Fortschritts-Insights, optionalem Catholic Mode, Rückblick, Datenlöschung und einer begleitenden watchOS-App. Die Watch zeigt den Tagesimpuls und Psalm, synchronisiert abgeschlossene Gebetsmomente; private Reflexionen und Gebetsfokusse verlassen das iPhone nicht.
 
 ## Lokale Entwicklung
 

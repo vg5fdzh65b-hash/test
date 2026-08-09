@@ -16,6 +16,7 @@ final class JourneyStore {
         static let catholicMode = "catholicMode"
         static let topicInteractions = "topicInteractions"
         static let savedPsalms = "savedPsalms"
+        static let prayerIntentions = "prayerIntentions"
     }
 
     private let defaults: UserDefaults
@@ -58,10 +59,38 @@ final class JourneyStore {
     var savedPsalms: [SavedPsalm] {
         didSet { saveSavedPsalms() }
     }
+    var prayerIntentions: [PrayerIntention] = [] {
+        didSet { savePrayerIntentions() }
+    }
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
 #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-closerPrayerMode") {
+            activeStep = 0
+            reflection = ""
+            hasSeenWelcome = true
+            hemisphere = .northern
+            reminderEnabled = false
+            reminderHour = 8
+            reminderMinute = 0
+            catholicMode = false
+            topicInteractions = []
+            savedPsalms = []
+            prayerIntentions = [
+                PrayerIntention(
+                    focus: .peace,
+                    lastPrayedAt: .now,
+                    prayerCount: 4
+                ),
+                PrayerIntention(
+                    focus: .lovedOnes,
+                    prayerCount: 2
+                )
+            ]
+            completions = []
+            return
+        }
         if ProcessInfo.processInfo.arguments.contains("-closerExploreMode") {
             activeStep = 0
             reflection = ""
@@ -159,6 +188,11 @@ final class JourneyStore {
             savedPsalms = decoded
         } else {
             savedPsalms = []
+        }
+
+        if let data = defaults.data(forKey: Keys.prayerIntentions),
+           let decoded = try? JSONDecoder().decode([PrayerIntention].self, from: data) {
+            prayerIntentions = decoded
         }
 
         if let data = defaults.data(forKey: Keys.completions),
@@ -311,6 +345,62 @@ final class JourneyStore {
         }
     }
 
+    var activePrayerIntentions: [PrayerIntention] {
+        prayerIntentions.filter { !$0.isArchived }
+    }
+
+    var archivedPrayerIntentions: [PrayerIntention] {
+        prayerIntentions.filter { $0.isArchived }
+    }
+
+    var prayerMomentCount: Int {
+        prayerIntentions.reduce(0) { $0 + $1.prayerCount }
+    }
+
+    func addPrayerIntention(focus: PrayerFocus, now: Date = .now) {
+        guard !prayerIntentions.contains(where: { $0.focus == focus && !$0.isArchived }) else { return }
+        prayerIntentions.insert(
+            PrayerIntention(
+                focus: focus,
+                createdAt: now
+            ),
+            at: 0
+        )
+    }
+
+    func hasPrayedToday(
+        for intentionID: UUID,
+        now: Date = .now,
+        calendar: Calendar = .current
+    ) -> Bool {
+        guard let lastPrayedAt = prayerIntentions.first(where: { $0.id == intentionID })?.lastPrayedAt else {
+            return false
+        }
+        return calendar.isDate(lastPrayedAt, inSameDayAs: now)
+    }
+
+    func recordPrayerMoment(
+        for intentionID: UUID,
+        now: Date = .now,
+        calendar: Calendar = .current
+    ) {
+        guard let index = prayerIntentions.firstIndex(where: { $0.id == intentionID }),
+              !hasPrayedToday(for: intentionID, now: now, calendar: calendar) else {
+            return
+        }
+        prayerIntentions[index].lastPrayedAt = now
+        prayerIntentions[index].prayerCount += 1
+    }
+
+    func togglePrayerArchive(_ intentionID: UUID) {
+        guard let index = prayerIntentions.firstIndex(where: { $0.id == intentionID }) else { return }
+        prayerIntentions[index].isArchived.toggle()
+    }
+
+    func removePrayerIntention(_ intentionID: UUID) {
+        prayerIntentions.removeAll { $0.id == intentionID }
+    }
+
     func resetAllData() {
         completions = []
         activeStep = 0
@@ -323,6 +413,7 @@ final class JourneyStore {
         catholicMode = false
         topicInteractions = []
         savedPsalms = []
+        prayerIntentions = []
     }
 
     private func saveCompletions() {
@@ -338,5 +429,10 @@ final class JourneyStore {
     private func saveSavedPsalms() {
         guard let data = try? JSONEncoder().encode(savedPsalms) else { return }
         defaults.set(data, forKey: Keys.savedPsalms)
+    }
+
+    private func savePrayerIntentions() {
+        guard let data = try? JSONEncoder().encode(prayerIntentions) else { return }
+        defaults.set(data, forKey: Keys.prayerIntentions)
     }
 }

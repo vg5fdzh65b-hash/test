@@ -71,7 +71,7 @@ struct SettingsView: View {
                 store.resetAllData()
             }
         } message: {
-            Text("Fortschritt und Reflexionen werden von diesem Gerät entfernt.")
+            Text("Fortschritt, Reflexionen, Psalmen und Gebetsfokusse werden von diesem Gerät entfernt.")
         }
         .alert("Benachrichtigungen sind deaktiviert", isPresented: $showingReminderPermissionAlert) {
             Button("OK", role: .cancel) {}
