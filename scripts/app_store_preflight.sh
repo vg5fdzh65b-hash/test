@@ -3,7 +3,7 @@
 set -u
 
 repository_dir="${0:A:h:h}"
-archive_path="$repository_dir/.build/Closer.xcarchive"
+archive_path="$repository_dir/.build/Closer-AppStore.xcarchive"
 failures=0
 warnings=0
 
@@ -75,10 +75,31 @@ fi
 
 if [[ -d "$archive_path" ]]; then
   archive_bundle_id="$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:CFBundleIdentifier' "$archive_path/Info.plist" 2>/dev/null || true)"
+  archive_build="$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:CFBundleVersion' "$archive_path/Info.plist" 2>/dev/null || true)"
+  archive_app="$archive_path/Products/Applications/Closer.app"
+  archive_watch_app="$archive_app/Watch/Closer Watch App.app"
   if [[ -n "$archive_bundle_id" ]]; then
     pass "Archive exists: $archive_path ($archive_bundle_id)"
   else
     warn "Archive exists but has no readable application metadata"
+  fi
+
+  if [[ "$archive_build" == "$build_number" ]]; then
+    pass "Archive matches current build number: $archive_build"
+  else
+    warn "Archive build (${archive_build:-unknown}) does not match project build $build_number"
+  fi
+
+  if [[ -d "$archive_watch_app" ]]; then
+    archive_watch_build="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$archive_watch_app/Info.plist" 2>/dev/null || true)"
+    archive_companion_id="$(/usr/libexec/PlistBuddy -c 'Print :WKCompanionAppBundleIdentifier' "$archive_watch_app/Info.plist" 2>/dev/null || true)"
+    if [[ "$archive_watch_build" == "$archive_build" && "$archive_companion_id" == "$bundle_id" ]]; then
+      pass "Embedded Watch app matches build $archive_watch_build and companion $archive_companion_id"
+    else
+      fail "Embedded Watch metadata does not match the iOS archive"
+    fi
+  else
+    fail "Archive is missing the embedded Watch app"
   fi
 else
   warn "No archive found at $archive_path"
