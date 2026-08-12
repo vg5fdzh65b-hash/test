@@ -16,6 +16,13 @@ cd "$repository_dir"
 print "Closer App Store preflight"
 print ""
 
+shared_scheme="Closer.xcodeproj/xcshareddata/xcschemes/Closer.xcscheme"
+if [[ -f "$shared_scheme" ]] && xmllint --noout "$shared_scheme" >/dev/null 2>&1; then
+  pass "Shared Closer scheme is committed for Xcode Cloud"
+else
+  fail "Shared Closer scheme is missing or invalid; Xcode Cloud cannot archive reliably"
+fi
+
 developer_dir="$(xcode-select -p 2>/dev/null || true)"
 if [[ "$developer_dir" == *"Xcode.app/Contents/Developer"* ]]; then
   pass "Full Xcode is active: $developer_dir"
