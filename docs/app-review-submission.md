@@ -1,6 +1,30 @@
-# App Review Submission – Version 0.1.0
+# App Review Submission – Version 1.0
 
-Status: Einreichungsentwurf. Kontaktdaten, URLs und die von App Store Connect berechnete Altersfreigabe müssen vor dem Absenden ergänzt beziehungsweise bestätigt werden.
+Status: Antwortentwurf für Apples Guideline-2.1-Rückfrage vom 15. August 2026. Die Bildschirmaufnahme muss vor dem erneuten Absenden auf dem physischen Testgerät erstellt und angehängt werden.
+
+## Guideline 2.1 response (English)
+
+Thank you for reviewing Closer. Please find the requested information below.
+
+1. **Physical-device recording:** We have attached a screen recording captured on an iPhone 16 Pro running iOS 27.0. It starts with a fresh launch and demonstrates onboarding, the Today screen, Psalm of the Day, the complete six-step journey, optional local feedback, Reflect, Prayers, Explore, Settings, Catholic Mode, and deletion of local data. Closer has no registration, login, paid content, purchases, subscriptions, shared user-generated content, or tracking prompts.
+
+2. **Test devices and operating systems:**
+   - iPhone 16 Pro — iOS 27.0 (physical device)
+   - iPhone 17 — iOS 26.5 Simulator
+   - iPad Pro 13-inch (M5) — iPadOS 27.0 Simulator
+   - Apple Watch Series 11 (46 mm) — watchOS 26.5 Simulator, paired with the iPhone app
+
+3. **Functions, audience, problem, and value:** Closer is a bilingual Christian daily-reflection app for adults, with secondary relevance for younger people and people exploring Christianity. It offers a calm, structured daily practice shaped by the Christian year: a seasonally curated Psalm, Scripture, reflection, private journaling, prayer, and one practical action. It helps people create a short, intentional moment with God without an account, advertising, performance pressure, or punitive streaks.
+
+4. **Access and setup:** No login, credentials, sample files, backend, or special network is required. On first launch, complete the short welcome flow. On Today, choose “Begin journey,” move through all six steps, and complete the journey. Reflect shows locally stored completions and optional feedback. Prayers stores only general focus categories and local counters, never prayer text. Settings contains an optional local reminder, hemisphere choice, Catholic Mode, privacy information, and “Delete all local data.” Explore contains editorial context links that open only after a user action in the system browser or the relevant installed app.
+
+5. **External services, tools, and platforms:** Core functionality is completely offline and uses only Apple system frameworks, including SwiftUI, UserNotifications for optional local reminders, WatchConnectivity for local paired-device synchronization, and the iOS share sheet. Closer has no backend, authentication provider, analytics SDK, advertising SDK, payment processor, AI service, or remote content feed. User-initiated Explore links can open YouTube, TikTok, the International Committee of the Red Cross, and Religions for Peace outside Closer; these services do not deliver the app’s core functionality and receive no journal, prayer, profile, or interaction data from Closer.
+
+6. **Regional differences:** The feature set is consistent in all territories where the app is available. The interface follows the device language (German or English), dates follow the device locale, and users may select northern or southern hemisphere for natural-season presentation. Optional Catholic Mode is user-controlled and available consistently; it does not change access, pricing, or regional availability.
+
+7. **Protected material and authorization:** Closer is not a regulated service and does not provide medical, financial, or legal advice. Scripture excerpts are short, unmodified passages from public-domain editions: Lutherbibel 1912 for German and World English Bible for English. Edition names are shown with the excerpts. Public-domain documentation is available at https://ebible.org/deu1912/copyright.htm and https://ebible.org/engwebp/copyright.htm. The seasonal artwork and app interface are original assets prepared for Closer. The app does not claim affiliation with or endorsement by a church, diocese, or other religious institution.
+
+We have also copied these details into the App Review Information notes for future submissions. Please let us know if any further information is required.
 
 ## App Review Notes (English)
 
@@ -20,7 +44,7 @@ All progress, preferences, optional journal text, prayer focuses, saved Psalm fa
 
 Explore contains editorial cards with fixed context links and user-initiated YouTube/TikTok search links. These open in the system browser or installed platform app. Closer does not embed a general-purpose browser, ingest social feeds, or transmit local interaction history.
 
-The optional “Purgatory-O-Meter” in Catholic Mode is explicitly presented as humor without a score or theological claim. It is not connected to payment, indulgences, forgiveness, or spiritual status. Version 0.1.0 contains no donation or monetization function.
+The optional “Purgatory-O-Meter” in Catholic Mode is explicitly presented as humor without a score or theological claim. It is not connected to payment, indulgences, forgiveness, or spiritual status. Version 1.0 contains no donation or monetization function.
 
 The bundled Scripture excerpts use public-domain editions: Lutherbibel 1912 in German and the World English Bible in English. Their sources and exact excerpts are documented in `docs/scripture-sources.md`.
 
