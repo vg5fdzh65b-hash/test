@@ -1,6 +1,19 @@
 # App Review Submission – Version 1.0
 
-Status: Am 15. August 2026 mit einer Bildschirmaufnahme vom physischen iPhone 16 Pro beantwortet und erneut eingereicht. App Store Connect zeigt für Version 1.0, Build 3, den Status „Warten auf Prüfung“ (Übermittlungskennung `f2e03641-8061-41f9-b963-f661ea296319`).
+Status: Apples erste Guideline-2.1-Rückfrage wurde am 15. August 2026 mit einer Bildschirmaufnahme vom physischen iPhone 16 Pro beantwortet. Bei der anschließenden Prüfung wurde eine versehentlich aktivierte Kids-Category-Einstufung gefunden und vor der ersten Freigabe entfernt. Die Store-Kategorien wurden auf Lifestyle (primär) und Bücher (sekundär) korrigiert, Apples Guideline-1.3-Fragen wurden vollständig beantwortet und Version 1.0 (Build 3) erneut eingereicht. App Store Connect zeigt „Warten auf Prüfung“. Übermittlungskennung: `f2e03641-8061-41f9-b963-f661ea296319`.
+
+## Guideline 1.3 / Kids Category response (English)
+
+Thank you for pointing this out. Closer is designed primarily for adults aged 25–65 and was not intended for the Kids Category. “Made for Kids / Recommended for Kids (ages 9–11)” had been selected inadvertently in App Store Connect. We have now changed that setting to “Not Applicable” before the app's first approval. The calculated 4+ content rating remains unchanged, but Closer is no longer designated as a Kids Category app. We also corrected the store categories to Lifestyle (primary) and Books (secondary).
+
+For completeness, here are the requested answers:
+
+1. **Third-party analytics:** No. The app contains no third-party analytics SDK and does not send analytics or interaction data to us or to any third party.
+2. **Third-party advertising:** No. The app contains no advertising, advertising SDK, attribution SDK, or advertising identifier use.
+3. **Data shared with third parties:** No user or device data is shared with third parties. Optional communication with the paired Apple Watch uses Apple's WatchConnectivity directly between the user's devices; no server is involved. User-initiated external links open in the system browser or the relevant installed app, and Closer passes no journal, prayer, profile, or interaction data in those links.
+4. **Other user or device data collection:** The developer does not collect user or device data. Preferences, completion history, optional journal text, general prayer-focus categories, saved Psalms, feedback, and reminder settings are stored only on the user's device. Users can delete all locally stored data in Settings. The app has no account, backend, tracking, remote analytics, or cloud synchronization.
+
+Please continue reviewing the existing version 1.0, build 3. No binary change is required for this metadata correction.
 
 ## Guideline 2.1 response (English)
 
