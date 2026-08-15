@@ -1,6 +1,6 @@
 # App Review Submission – Version 1.0
 
-Status: Antwortentwurf für Apples Guideline-2.1-Rückfrage vom 15. August 2026. Die Bildschirmaufnahme muss vor dem erneuten Absenden auf dem physischen Testgerät erstellt und angehängt werden.
+Status: Am 15. August 2026 mit einer Bildschirmaufnahme vom physischen iPhone 16 Pro beantwortet und erneut eingereicht. App Store Connect zeigt für Version 1.0, Build 3, den Status „Warten auf Prüfung“ (Übermittlungskennung `f2e03641-8061-41f9-b963-f661ea296319`).
 
 ## Guideline 2.1 response (English)
 
