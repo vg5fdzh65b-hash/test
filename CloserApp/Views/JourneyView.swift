@@ -53,7 +53,7 @@ struct JourneyView: View {
                         TextField("Deine private Reflexion", text: $store.reflection, axis: .vertical)
                             .lineLimit(5...10)
                             .textFieldStyle(.roundedBorder)
-                            .accessibilityHint("Dieser Text bleibt auf deinem Gerät")
+                            .accessibilityHint(AppText.localized("Dieser Text bleibt auf deinem Gerät"))
                     }
                 }
                 .padding(28)

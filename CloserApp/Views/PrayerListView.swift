@@ -2,6 +2,7 @@ import SwiftUI
 
 struct PrayerListView: View {
     @Environment(JourneyStore.self) private var store
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var showingAddPrayer = false
 
     var body: some View {
@@ -14,9 +15,16 @@ struct PrayerListView: View {
                     Text("Wähle allgemeine Themen, die du vor Gott bringen möchtest. Closer speichert keine Namen, Gebete oder persönlichen Notizen.")
                         .foregroundStyle(.secondary)
 
-                    HStack(spacing: 24) {
-                        summaryValue(store.activePrayerIntentions.count, label: "Aktive Fokusse")
-                        summaryValue(store.prayerMomentCount, label: "Gebetsmomente")
+                    Group {
+                        if dynamicTypeSize.isAccessibilitySize {
+                            VStack(alignment: .leading, spacing: 12) {
+                                prayerSummary
+                            }
+                        } else {
+                            HStack(spacing: 24) {
+                                prayerSummary
+                            }
+                        }
                     }
                 }
                 .padding(18)
@@ -83,6 +91,12 @@ struct PrayerListView: View {
         .accessibilityElement(children: .combine)
     }
 
+    @ViewBuilder
+    private var prayerSummary: some View {
+        summaryValue(store.activePrayerIntentions.count, label: "Aktive Fokusse")
+        summaryValue(store.prayerMomentCount, label: "Gebetsmomente")
+    }
+
     private func prayerRow(_ intention: PrayerIntention) -> some View {
         let prayedToday = store.hasPrayedToday(for: intention.id)
         return HStack(spacing: 14) {
@@ -112,7 +126,11 @@ struct PrayerListView: View {
             .buttonStyle(.plain)
             .foregroundStyle(prayedToday ? Color.green : Color.closerIndigo)
             .disabled(prayedToday)
-            .accessibilityLabel(prayedToday ? "Heute begleitet" : "Heute beten")
+            .accessibilityLabel(
+                prayedToday
+                    ? AppText.localized("Heute begleitet")
+                    : AppText.localized("Heute beten")
+            )
             .accessibilityHint(String(format: AppText.localized("%d Gebetsmomente"), intention.prayerCount))
         }
         .padding(.vertical, 6)
