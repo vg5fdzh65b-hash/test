@@ -9,6 +9,16 @@ final class JourneyStoreTests: XCTestCase {
         return UserDefaults(suiteName: suite)!
     }
 
+    func testAppBuildInfoFormatsVersionAndBuildForSupport() {
+        XCTAssertEqual(
+            AppBuildInfo(version: "1.0", build: "9").displayValue,
+            "1.0 (9)"
+        )
+        XCTAssertEqual(AppBuildInfo(version: "1.0", build: "").displayValue, "1.0")
+        XCTAssertEqual(AppBuildInfo(version: "", build: "9").displayValue, "9")
+        XCTAssertEqual(AppBuildInfo(version: "", build: "").displayValue, "—")
+    }
+
     func testSampleJourneyHasExpectedStructure() {
         let journey = SampleJourney.today
 

@@ -56,7 +56,7 @@ struct SettingsView: View {
             }
 
             Section("Über Closer") {
-                LabeledContent("Version", value: "0.1.0")
+                LabeledContent("Version", value: AppBuildInfo.current.displayValue)
                 Text("Helping people grow closer to God, one day at a time.")
                     .foregroundStyle(.secondary)
             }
