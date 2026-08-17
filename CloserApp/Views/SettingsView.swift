@@ -1,7 +1,9 @@
 import SwiftUI
+import UIKit
 
 struct SettingsView: View {
     @Environment(JourneyStore.self) private var store
+    @Environment(\.openURL) private var openURL
     @State private var showingResetConfirmation = false
     @State private var showingReminderPermissionAlert = false
 
@@ -74,6 +76,10 @@ struct SettingsView: View {
             Text("Fortschritt, Reflexionen, Psalmen und Gebetsfokusse werden von diesem Gerät entfernt.")
         }
         .alert("Benachrichtigungen sind deaktiviert", isPresented: $showingReminderPermissionAlert) {
+            Button("Einstellungen öffnen") {
+                guard let settingsURL = URL(string: UIApplication.openSettingsURLString) else { return }
+                openURL(settingsURL)
+            }
             Button("OK", role: .cancel) {}
         } message: {
             Text("Du kannst Benachrichtigungen später in den iOS-Einstellungen für Closer erlauben.")
