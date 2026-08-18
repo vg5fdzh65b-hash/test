@@ -2,6 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Footer, Header } from "./site-chrome";
 
+const appStoreUrl =
+  "https://apps.apple.com/app/closer-daily-journey-with-god/id6797621396";
+
 export default function Home() {
   return (
     <div className="site-shell">
@@ -16,13 +19,18 @@ export default function Home() {
               thoughtfully designed for iPhone, iPad and Apple Watch.
             </p>
             <div className="hero-actions">
-              <Link className="primary-link" href="/support">
-                Get support
-              </Link>
-              <Link className="secondary-link" href="/privacy">
-                Privacy policy
-              </Link>
+              <a
+                className="primary-link"
+                href={appStoreUrl}
+                aria-label="Download Closer free on the App Store"
+              >
+                Download Closer
+              </a>
+              <Link className="secondary-link" href="/support">Get support</Link>
             </div>
+            <p className="availability-note">
+              Free on the App Store · iPhone, iPad and Apple Watch
+            </p>
           </div>
           <div className="hero-visual" aria-label="A sunlit path through olive trees">
             <Image
@@ -38,6 +46,12 @@ export default function Home() {
               <strong>Growth &amp; faithfulness</strong>
             </div>
           </div>
+        </section>
+
+        <section className="trust-strip wrap" aria-label="Closer privacy promises">
+          <p><strong>No account</strong><span>Begin without signing up</span></p>
+          <p><strong>No advertising</strong><span>Your attention is not for sale</span></p>
+          <p><strong>Private reflections</strong><span>Your words stay on your device</span></p>
         </section>
 
         <section className="promise wrap" aria-labelledby="promise-title">

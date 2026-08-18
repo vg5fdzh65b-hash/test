@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <rect width="1080" height="1920" fill="#f7f4ec"/>
+  <text x="540" y="138" fill="#443b82" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="4" text-anchor="middle">BEGIN GENTLY</text>
+  <text x="540" y="235" fill="#1e211d" font-family="Georgia, serif" font-size="70" font-weight="700" text-anchor="middle">One Psalm.</text>
+  <rect x="255" y="320" width="570" height="1280" rx="66" fill="#fffdf8" stroke="#d9d5cb" stroke-width="6"/>
+  <image href="store/screenshots/en-US/iphone-home.jpg" x="281" y="348" width="518" height="1226" preserveAspectRatio="xMidYMid slice"/>
+  <text x="540" y="1720" fill="#1e211d" font-family="Arial, sans-serif" font-size="48" font-weight="700" text-anchor="middle">One reflection.</text>
+  <text x="540" y="1792" fill="#64685f" font-family="Arial, sans-serif" font-size="38" text-anchor="middle">One quiet prayer.</text>
+</svg>

@@ -162,6 +162,13 @@ h2 {
   margin-top: 36px;
 }
 
+.availability-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+
 .primary-link,
 .secondary-link {
   display: inline-flex;
@@ -226,6 +233,39 @@ h2 {
   font-family: var(--font-serif), serif;
   font-size: clamp(2rem, 3vw, 3.1rem);
   line-height: 1;
+}
+
+.trust-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow: hidden;
+  margin-bottom: 88px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--paper);
+  box-shadow: 0 12px 46px rgba(35, 44, 34, 0.06);
+}
+
+.trust-strip p {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 25px 28px;
+}
+
+.trust-strip p + p {
+  border-left: 1px solid var(--line);
+}
+
+.trust-strip strong {
+  color: var(--green);
+  font-family: var(--font-serif), serif;
+  font-size: 1.32rem;
+}
+
+.trust-strip span {
+  color: var(--muted);
+  font-size: 0.86rem;
 }
 
 .promise {
@@ -556,6 +596,15 @@ blockquote cite {
 
   .privacy-summary {
     position: static;
+  }
+
+  .trust-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .trust-strip p + p {
+    border-top: 1px solid var(--line);
+    border-left: 0;
   }
 }
 

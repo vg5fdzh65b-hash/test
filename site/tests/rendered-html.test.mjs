@@ -28,8 +28,13 @@ test("renders the Closer landing page with public resources", async () => {
   const html = await response.text();
 
   assert.match(html, /Closer · A Daily Journey with God/);
+  assert.match(html, /Download Closer/);
+  assert.match(html, /apps\.apple\.com\/app\/closer-daily-journey-with-god\/id6797621396/);
+  assert.match(html, /apple-itunes-app/);
+  assert.match(html, /app-id=6797621396/);
+  assert.match(html, /No account/);
   assert.match(html, /Get support/);
-  assert.match(html, /Privacy policy/);
+  assert.match(html, />Privacy</);
   assert.match(html, /https:\/\/closer\.example\/og\.png/);
   assert.doesNotMatch(html, /_vinext\/image/);
   assert.doesNotMatch(html, /codex-preview|SkeletonPreview|Starter Project/);

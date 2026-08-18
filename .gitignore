@@ -6,3 +6,4 @@ xcuserdata/
 *.xcuserstate
 *.ipa
 *.dSYM.zip
+marketing/generated/scene-*.png

@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 
+const appStoreUrl =
+  "https://apps.apple.com/app/closer-daily-journey-with-god/id6797621396";
+
 export function Header() {
   return (
     <header className="topbar">
@@ -13,6 +16,7 @@ export function Header() {
           </span>
         </Link>
         <nav aria-label="Primary navigation">
+          <a href={appStoreUrl}>Download</a>
           <Link href="/support">Support</Link>
           <Link href="/privacy">Privacy</Link>
         </nav>
@@ -30,6 +34,7 @@ export function Footer() {
           <p>Helping people grow closer to God, one day at a time.</p>
         </div>
         <nav aria-label="Footer navigation">
+          <a href={appStoreUrl}>Download</a>
           <Link href="/support">Support</Link>
           <Link href="/privacy">Privacy</Link>
         </nav>

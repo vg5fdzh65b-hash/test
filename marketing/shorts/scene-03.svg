@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#443b82"/>
+      <stop offset="1" stop-color="#17182f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#bg)"/>
+  <text x="540" y="245" fill="#fff8e8" font-family="Georgia, serif" font-size="72" font-weight="700" text-anchor="middle">
+    <tspan x="540">Shaped by the</tspan>
+    <tspan x="540" dy="88">Christian year.</tspan>
+  </text>
+  <text x="540" y="485" fill="#d9d5ff" font-family="Arial, sans-serif" font-size="34" text-anchor="middle">Psalm, prayer and today's action</text>
+  <text x="540" y="535" fill="#d9d5ff" font-family="Arial, sans-serif" font-size="34" text-anchor="middle">also accompany you on Apple Watch.</text>
+  <rect x="233" y="665" width="614" height="765" rx="120" fill="#050509" stroke="#73707e" stroke-width="12"/>
+  <image href="store/screenshots/en-US/apple-watch-home.png" x="285" y="720" width="510" height="650" preserveAspectRatio="xMidYMid slice"/>
+  <text x="540" y="1630" fill="#fff8e8" font-family="Arial, sans-serif" font-size="42" font-weight="700" text-anchor="middle">Wherever the day takes you.</text>
+</svg>

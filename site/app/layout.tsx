@@ -45,6 +45,9 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       images: [new URL("/og.png", origin).toString()],
     },
+    other: {
+      "apple-itunes-app": "app-id=6797621396",
+    },
   };
 }
 
