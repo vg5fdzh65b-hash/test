@@ -19,6 +19,15 @@ final class JourneyStoreTests: XCTestCase {
         XCTAssertEqual(AppBuildInfo(version: "", build: "").displayValue, "—")
     }
 
+    func testPublicSupportAndPrivacyLinksAreSecureAndSpecific() {
+        XCTAssertEqual(AppLinks.support.scheme, "https")
+        XCTAssertEqual(AppLinks.support.host, "closer-daily-journey.pbrumsel.chatgpt.site")
+        XCTAssertEqual(AppLinks.support.path, "/support")
+        XCTAssertEqual(AppLinks.privacyPolicy.scheme, "https")
+        XCTAssertEqual(AppLinks.privacyPolicy.host, AppLinks.support.host)
+        XCTAssertEqual(AppLinks.privacyPolicy.path, "/privacy")
+    }
+
     func testSampleJourneyHasExpectedStructure() {
         let journey = SampleJourney.today
 

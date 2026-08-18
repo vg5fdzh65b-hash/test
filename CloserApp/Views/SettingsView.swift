@@ -57,6 +57,15 @@ struct SettingsView: View {
                 }
             }
 
+            Section("Hilfe & Rechtliches") {
+                Link(destination: AppLinks.support) {
+                    Label("Support öffnen", systemImage: "questionmark.circle")
+                }
+                Link(destination: AppLinks.privacyPolicy) {
+                    Label("Datenschutzerklärung öffnen", systemImage: "doc.text")
+                }
+            }
+
             Section("Über Closer") {
                 LabeledContent("Version", value: AppBuildInfo.current.displayValue)
                 Text("Helping people grow closer to God, one day at a time.")
