@@ -1,6 +1,6 @@
 # App Review Submission – Version 1.0
 
-Status: Apples erste Guideline-2.1-Rückfrage wurde am 15. August 2026 mit einer Bildschirmaufnahme vom physischen iPhone 16 Pro beantwortet. Bei der anschließenden Prüfung wurde eine versehentlich aktivierte Kids-Category-Einstufung gefunden und vor der ersten Freigabe entfernt. Die Store-Kategorien wurden auf Lifestyle (primär) und Bücher (sekundär) korrigiert, Apples Guideline-1.3-Fragen wurden vollständig beantwortet und Version 1.0 (Build 3) erneut eingereicht. App Store Connect zeigt „Warten auf Prüfung“. Übermittlungskennung: `f2e03641-8061-41f9-b963-f661ea296319`.
+Status: Version 1.0 wurde freigegeben. Ein nachträglicher Upload in den geschlossenen 1.0-Pre-Release-Train wurde mit ITMS-90186 und ITMS-90062 abgewiesen. Das nächste Release ist deshalb Version 1.0.1 (Build 10); iPhone- und Watch-Bundle verwenden dieselbe Version und Buildnummer.
 
 ## Guideline 1.3 / Kids Category response (English)
 

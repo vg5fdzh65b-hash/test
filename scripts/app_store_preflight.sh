@@ -82,6 +82,7 @@ fi
 
 if [[ -d "$archive_path" ]]; then
   archive_bundle_id="$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:CFBundleIdentifier' "$archive_path/Info.plist" 2>/dev/null || true)"
+  archive_version="$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:CFBundleShortVersionString' "$archive_path/Info.plist" 2>/dev/null || true)"
   archive_build="$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:CFBundleVersion' "$archive_path/Info.plist" 2>/dev/null || true)"
   archive_app="$archive_path/Products/Applications/Closer.app"
   archive_watch_app="$archive_app/Watch/Closer Watch App.app"
@@ -91,10 +92,10 @@ if [[ -d "$archive_path" ]]; then
     warn "Archive exists but has no readable application metadata"
   fi
 
-  if [[ "$archive_build" == "$build_number" ]]; then
-    pass "Archive matches current build number: $archive_build"
+  if [[ "$archive_version" == "$version" && "$archive_build" == "$build_number" ]]; then
+    pass "Archive matches current version/build: $archive_version ($archive_build)"
   else
-    warn "Archive build (${archive_build:-unknown}) does not match project build $build_number"
+    warn "Archive (${archive_version:-unknown}, ${archive_build:-unknown}) does not match project $version ($build_number)"
   fi
 
   if [[ -d "$archive_watch_app" ]]; then

@@ -34,13 +34,20 @@ fi
 
 app_build="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app_path/Info.plist")"
 watch_build="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$watch_app_path/Info.plist")"
+app_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app_path/Info.plist")"
+watch_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$watch_app_path/Info.plist")"
 if [[ "$app_build" != "$watch_build" ]]; then
   print "iPhone build ($app_build) and Watch build ($watch_build) do not match." >&2
   exit 1
 fi
 
+if [[ "$app_version" != "$watch_version" ]]; then
+  print "iPhone version ($app_version) and Watch version ($watch_version) do not match." >&2
+  exit 1
+fi
+
 print "Signed archive verified."
-print "Embedded Watch app verified (build $watch_build)."
+print "Embedded Watch app verified (version $watch_version, build $watch_build)."
 
 print "Validating and uploading archive to App Store Connect …"
 xcodebuild \
