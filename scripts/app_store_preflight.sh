@@ -45,6 +45,9 @@ bundle_id="$(print -r -- "$settings" | awk -F ' = ' '/^[[:space:]]*PRODUCT_BUNDL
 team_id="$(print -r -- "$settings" | awk -F ' = ' '/^[[:space:]]*DEVELOPMENT_TEAM = / { print $2; exit }')"
 version="$(print -r -- "$settings" | awk -F ' = ' '/^[[:space:]]*MARKETING_VERSION = / { print $2; exit }')"
 build_number="$(print -r -- "$settings" | awk -F ' = ' '/^[[:space:]]*CURRENT_PROJECT_VERSION = / { print $2; exit }')"
+watch_settings="$(xcodebuild -project Closer.xcodeproj -target 'Closer Watch App' -configuration Release -showBuildSettings 2>/dev/null || true)"
+watch_version="$(print -r -- "$watch_settings" | awk -F ' = ' '/^[[:space:]]*MARKETING_VERSION = / { print $2; exit }')"
+watch_build_number="$(print -r -- "$watch_settings" | awk -F ' = ' '/^[[:space:]]*CURRENT_PROJECT_VERSION = / { print $2; exit }')"
 
 if [[ -n "$bundle_id" && "$bundle_id" != com.example.* ]]; then
   pass "Final bundle ID: $bundle_id"
@@ -62,6 +65,12 @@ if [[ -n "$version" && -n "$build_number" ]]; then
   pass "Version/build: $version ($build_number)"
 else
   fail "Version or build number could not be read"
+fi
+
+if [[ "$watch_version" == "$version" && "$watch_build_number" == "$build_number" ]]; then
+  pass "Watch version/build matches iPhone: $watch_version ($watch_build_number)"
+else
+  fail "Watch version/build (${watch_version:-unknown}, ${watch_build_number:-unknown}) does not match iPhone $version ($build_number)"
 fi
 
 identity_output="$(security find-identity -v -p codesigning 2>/dev/null || true)"
@@ -99,10 +108,11 @@ if [[ -d "$archive_path" ]]; then
   fi
 
   if [[ -d "$archive_watch_app" ]]; then
+    archive_watch_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$archive_watch_app/Info.plist" 2>/dev/null || true)"
     archive_watch_build="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$archive_watch_app/Info.plist" 2>/dev/null || true)"
     archive_companion_id="$(/usr/libexec/PlistBuddy -c 'Print :WKCompanionAppBundleIdentifier' "$archive_watch_app/Info.plist" 2>/dev/null || true)"
-    if [[ "$archive_watch_build" == "$archive_build" && "$archive_companion_id" == "$bundle_id" ]]; then
-      pass "Embedded Watch app matches build $archive_watch_build and companion $archive_companion_id"
+    if [[ "$archive_watch_version" == "$archive_version" && "$archive_watch_build" == "$archive_build" && "$archive_companion_id" == "$bundle_id" ]]; then
+      pass "Embedded Watch app matches version/build $archive_watch_version ($archive_watch_build) and companion $archive_companion_id"
     else
       fail "Embedded Watch metadata does not match the iOS archive"
     fi
