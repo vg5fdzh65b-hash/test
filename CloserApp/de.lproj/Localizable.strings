@@ -59,7 +59,9 @@
 "Kein Konto und keine Anmeldung" = "Kein Konto und keine Anmeldung";
 "Keine Werbung und kein Tracking" = "Keine Werbung und kein Tracking";
 "Keine Übertragung an Closer oder Dritte" = "Keine Übertragung an Closer oder Dritte";
-"Du kannst alle lokal gespeicherten Inhalte jederzeit in den Einstellungen löschen. Bevor Closer künftig Synchronisierung, Analyse oder Zahlungen einführt, wird diese Information aktualisiert und erforderliche Zustimmung eingeholt." = "Du kannst alle lokal gespeicherten Inhalte jederzeit in den Einstellungen löschen. Bevor Closer künftig Synchronisierung, Analyse oder Zahlungen einführt, wird diese Information aktualisiert und erforderliche Zustimmung eingeholt.";
+"Apple Watch" = "Apple Watch";
+"Wenn du eine gekoppelte Apple Watch verwendest, synchronisiert Closer nur vorbereitete Tagesinhalte und den Abschlussstatus. Reflexionen, Gebetsfokusse und persönliches Feedback werden nicht übertragen." = "Wenn du eine gekoppelte Apple Watch verwendest, synchronisiert Closer nur vorbereitete Tagesinhalte und den Abschlussstatus. Reflexionen, Gebetsfokusse und persönliches Feedback werden nicht übertragen.";
+"Du kannst alle lokal gespeicherten Inhalte jederzeit in den Einstellungen löschen. Bevor Closer künftig zusätzliche Synchronisierung, Analyse oder Zahlungen einführt, wird diese Information aktualisiert und erforderliche Zustimmung eingeholt." = "Du kannst alle lokal gespeicherten Inhalte jederzeit in den Einstellungen löschen. Bevor Closer künftig zusätzliche Synchronisierung, Analyse oder Zahlungen einführt, wird diese Information aktualisiert und erforderliche Zustimmung eingeholt.";
 "Datenschutz" = "Datenschutz";
 "Reflexionen bleiben auf diesem Gerät" = "Reflexionen bleiben auf diesem Gerät";
 "Alle lokalen Daten löschen" = "Alle lokalen Daten löschen";

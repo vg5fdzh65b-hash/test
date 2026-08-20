@@ -30,8 +30,13 @@ struct PrivacyView: View {
                 privacyRow("Keine Übertragung an Closer oder Dritte", systemImage: "network.slash")
             }
 
+            Section("Apple Watch") {
+                Text("Wenn du eine gekoppelte Apple Watch verwendest, synchronisiert Closer nur vorbereitete Tagesinhalte und den Abschlussstatus. Reflexionen, Gebetsfokusse und persönliches Feedback werden nicht übertragen.")
+                    .foregroundStyle(.secondary)
+            }
+
             Section {
-                Text("Du kannst alle lokal gespeicherten Inhalte jederzeit in den Einstellungen löschen. Bevor Closer künftig Synchronisierung, Analyse oder Zahlungen einführt, wird diese Information aktualisiert und erforderliche Zustimmung eingeholt.")
+                Text("Du kannst alle lokal gespeicherten Inhalte jederzeit in den Einstellungen löschen. Bevor Closer künftig zusätzliche Synchronisierung, Analyse oder Zahlungen einführt, wird diese Information aktualisiert und erforderliche Zustimmung eingeholt.")
                     .foregroundStyle(.secondary)
             }
         }
