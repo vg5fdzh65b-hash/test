@@ -64,7 +64,7 @@ struct WatchHomeView: View {
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(.secondary)
             Text(store.snapshot.psalmCycle)
-                .font(.system(size: 9))
+                .font(.caption2)
                 .foregroundStyle(.tertiary)
         }
         .padding(10)
