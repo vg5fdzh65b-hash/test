@@ -122,6 +122,7 @@ struct PrayerListView: View {
             } label: {
                 Image(systemName: prayedToday ? "checkmark.circle.fill" : "hands.sparkles")
                     .font(.title2)
+                    .frame(minWidth: 44, minHeight: 44)
             }
             .buttonStyle(.plain)
             .foregroundStyle(prayedToday ? Color.green : Color.closerIndigo)
