@@ -83,6 +83,14 @@ struct WatchPrayerView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
+                if !store.snapshot.scripture.isEmpty {
+                    step(
+                        title: localized("Wort", "Scripture"),
+                        symbol: "text.book.closed.fill",
+                        text: store.snapshot.scripture,
+                        citation: store.snapshot.citation
+                    )
+                }
                 step(title: localized("Impuls", "Reflection"), symbol: "sparkles", text: store.snapshot.reflection)
                 step(title: localized("Gebet", "Prayer"), symbol: "hands.sparkles.fill", text: store.snapshot.prayer)
                 step(title: localized("Mitnehmen", "Carry with you"), symbol: "sun.max.fill", text: store.snapshot.action)
@@ -103,7 +111,7 @@ struct WatchPrayerView: View {
         .navigationTitle(localized("Heute", "Today"))
     }
 
-    private func step(title: String, symbol: String, text: String) -> some View {
+    private func step(title: String, symbol: String, text: String, citation: String? = nil) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             Label(title, systemImage: symbol)
                 .font(.caption.weight(.bold))
@@ -111,6 +119,11 @@ struct WatchPrayerView: View {
             Text(text)
                 .font(.system(.caption, design: .serif))
                 .fixedSize(horizontal: false, vertical: true)
+            if let citation, !citation.isEmpty {
+                Text(citation)
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
         }
         .accessibilityElement(children: .combine)
     }
