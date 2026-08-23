@@ -36,9 +36,23 @@ Create separate campaign links in App Store Connect for:
 - `InstagramReels`
 - `TikTokOrganic`
 - `ChurchQR`
-- `BibleReading`
-- `FaithTech`
 - `CreatorPartner`
+
+Create a dedicated link for `BibleReading` or `FaithTech` only when that
+approved placement is scheduled, so the attribution remains unambiguous.
+
+### Live campaign links
+
+Use the exact channel link below in the corresponding post or printed QR code.
+Do not reuse these links across channels.
+
+| Channel | Campaign link |
+| --- | --- |
+| YouTube Shorts | https://apps.apple.com/app/apple-store/id6797621396?pt=129259780&ct=YouTubeShorts&mt=8 |
+| Instagram Reels | https://apps.apple.com/app/apple-store/id6797621396?pt=129259780&ct=InstagramReels&mt=8 |
+| TikTok organic | https://apps.apple.com/app/apple-store/id6797621396?pt=129259780&ct=TikTokOrganic&mt=8 |
+| Church QR | https://apps.apple.com/app/apple-store/id6797621396?pt=129259780&ct=ChurchQR&mt=8 |
+| Creator partner | https://apps.apple.com/app/apple-store/id6797621396?pt=129259780&ct=CreatorPartner&mt=8 |
 
 Review product-page views, first-time downloads, conversion, sessions, and
 active devices weekly. Apple only displays campaign results once a link has
