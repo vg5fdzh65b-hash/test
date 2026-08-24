@@ -147,6 +147,12 @@ else
   fail "At least one localization file is invalid"
 fi
 
+if swift test --quiet >/dev/null 2>&1; then
+  pass "CloserCore unit tests pass"
+else
+  fail "CloserCore unit tests failed; fix them before creating an App Store archive"
+fi
+
 if [[ -f CloserApp/PrivacyInfo.xcprivacy ]] && plutil -lint CloserApp/PrivacyInfo.xcprivacy >/dev/null 2>&1; then
   pass "Privacy manifest exists and is valid"
 else
