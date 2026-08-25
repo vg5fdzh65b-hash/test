@@ -40,19 +40,25 @@ test("renders the Closer landing page with public resources", async () => {
   assert.doesNotMatch(html, /codex-preview|SkeletonPreview|Starter Project/);
 });
 
-test("renders support and privacy routes", async () => {
+test("renders support, privacy, and accessibility routes", async () => {
   const supportResponse = await render("/support");
   const privacyResponse = await render("/privacy");
+  const accessibilityResponse = await render("/accessibility");
   assert.equal(supportResponse.status, 200);
   assert.equal(privacyResponse.status, 200);
+  assert.equal(accessibilityResponse.status, 200);
 
-  const [support, privacy] = await Promise.all([
+  const [support, privacy, accessibility] = await Promise.all([
     supportResponse.text(),
     privacyResponse.text(),
+    accessibilityResponse.text(),
   ]);
   assert.match(support, /How can we help\?/);
   assert.match(support, /Send Beta Feedback/);
   assert.match(privacy, /Your reflections stay yours\./);
   assert.match(privacy, /Datenschutzerklärung/);
   assert.match(privacy, /No advertising tracking/);
+  assert.match(accessibility, /A calm journey should be open to everyone\./);
+  assert.match(accessibility, /Differentiate Without Color/);
+  assert.match(accessibility, /Bedienungshilfen in Closer/);
 });

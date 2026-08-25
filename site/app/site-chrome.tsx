@@ -18,6 +18,7 @@ export function Header() {
         <nav aria-label="Primary navigation">
           <a href={appStoreUrl}>Download</a>
           <Link href="/support">Support</Link>
+          <Link href="/accessibility">Accessibility</Link>
           <Link href="/privacy">Privacy</Link>
         </nav>
       </div>
@@ -36,6 +37,7 @@ export function Footer() {
         <nav aria-label="Footer navigation">
           <a href={appStoreUrl}>Download</a>
           <Link href="/support">Support</Link>
+          <Link href="/accessibility">Accessibility</Link>
           <Link href="/privacy">Privacy</Link>
         </nav>
         <p className="copyright">© 2026 Closer</p>
