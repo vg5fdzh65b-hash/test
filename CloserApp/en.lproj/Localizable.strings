@@ -317,6 +317,10 @@
 "%d Gebetsmomente" = "%d prayer moments";
 "Zurückholen" = "Restore";
 "Zurücklegen" = "Set aside";
+"Löschen" = "Delete";
+"Abbrechen" = "Cancel";
+"Gebetsfokus löschen?" = "Delete prayer focus?";
+"Dieser Fokus und seine lokale Anzahl an Gebetsmomenten werden von diesem Gerät entfernt." = "This focus and its local prayer-moment count will be removed from this device.";
 "Gebetsfokus" = "Prayer focus";
 "Hinzufügen" = "Add";
 "Familie und Freunde" = "Family and friends";

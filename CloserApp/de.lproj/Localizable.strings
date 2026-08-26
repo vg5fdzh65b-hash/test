@@ -258,6 +258,10 @@
 "%d Gebetsmomente" = "%d Gebetsmomente";
 "Zurückholen" = "Zurückholen";
 "Zurücklegen" = "Zurücklegen";
+"Löschen" = "Löschen";
+"Abbrechen" = "Abbrechen";
+"Gebetsfokus löschen?" = "Gebetsfokus löschen?";
+"Dieser Fokus und seine lokale Anzahl an Gebetsmomenten werden von diesem Gerät entfernt." = "Dieser Fokus und seine lokale Anzahl an Gebetsmomenten werden von diesem Gerät entfernt.";
 "Gebetsfokus" = "Gebetsfokus";
 "Hinzufügen" = "Hinzufügen";
 "Dankbarkeit" = "Dankbarkeit";

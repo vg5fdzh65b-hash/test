@@ -4,6 +4,7 @@ struct PrayerListView: View {
     @Environment(JourneyStore.self) private var store
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var showingAddPrayer = false
+    @State private var prayerPendingDeletion: PrayerIntention?
 
     var body: some View {
         List {
@@ -81,6 +82,31 @@ struct PrayerListView: View {
                 store.addPrayerIntention(focus: focus)
             }
         }
+        .confirmationDialog(
+            "Gebetsfokus löschen?",
+            isPresented: isPrayerDeletionConfirmationPresented,
+            titleVisibility: .visible
+        ) {
+            if let intention = prayerPendingDeletion {
+                Button("Löschen", role: .destructive) {
+                    store.removePrayerIntention(intention.id)
+                    prayerPendingDeletion = nil
+                }
+            }
+        } message: {
+            Text("Dieser Fokus und seine lokale Anzahl an Gebetsmomenten werden von diesem Gerät entfernt.")
+        }
+    }
+
+    private var isPrayerDeletionConfirmationPresented: Binding<Bool> {
+        Binding(
+            get: { prayerPendingDeletion != nil },
+            set: { isPresented in
+                if !isPresented {
+                    prayerPendingDeletion = nil
+                }
+            }
+        )
     }
 
     private func summaryValue(_ value: Int, label: LocalizedStringKey) -> some View {
@@ -136,7 +162,7 @@ struct PrayerListView: View {
         }
         .padding(.vertical, 6)
         .swipeActions(edge: .trailing) {
-            Button(role: .destructive) { store.removePrayerIntention(intention.id) } label: {
+            Button(role: .destructive) { prayerPendingDeletion = intention } label: {
                 Label("Löschen", systemImage: "trash")
             }
         }
