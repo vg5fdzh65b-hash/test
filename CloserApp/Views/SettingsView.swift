@@ -93,6 +93,10 @@ struct SettingsView: View {
         } message: {
             Text("Du kannst Benachrichtigungen später in den iOS-Einstellungen für Closer erlauben.")
         }
+        .onChange(of: store.catholicMode) { _, _ in
+            // Catholic Mode changes the reading-cycle context included in the Watch snapshot.
+            PhoneWatchSyncService.shared.pushSnapshot(from: store)
+        }
     }
 
     private var reminderEnabledBinding: Binding<Bool> {
