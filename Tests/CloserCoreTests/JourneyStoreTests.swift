@@ -72,6 +72,19 @@ final class JourneyStoreTests: XCTestCase {
         })
     }
 
+    func testRelevantTopicsFallBackWhenEditorialReviewIsStale() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0)!
+        let reviewDate = calendar.date(from: DateComponents(year: 2026, month: 8, day: 3, hour: 12))!
+        let freshDate = calendar.date(byAdding: .day, value: RelevantTopics.reviewWindowInDays, to: reviewDate)!
+        let staleDate = calendar.date(byAdding: .day, value: RelevantTopics.reviewWindowInDays + 1, to: reviewDate)!
+
+        XCTAssertTrue(RelevantTopics.isFresh(on: freshDate, calendar: calendar))
+        XCTAssertFalse(RelevantTopics.isFresh(on: staleDate, calendar: calendar))
+        XCTAssertEqual(RelevantTopics.displayed(on: freshDate, calendar: calendar).map(\.id), RelevantTopics.current.map(\.id))
+        XCTAssertEqual(RelevantTopics.displayed(on: staleDate, calendar: calendar).map(\.id), ["quiet-discernment"])
+    }
+
     func testTopicInteractionsPersistAndDailyViewsAreDeduplicated() {
         let defaults = makeDefaults()
         let store = JourneyStore(defaults: defaults)

@@ -9,7 +9,11 @@ struct ExploreView: View {
             LazyVStack(spacing: 18) {
                 header
 
-                ForEach(RelevantTopics.current) { topic in
+                if !RelevantTopics.isFresh() {
+                    reviewNotice
+                }
+
+                ForEach(RelevantTopics.displayed()) { topic in
                     topicCard(topic)
                         .onAppear {
                             store.recordTopicInteraction(topicID: topic.id, kind: .viewed)
@@ -44,6 +48,20 @@ struct ExploreView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.top, 8)
+    }
+
+    private var reviewNotice: some View {
+        Label {
+            Text("Die zeitbezogenen Impulse werden gerade redaktionell überprüft. Bis dahin zeigt Closer einen zeitlosen Impuls statt ungeprüfter Aktualität.")
+        } icon: {
+            Image(systemName: "checkmark.shield")
+        }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.closerSage.opacity(0.16), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .accessibilityElement(children: .combine)
     }
 
     private func topicCard(_ topic: RelevantTopic) -> some View {

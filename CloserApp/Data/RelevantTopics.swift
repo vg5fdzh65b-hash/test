@@ -1,9 +1,21 @@
 import Foundation
 
 enum RelevantTopics {
+    static let reviewWindowInDays = 14
+
     static let editorialDate = Calendar(identifier: .gregorian).date(
         from: DateComponents(year: 2026, month: 8, day: 3)
     ) ?? .now
+
+    static func isFresh(on date: Date = .now, calendar: Calendar = .current) -> Bool {
+        guard editorialDate <= date else { return true }
+        let age = calendar.dateComponents([.day], from: editorialDate, to: date).day ?? 0
+        return age <= reviewWindowInDays
+    }
+
+    static func displayed(on date: Date = .now, calendar: Calendar = .current) -> [RelevantTopic] {
+        isFresh(on: date, calendar: calendar) ? current : evergreen
+    }
 
     static let current: [RelevantTopic] = [
         RelevantTopic(
@@ -44,6 +56,22 @@ enum RelevantTopics {
             tiktokURL: searchURL(host: "www.tiktok.com", path: "/search", key: "q", query: "interfaith dialogue peace"),
             contextURL: URL(string: "https://www.rfp.org/")!,
             contextSource: "Religions for Peace"
+        )
+    ]
+
+    private static let evergreen: [RelevantTopic] = [
+        RelevantTopic(
+            id: "quiet-discernment",
+            tone: .discernment,
+            eyebrow: "Ein ruhiger Impuls",
+            title: "Was hilft dir heute, aufmerksam zu bleiben?",
+            summary: "Nicht jede wichtige Frage braucht einen schnellen Kommentar. Ein kurzer Moment mit Schrift, Stille und einer verlässlichen Quelle kann Orientierung geben.",
+            reflection: "Nimm wahr, was dich gerade bewegt. Prüfe starke Aussagen in ihrem Kontext und bleibe offen für Menschen, deren Erfahrung anders ist als deine.",
+            prompt: "Was möchte ich heute erst verstehen, bevor ich reagiere?",
+            youtubeURL: searchURL(host: "www.youtube.com", path: "/results", key: "search_query", query: "Christian prayer quiet reflection"),
+            tiktokURL: searchURL(host: "www.tiktok.com", path: "/search", key: "q", query: "Christian quiet reflection"),
+            contextURL: URL(string: "https://www.biblegateway.com/")!,
+            contextSource: "Bible Gateway"
         )
     ]
 
