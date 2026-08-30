@@ -61,6 +61,11 @@ struct SettingsView: View {
                 Link(destination: AppLinks.support) {
                     Label("Support öffnen", systemImage: "questionmark.circle")
                 }
+                NavigationLink {
+                    AccessibilityView()
+                } label: {
+                    Label("Bedienungshilfen in Closer", systemImage: "accessibility")
+                }
                 Link(destination: AppLinks.privacyPolicy) {
                     Label("Datenschutzerklärung öffnen", systemImage: "doc.text")
                 }
