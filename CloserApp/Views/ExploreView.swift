@@ -9,7 +9,7 @@ struct ExploreView: View {
             LazyVStack(spacing: 18) {
                 header
 
-                if !RelevantTopics.isFresh() {
+                if !editoriallyFresh {
                     reviewNotice
                 }
 
@@ -31,23 +31,33 @@ struct ExploreView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("RELEVANT JETZT")
+            Text(editoriallyFresh ? "RELEVANT JETZT" : "ZEITLOSER IMPULS")
                 .font(.caption.weight(.bold))
                 .tracking(1.4)
                 .foregroundStyle(Color.closerGold)
-            Text("Glaube mitten in dieser Zeit")
+            Text(editoriallyFresh ? "Glaube mitten in dieser Zeit" : "Ein Moment für Unterscheidung")
                 .font(.largeTitle.bold())
                 .foregroundStyle(Color.closerInk)
-            Text("Kuratierte Impulse zu Gesprächen, die Menschen gerade bewegen – mit Kontext, Quellen und Raum für dein Urteil.")
+            Text(
+                editoriallyFresh
+                    ? "Kuratierte Impulse zu Gesprächen, die Menschen gerade bewegen – mit Kontext, Quellen und Raum für dein Urteil."
+                    : "Ein ruhiger Impuls für heute – ohne den Anspruch, aktuelle Ereignisse einzuordnen."
+            )
                 .font(.body)
                 .foregroundStyle(.secondary)
-            Text(RelevantTopics.editorialDate, format: .dateTime.day().month(.wide).year())
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .accessibilityLabel(Text("Redaktionell aktualisiert") + Text(": ") + Text(RelevantTopics.editorialDate, style: .date))
+            if editoriallyFresh {
+                Text(RelevantTopics.editorialDate, format: .dateTime.day().month(.wide).year())
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .accessibilityLabel(Text("Redaktionell aktualisiert") + Text(": ") + Text(RelevantTopics.editorialDate, style: .date))
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.top, 8)
+    }
+
+    private var editoriallyFresh: Bool {
+        RelevantTopics.isFresh()
     }
 
     private var reviewNotice: some View {
