@@ -227,6 +227,11 @@ struct ExploreView: View {
         }
         .buttonStyle(.borderedProminent)
         .tint(selected ? Color.closerIndigo : Color.secondary.opacity(0.35))
+        .accessibilityValue(
+            selected
+                ? AppText.localized("Ausgewählt")
+                : AppText.localized("Nicht ausgewählt")
+        )
     }
 
     private var editorialNote: some View {
