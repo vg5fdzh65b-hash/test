@@ -196,6 +196,11 @@ private struct AddPrayerFocusView: View {
                     }
                 }
                 .foregroundStyle(.primary)
+                .accessibilityValue(
+                    selection == focus
+                        ? AppText.localized("Ausgewählt")
+                        : AppText.localized("Nicht ausgewählt")
+                )
             }
             .navigationTitle("Gebetsfokus")
             .navigationBarTitleDisplayMode(.inline)
