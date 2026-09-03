@@ -47,6 +47,7 @@ final class PhoneWatchSyncService: NSObject, WCSessionDelegate {
             "prayer": prayer?.body ?? "",
             "action": action?.body ?? "",
             "completedToday": store.hasCompletedToday,
+            "completionDay": Date.now.formatted(.iso8601.year().month().day()),
             "recentMoments": store.completionCount(inLastDays: 7),
             "updatedAt": Date().timeIntervalSince1970
         ]

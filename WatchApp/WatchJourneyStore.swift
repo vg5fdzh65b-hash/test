@@ -18,6 +18,9 @@ struct WatchJourneySnapshot: Codable, Equatable {
     var prayer: String
     var action: String
     var completedToday: Bool
+    /// Present for snapshots sent by current iPhone versions. Nil snapshots are treated
+    /// as not completed so yesterday's state never blocks a new day on the Watch.
+    var completionDay: String?
     var recentMoments: Int
 
     static var fallback: Self {
@@ -37,6 +40,7 @@ struct WatchJourneySnapshot: Codable, Equatable {
             prayer: german ? "Gott, richte mein Herz auf dich aus und schenke mir Frieden für den nächsten Schritt." : "God, turn my heart toward you and give me peace for the next step.",
             action: german ? "Nimm einen ruhigen Atemzug mit in deinen Tag." : "Carry one quiet breath into your day.",
             completedToday: false,
+            completionDay: nil,
             recentMoments: 0
         )
     }
@@ -69,7 +73,8 @@ final class WatchJourneyStore: NSObject, WCSessionDelegate {
     }
 
     var completedToday: Bool {
-        snapshot.completedToday || UserDefaults.standard.string(forKey: Keys.localCompletionDay) == dayKey()
+        (snapshot.completedToday && snapshot.completionDay == dayKey())
+            || UserDefaults.standard.string(forKey: Keys.localCompletionDay) == dayKey()
     }
 
     func completePrayerMoment() {
@@ -133,6 +138,7 @@ final class WatchJourneyStore: NSObject, WCSessionDelegate {
             prayer: context["prayer"] as? String ?? "",
             action: context["action"] as? String ?? "",
             completedToday: context["completedToday"] as? Bool ?? false,
+            completionDay: context["completionDay"] as? String,
             recentMoments: context["recentMoments"] as? Int ?? 0
         )
         Task { @MainActor [weak self] in
