@@ -92,9 +92,18 @@ final class PhoneWatchSyncService: NSObject, WCSessionDelegate {
               let journeyID = payload["journeyID"] as? String,
               let title = payload["title"] as? String else { return }
 
+        let completedAt: Date
+        if let timestamp = payload["completedAt"] as? TimeInterval,
+           timestamp.isFinite {
+            completedAt = Date(timeIntervalSince1970: timestamp)
+        } else {
+            // Keep compatibility with messages queued by earlier Watch builds.
+            completedAt = .now
+        }
+
         Task { @MainActor [weak self] in
             guard let self, let store = self.store else { return }
-            store.completeFromWatch(journeyID: journeyID, title: title)
+            store.completeFromWatch(journeyID: journeyID, title: title, now: completedAt)
             self.pushSnapshot(from: store)
         }
     }

@@ -87,7 +87,9 @@ final class WatchJourneyStore: NSObject, WCSessionDelegate {
         let payload: [String: Any] = [
             "action": "completePrayerMoment",
             "journeyID": snapshot.journeyID,
-            "title": snapshot.title
+            "title": snapshot.title,
+            // Preserve the actual moment when the phone is temporarily unreachable.
+            "completedAt": Date.now.timeIntervalSince1970
         ]
         let session = WCSession.default
         if session.isReachable {
