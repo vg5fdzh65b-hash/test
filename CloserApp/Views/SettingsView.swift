@@ -75,6 +75,9 @@ struct SettingsView: View {
                 LabeledContent("Version", value: AppBuildInfo.current.displayValue)
                 Text("Helping people grow closer to God, one day at a time.")
                     .foregroundStyle(.secondary)
+                ShareLink(item: AppLinks.appStore) {
+                    Label("Closer weiterempfehlen", systemImage: "square.and.arrow.up")
+                }
             }
         }
         .navigationTitle("Einstellungen")

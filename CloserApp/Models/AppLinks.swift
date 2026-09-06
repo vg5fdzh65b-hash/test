@@ -1,6 +1,7 @@
 import Foundation
 
 enum AppLinks {
+    static let appStore = url("https://apps.apple.com/app/closer-daily-journey-with-god/id6797621396")
     static let support = url("https://closer-daily-journey.pbrumsel.chatgpt.site/support")
     static let privacyPolicy = url("https://closer-daily-journey.pbrumsel.chatgpt.site/privacy")
 
