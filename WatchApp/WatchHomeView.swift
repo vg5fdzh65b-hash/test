@@ -19,6 +19,12 @@ struct WatchHomeView: View {
                         )
                     }
                     .tint(store.completedToday ? .green : .indigo)
+                    .accessibilityHint(
+                        localized(
+                            "Öffnet den heutigen ruhigen Moment.",
+                            "Opens today's quiet moment."
+                        )
+                    )
 
                     Label(
                         String(format: localized("%d Momente diese Woche", "%d moments this week"), store.snapshot.recentMoments),
@@ -105,6 +111,17 @@ struct WatchPrayerView: View {
                 }
                 .tint(store.completedToday ? .green : .indigo)
                 .disabled(store.completedToday)
+                .accessibilityHint(
+                    store.completedToday
+                        ? localized(
+                            "Für heute bereits abgeschlossen. Du musst nichts weiter tun.",
+                            "Already completed for today. Nothing else is needed."
+                        )
+                        : localized(
+                            "Speichert diesen Moment für heute auf deinem Gerät.",
+                            "Saves this moment for today on your device."
+                        )
+                )
             }
             .padding(.horizontal, 4)
         }
