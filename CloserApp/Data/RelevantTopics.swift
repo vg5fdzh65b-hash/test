@@ -75,6 +75,13 @@ enum RelevantTopics {
         )
     ]
 
+    /// Includes both reviewed editorial topics and the safe fallback shown when
+    /// editorial content has aged out. Local feedback must remain visible for
+    /// whichever topic the person actually saw.
+    static var allKnownTopics: [RelevantTopic] {
+        current + evergreen
+    }
+
     private static func searchURL(host: String, path: String, key: String, query: String) -> URL {
         var components = URLComponents()
         components.scheme = "https"

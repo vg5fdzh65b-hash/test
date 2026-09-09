@@ -317,7 +317,7 @@ final class JourneyStore {
         let kinds: [TopicInteractionKind] = [
             .viewed, .openedYouTube, .openedTikTok, .openedContext, .helpful, .notHelpful
         ]
-        let topicLines = RelevantTopics.current.map { topic in
+        let topicLines = RelevantTopics.allKnownTopics.map { topic in
             let values = kinds.map { kind in
                 let count = topicInteractions.filter { $0.topicID == topic.id && $0.kind == kind }.count
                 return "\(kind.rawValue)=\(count)"
