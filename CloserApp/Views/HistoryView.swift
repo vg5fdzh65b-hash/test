@@ -4,6 +4,7 @@ struct HistoryView: View {
     @Environment(JourneyStore.self) private var store
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @State private var savedPsalmPendingDeletion: SavedPsalm?
 
     var body: some View {
         List {
@@ -82,7 +83,11 @@ struct HistoryView: View {
                         .padding(.vertical, 6)
                         .accessibilityElement(children: .combine)
                     }
-                    .onDelete(perform: store.removeSavedPsalms)
+                    .onDelete { offsets in
+                        guard let index = offsets.first,
+                              store.savedPsalms.indices.contains(index) else { return }
+                        savedPsalmPendingDeletion = store.savedPsalms[index]
+                    }
 
                     Text("Deine Auswahl bleibt ausschließlich auf diesem Gerät.")
                         .font(.footnote)
@@ -157,6 +162,38 @@ struct HistoryView: View {
             }
         }
         .navigationTitle("Rückblick")
+        .confirmationDialog(
+            "Gemerkten Psalm löschen?",
+            isPresented: isSavedPsalmDeletionConfirmationPresented,
+            titleVisibility: .visible
+        ) {
+            Button("Löschen", role: .destructive) {
+                removePendingSavedPsalm()
+            }
+        } message: {
+            Text("Der Psalm wird nur aus deiner lokalen Merkliste entfernt.")
+        }
+    }
+
+    private var isSavedPsalmDeletionConfirmationPresented: Binding<Bool> {
+        Binding(
+            get: { savedPsalmPendingDeletion != nil },
+            set: { isPresented in
+                if !isPresented {
+                    savedPsalmPendingDeletion = nil
+                }
+            }
+        )
+    }
+
+    private func removePendingSavedPsalm() {
+        guard let savedPsalmPendingDeletion,
+              let index = store.savedPsalms.firstIndex(of: savedPsalmPendingDeletion) else {
+            self.savedPsalmPendingDeletion = nil
+            return
+        }
+        store.removeSavedPsalms(at: IndexSet(integer: index))
+        self.savedPsalmPendingDeletion = nil
     }
 
     @ViewBuilder
