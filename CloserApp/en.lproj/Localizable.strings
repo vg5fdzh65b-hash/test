@@ -325,6 +325,8 @@
 "Gemerkte Psalmen" = "Saved Psalms";
 "Gemerkten Psalm löschen?" = "Remove saved Psalm?";
 "Der Psalm wird nur aus deiner lokalen Merkliste entfernt." = "The Psalm will only be removed from your local saved list.";
+"Gemerkte Psalmen löschen?" = "Remove saved Psalms?";
+"Die ausgewählten Psalmen werden nur aus deiner lokalen Merkliste entfernt." = "The selected Psalms will only be removed from your local saved list.";
 "Deine Auswahl bleibt ausschließlich auf diesem Gerät." = "Your selection stays only on this device.";
 "Gebete" = "Prayers";
 "Deine Gebetsfokusse" = "Your prayer focuses";

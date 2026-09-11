@@ -4,7 +4,7 @@ struct HistoryView: View {
     @Environment(JourneyStore.self) private var store
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    @State private var savedPsalmPendingDeletion: SavedPsalm?
+    @State private var savedPsalmsPendingDeletion: [SavedPsalm] = []
 
     var body: some View {
         List {
@@ -84,9 +84,10 @@ struct HistoryView: View {
                         .accessibilityElement(children: .combine)
                     }
                     .onDelete { offsets in
-                        guard let index = offsets.first,
-                              store.savedPsalms.indices.contains(index) else { return }
-                        savedPsalmPendingDeletion = store.savedPsalms[index]
+                        savedPsalmsPendingDeletion = offsets.compactMap { index in
+                            guard store.savedPsalms.indices.contains(index) else { return nil }
+                            return store.savedPsalms[index]
+                        }
                     }
 
                     Text("Deine Auswahl bleibt ausschließlich auf diesem Gerät.")
@@ -163,37 +164,38 @@ struct HistoryView: View {
         }
         .navigationTitle("Rückblick")
         .confirmationDialog(
-            "Gemerkten Psalm löschen?",
+            savedPsalmsPendingDeletion.count == 1 ? "Gemerkten Psalm löschen?" : "Gemerkte Psalmen löschen?",
             isPresented: isSavedPsalmDeletionConfirmationPresented,
             titleVisibility: .visible
         ) {
             Button("Löschen", role: .destructive) {
-                removePendingSavedPsalm()
+                removePendingSavedPsalms()
             }
         } message: {
-            Text("Der Psalm wird nur aus deiner lokalen Merkliste entfernt.")
+            Text(savedPsalmsPendingDeletion.count == 1
+                 ? "Der Psalm wird nur aus deiner lokalen Merkliste entfernt."
+                 : "Die ausgewählten Psalmen werden nur aus deiner lokalen Merkliste entfernt.")
         }
     }
 
     private var isSavedPsalmDeletionConfirmationPresented: Binding<Bool> {
         Binding(
-            get: { savedPsalmPendingDeletion != nil },
+            get: { !savedPsalmsPendingDeletion.isEmpty },
             set: { isPresented in
                 if !isPresented {
-                    savedPsalmPendingDeletion = nil
+                    savedPsalmsPendingDeletion = []
                 }
             }
         )
     }
 
-    private func removePendingSavedPsalm() {
-        guard let savedPsalmPendingDeletion,
-              let index = store.savedPsalms.firstIndex(of: savedPsalmPendingDeletion) else {
-            self.savedPsalmPendingDeletion = nil
-            return
-        }
-        store.removeSavedPsalms(at: IndexSet(integer: index))
-        self.savedPsalmPendingDeletion = nil
+    private func removePendingSavedPsalms() {
+        let pendingPsalms = Set(savedPsalmsPendingDeletion)
+        let offsets = IndexSet(store.savedPsalms.indices.filter { index in
+            pendingPsalms.contains(store.savedPsalms[index])
+        })
+        store.removeSavedPsalms(at: offsets)
+        savedPsalmsPendingDeletion = []
     }
 
     @ViewBuilder
