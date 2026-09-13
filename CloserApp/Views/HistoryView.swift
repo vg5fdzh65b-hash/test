@@ -163,6 +163,13 @@ struct HistoryView: View {
             }
         }
         .navigationTitle("Rückblick")
+        .toolbar {
+            if !store.savedPsalms.isEmpty {
+                ToolbarItem(placement: .primaryAction) {
+                    EditButton()
+                }
+            }
+        }
         .confirmationDialog(
             savedPsalmsPendingDeletion.count == 1 ? "Gemerkten Psalm löschen?" : "Gemerkte Psalmen löschen?",
             isPresented: isSavedPsalmDeletionConfirmationPresented,
