@@ -139,10 +139,12 @@ struct SettingsView: View {
                 store.reminderHour = Calendar.current.component(.hour, from: date)
                 store.reminderMinute = Calendar.current.component(.minute, from: date)
                 Task {
-                    _ = await ReminderService.enableDailyReminder(
+                    let granted = await ReminderService.enableDailyReminder(
                         hour: store.reminderHour,
                         minute: store.reminderMinute
                     )
+                    store.reminderEnabled = granted
+                    showingReminderPermissionAlert = !granted
                 }
             }
         )
