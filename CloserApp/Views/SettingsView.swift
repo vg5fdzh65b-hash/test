@@ -6,6 +6,7 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openURL
     @State private var showingResetConfirmation = false
     @State private var showingReminderPermissionAlert = false
+    @State private var reminderRequestID = UUID()
 
     var body: some View {
         @Bindable var store = store
@@ -111,12 +112,17 @@ struct SettingsView: View {
         Binding(
             get: { store.reminderEnabled },
             set: { enabled in
+                let requestID = UUID()
+                reminderRequestID = requestID
                 if enabled {
+                    let hour = store.reminderHour
+                    let minute = store.reminderMinute
                     Task {
                         let granted = await ReminderService.enableDailyReminder(
-                            hour: store.reminderHour,
-                            minute: store.reminderMinute
+                            hour: hour,
+                            minute: minute
                         )
+                        guard requestID == reminderRequestID else { return }
                         store.reminderEnabled = granted
                         showingReminderPermissionAlert = !granted
                     }
@@ -136,13 +142,18 @@ struct SettingsView: View {
                 ) ?? .now
             },
             set: { date in
-                store.reminderHour = Calendar.current.component(.hour, from: date)
-                store.reminderMinute = Calendar.current.component(.minute, from: date)
+                let hour = Calendar.current.component(.hour, from: date)
+                let minute = Calendar.current.component(.minute, from: date)
+                store.reminderHour = hour
+                store.reminderMinute = minute
+                let requestID = UUID()
+                reminderRequestID = requestID
                 Task {
                     let granted = await ReminderService.enableDailyReminder(
-                        hour: store.reminderHour,
-                        minute: store.reminderMinute
+                        hour: hour,
+                        minute: minute
                     )
+                    guard requestID == reminderRequestID else { return }
                     store.reminderEnabled = granted
                     showingReminderPermissionAlert = !granted
                 }
