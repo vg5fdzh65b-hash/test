@@ -99,18 +99,10 @@ struct HistoryView: View {
             if store.catholicMode {
                 Section("Fegefeuer-O-Meter") {
                     VStack(alignment: .leading, spacing: 12) {
-                        Gauge(value: 0.5) {
-                            Text("Fegefeuer-O-Meter")
-                        } currentValueLabel: {
-                            Image(systemName: "questionmark")
-                        } minimumValueLabel: {
-                            Image(systemName: "flame")
-                        } maximumValueLabel: {
-                            Image(systemName: "cloud.sun")
-                        }
-                        .tint(.closerIndigo)
-
-                        Text("Nicht messbar – Gnade passt in keine Skala.")
+                        Label("Nicht messbar", systemImage: "questionmark.circle")
+                            .font(.headline)
+                            .foregroundStyle(Color.closerIndigo)
+                        Text("Gnade passt in keine Skala.")
                             .font(.headline)
                         Text("100 % Humor, 0 % theologische Aussage. Niemals mit Zahlungen, Ablass oder geistlichem Status verbunden.")
                             .font(.footnote)
