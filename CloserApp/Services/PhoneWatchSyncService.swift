@@ -24,6 +24,7 @@ final class PhoneWatchSyncService: NSObject, WCSessionDelegate {
     func pushSnapshot(from store: JourneyStore) {
         guard WCSession.isSupported() else { return }
         let season = LiturgicalSeason.current()
+        let naturalSeason = NaturalSeason.current(hemisphere: store.hemisphere)
         let journey = SampleJourney.journey(for: season)
         let dailyPsalm = DailyPsalm.current(catholicMode: store.catholicMode)
         let scripture = journey.steps.first(where: { $0.kind == .scripture })
@@ -36,7 +37,8 @@ final class PhoneWatchSyncService: NSObject, WCSessionDelegate {
             "journeyID": journey.id,
             "title": journey.title,
             "subtitle": journey.subtitle,
-            "season": season.title,
+            // Keep the Watch aligned with the iPhone's chosen hemisphere as well as the church year.
+            "season": "\(naturalSeason.title) · \(season.title)",
             "scripture": scripture?.body ?? "",
             "citation": scripture?.citation ?? "",
             "psalmText": dailyPsalm.text,

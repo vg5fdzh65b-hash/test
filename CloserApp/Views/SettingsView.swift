@@ -106,6 +106,10 @@ struct SettingsView: View {
             // Catholic Mode changes the reading-cycle context included in the Watch snapshot.
             PhoneWatchSyncService.shared.pushSnapshot(from: store)
         }
+        .onChange(of: store.hemisphere) { _, _ in
+            // The Watch header includes the natural season chosen for this hemisphere.
+            PhoneWatchSyncService.shared.pushSnapshot(from: store)
+        }
     }
 
     private var reminderEnabledBinding: Binding<Bool> {
