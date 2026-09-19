@@ -84,7 +84,7 @@ struct HomeView: View {
         .frame(maxWidth: .infinity)
         .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(season.title), \(season.emotion)")
+        .accessibilityLabel("\(naturalSeason.title), \(season.title), \(season.emotion)")
     }
 
     private var seasonalCardHeight: CGFloat {
