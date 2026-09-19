@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+  <rect width="1080" height="1920" fill="#f5f0e7"/>
+  <text x="540" y="165" fill="#443b82" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="4" text-anchor="middle">TODAY IN CLOSER</text>
+  <rect x="132" y="245" width="816" height="1210" rx="58" fill="#ffffff"/>
+  <text x="540" y="1620" fill="#1e211d" font-family="Georgia, serif" font-size="64" font-weight="700" text-anchor="middle"><tspan x="540">One Psalm for the</tspan><tspan x="540" dy="82">season you are in.</tspan></text>
+  <text x="540" y="1810" fill="#64685f" font-family="Arial, sans-serif" font-size="35" text-anchor="middle">Free · private · no account</text>
+</svg>
