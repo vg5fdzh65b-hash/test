@@ -50,7 +50,14 @@ struct HomeView: View {
             .padding(.bottom, 88)
             .frame(maxWidth: .infinity)
         }
-        .background(Color.closerCream.opacity(0.45))
+        .background {
+            LinearGradient(
+                colors: naturalSeason.backgroundColors,
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            .opacity(0.7)
+        }
         .navigationTitle("Heute")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -63,6 +70,13 @@ struct HomeView: View {
                 .frame(height: seasonalCardHeight)
                 .frame(maxWidth: .infinity)
                 .clipped()
+                .colorMultiply(naturalSeason.heroTint)
+
+            LinearGradient(
+                colors: [naturalSeason.heroTint.opacity(0.26), .clear],
+                startPoint: .topLeading,
+                endPoint: .center
+            )
 
             LinearGradient(
                 colors: [.clear, .black.opacity(0.72)],
@@ -71,9 +85,10 @@ struct HomeView: View {
             )
 
             VStack(alignment: .leading, spacing: 5) {
-                Text("\(naturalSeason.title) · \(season.title)".uppercased())
-                    .font(.caption.weight(.bold))
-                    .tracking(1.2)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 8) { seasonLabels }
+                    VStack(alignment: .leading, spacing: 4) { seasonLabels }
+                }
                 Text(season.emotion)
                     .font(.system(.title3, design: .serif, weight: .semibold))
             }
@@ -85,6 +100,18 @@ struct HomeView: View {
         .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
         .accessibilityElement(children: .combine)
         .accessibilityLabel("\(naturalSeason.title), \(season.title), \(season.emotion)")
+    }
+
+    @ViewBuilder
+    private var seasonLabels: some View {
+        Label(naturalSeason.title, systemImage: naturalSeason.systemImage)
+            .font(.caption.weight(.bold))
+            .textCase(.uppercase)
+            .tracking(1.1)
+        Text(season.title)
+            .font(.caption.weight(.bold))
+            .textCase(.uppercase)
+            .tracking(1.1)
     }
 
     private var seasonalCardHeight: CGFloat {

@@ -23,3 +23,32 @@ extension LiturgicalSeason {
         }
     }
 }
+
+extension NaturalSeason {
+    var systemImage: String {
+        switch self {
+        case .spring: "leaf"
+        case .summer: "sun.max.fill"
+        case .autumn: "wind"
+        case .winter: "snowflake"
+        }
+    }
+
+    var heroTint: Color {
+        switch self {
+        case .spring: Color(red: 0.42, green: 0.73, blue: 0.46)
+        case .summer: Color(red: 0.94, green: 0.68, blue: 0.23)
+        case .autumn: Color(red: 0.76, green: 0.36, blue: 0.16)
+        case .winter: Color(red: 0.33, green: 0.61, blue: 0.74)
+        }
+    }
+
+    var backgroundColors: [Color] {
+        switch self {
+        case .spring: [Color(red: 0.90, green: 0.96, blue: 0.88), .closerCream]
+        case .summer: [Color(red: 1.00, green: 0.94, blue: 0.79), .closerCream]
+        case .autumn: [Color(red: 0.98, green: 0.90, blue: 0.80), .closerCream]
+        case .winter: [Color(red: 0.88, green: 0.94, blue: 0.96), .closerCream]
+        }
+    }
+}
