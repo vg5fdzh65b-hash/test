@@ -327,6 +327,10 @@ final class JourneyStore {
         return (["Closer Explore feedback · schema 1"] + topicLines).joined(separator: "\n")
     }
 
+    func clearTopicInteractions() {
+        topicInteractions = []
+    }
+
     func isPsalmSaved(_ psalm: DailyPsalm) -> Bool {
         savedPsalms.contains { $0.number == psalm.number }
     }

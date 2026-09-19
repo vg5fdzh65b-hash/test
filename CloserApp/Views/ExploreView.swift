@@ -3,6 +3,7 @@ import SwiftUI
 struct ExploreView: View {
     @Environment(JourneyStore.self) private var store
     @Environment(\.openURL) private var openURL
+    @State private var showingClearInteractionsConfirmation = false
 
     var body: some View {
         ScrollView {
@@ -27,6 +28,17 @@ struct ExploreView: View {
         }
         .background(Color.closerBackground.ignoresSafeArea())
         .navigationTitle("Entdecken")
+        .confirmationDialog(
+            "Lokale Explore-Signale löschen?",
+            isPresented: $showingClearInteractionsConfirmation,
+            titleVisibility: .visible
+        ) {
+            Button("Signale löschen", role: .destructive) {
+                store.clearTopicInteractions()
+            }
+        } message: {
+            Text("Ansichten, Linkaufrufe und Bewertungen werden nur von diesem Gerät entfernt. Reflexionen und Gebete sind nicht enthalten.")
+        }
     }
 
     private var header: some View {
@@ -248,6 +260,11 @@ struct ExploreView: View {
             }
             .buttonStyle(.bordered)
             .tint(Color.closerIndigo)
+
+            Button("Lokale Explore-Signale löschen", role: .destructive) {
+                showingClearInteractionsConfirmation = true
+            }
+            .buttonStyle(.bordered)
 
             Text("Die Zusammenfassung enthält nur Zähler für Ansichten, Linkaufrufe und Bewertungen – keine Reflexionen oder persönlichen Texte.")
                 .font(.caption2)
