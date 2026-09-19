@@ -1,16 +1,17 @@
 # Closer: first marketing week
 
-Use this as a small, honest launch routine after the 1.0.1 TestFlight build is
-available. It turns the existing 20-second teaser into useful conversations;
+Use this as a small, honest launch routine for the live App Store app. It turns
+the existing 20-second teaser into useful conversations;
 it is not a plan for mass-posting or buying attention.
 
 ## What the first App Store data says
 
-The 90-day dashboard currently shows 63 impressions, 9 product-page views and
-3 first-time downloads. The product-page conversion shown there is 7.32%.
-This is much too small a sample to call a winner, but it points to the first
-constraint: more of the right people need to discover the product page. Keep
-the store page stable for this first seven-day test.
+On 20 September 2026, the 90-day dashboard showed 135 impressions, 18
+product-page views, 4 first-time downloads and 1 redownload. The displayed
+conversion rate was 5.43%. This is still far too small a sample to call a
+winner, but it points to the first constraint: more of the right people need
+to discover the product page. Keep the store page stable for the next
+seven-day test.
 
 ## One promise, used everywhere
 
@@ -36,6 +37,42 @@ spiritual-outcome promises beyond this.
 Leave the remaining days empty for a relevant liturgical moment or an authentic
 reply. Do not attach the app to wars, personal crises, guilt, fear or current
 religious conflicts.
+
+## Next seven-day optimization cycle
+
+The first result is encouraging but too small for paid advertising. Spend EUR
+0 for this cycle. The goal is not virality: add enough qualified product-page
+visits to learn whether the current store page converts for a calm, seasonal
+message.
+
+| Day | Action | Why / measure |
+| --- | --- | --- |
+| 1 | Publish one new 15–20 second English Short: “What season is the Church in today?” Show the app's ordinary-time and autumn context, then the Psalm. | Differentiates Closer from generic quote apps; use `YouTubeShorts`. |
+| 2 | Publish the same clean master as an Instagram Reel, without a watermark. | Reuse one honest asset; use `InstagramReels`. |
+| 3 | Ask one church or small group for permission to share the existing QR card in its newsletter. Do not send it without permission. | High-trust placement; use `ChurchQR` if approved. |
+| 4 | Publish one German Short: “Ein Psalm für einen vollen Tag — ohne Streak.” | Tests German phrasing; use `TikTokOrganic`. |
+| 5 | Ask two small creators for product feedback, not a post or rating. | Learn friction before scaling outreach. |
+| 6 | Answer genuine public questions once, plainly and without copying promotional replies. | Trust and qualitative learning. |
+| 7 | Read App Store Connect: impressions, product-page views, first-time downloads, conversion, and campaign rows. | Keep the channel that creates the most qualified visits. |
+
+Use only one campaign link per placement. Apple normally withholds a campaign
+row until it has at least five first-time downloads, so log the post date and
+link even while the dashboard is blank.
+
+### Ready-to-record autumn Short
+
+**Opening text:** “What season is the Church in today?”
+
+**Sequence:** Show “Autumn · Ordinary Time” in Closer → today’s Psalm → one
+line of reflection → Watch screen → “One Psalm. One quiet moment. No streak to
+lose.”
+
+**Description:** “Closer follows the Christian year and the season around you:
+one Psalm, one reflection, one quiet moment with God. Free, private, no
+account, no ads. [Use the channel-specific App Store link.]”
+
+Avoid claims that an install heals anxiety, solves a conflict, changes spiritual
+standing, or replaces pastoral care.
 
 ## Ready-to-paste captions
 
