@@ -63,6 +63,11 @@ struct SettingsView: View {
                     Label("Support öffnen", systemImage: "questionmark.circle")
                 }
                 NavigationLink {
+                    ScriptureSourcesView()
+                } label: {
+                    Label("Bibelquellen", systemImage: "text.book.closed")
+                }
+                NavigationLink {
                     AccessibilityView()
                 } label: {
                     Label("Bedienungshilfen in Closer", systemImage: "accessibility")
