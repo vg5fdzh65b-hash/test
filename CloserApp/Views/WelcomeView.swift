@@ -15,7 +15,7 @@ struct WelcomeView: View {
             GeometryReader { proxy in
                 ScrollView {
                     VStack(spacing: 28) {
-                        Spacer(minLength: 32)
+                        Spacer(minLength: 24)
 
                         Image(systemName: "rays")
                             .font(.system(size: 54, weight: .light))
@@ -34,7 +34,28 @@ struct WelcomeView: View {
                                 .padding(.top, 8)
                         }
 
-                        Spacer(minLength: 32)
+                        VStack(alignment: .leading, spacing: 16) {
+                            promise(
+                                symbol: "text.book.closed",
+                                title: "Jeden Tag neu",
+                                detail: "Ein Psalm, ein Impuls und ein Gebet – passend zum Kirchenjahr."
+                            )
+                            promise(
+                                symbol: "wind",
+                                title: "Auch für volle Tage",
+                                detail: "Vorlesen lassen oder eine Minute Stille mit einem Atemgebet."
+                            )
+                            promise(
+                                symbol: "lock.shield",
+                                title: "Privat und ohne Druck",
+                                detail: "Kein Konto, keine Werbung, keine Serien, die verloren gehen."
+                            )
+                        }
+                        .padding(20)
+                        .background(Color.closerCard.opacity(0.7))
+                        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+
+                        Spacer(minLength: 24)
 
                         Button("Erste Journey beginnen") {
                             store.hasSeenWelcome = true
@@ -52,5 +73,24 @@ struct WelcomeView: View {
                 }
             }
         }
+    }
+
+    private func promise(symbol: String, title: LocalizedStringKey, detail: LocalizedStringKey) -> some View {
+        HStack(alignment: .top, spacing: 14) {
+            Image(systemName: symbol)
+                .font(.title3)
+                .foregroundStyle(Color.closerIndigo)
+                .frame(width: 28)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title)
+                    .font(.headline)
+                Text(detail)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 }

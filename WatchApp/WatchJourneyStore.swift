@@ -165,6 +165,7 @@ final class WatchJourneyStore: NSObject, WCSessionDelegate {
     }
 
     private func dayKey(for date: Date = .now) -> String {
-        date.formatted(.iso8601.year().month().day())
+        // Local calendar day, so "today" turns over at local midnight rather than UTC midnight.
+        date.formatted(Date.ISO8601FormatStyle(timeZone: .current).year().month().day())
     }
 }

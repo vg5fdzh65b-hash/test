@@ -25,7 +25,7 @@ final class PhoneWatchSyncService: NSObject, WCSessionDelegate {
         guard WCSession.isSupported() else { return }
         let season = LiturgicalSeason.current()
         let naturalSeason = NaturalSeason.current(hemisphere: store.hemisphere)
-        let journey = SampleJourney.journey(for: season)
+        let journey = SampleJourney.today
         let dailyPsalm = DailyPsalm.current(catholicMode: store.catholicMode)
         let scripture = journey.steps.first(where: { $0.kind == .scripture })
         let reflection = journey.steps.first(where: { $0.kind == .reflection })
@@ -49,7 +49,8 @@ final class PhoneWatchSyncService: NSObject, WCSessionDelegate {
             "prayer": prayer?.body ?? "",
             "action": action?.body ?? "",
             "completedToday": store.hasCompletedToday,
-            "completionDay": Date.now.formatted(.iso8601.year().month().day()),
+            // Local day, matching the Watch's day key; plain .iso8601 would use UTC.
+            "completionDay": Date.now.formatted(Date.ISO8601FormatStyle(timeZone: .current).year().month().day()),
             "recentMoments": store.completionCount(inLastDays: 7),
             "updatedAt": Date().timeIntervalSince1970
         ]

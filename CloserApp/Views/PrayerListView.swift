@@ -44,7 +44,7 @@ struct PrayerListView: View {
                     } actions: {
                         Button("Fokus hinzufügen") { showingAddPrayer = true }
                             .buttonStyle(.borderedProminent)
-                            .tint(.closerIndigo)
+                            .tint(.closerIndigoFill)
                     }
                 }
             } else {
@@ -170,7 +170,7 @@ struct PrayerListView: View {
             Button { store.togglePrayerArchive(intention.id) } label: {
                 Label(intention.isArchived ? "Zurückholen" : "Zurücklegen", systemImage: intention.isArchived ? "arrow.uturn.backward" : "archivebox")
             }
-            .tint(.closerIndigo)
+            .tint(.closerIndigoFill)
         }
     }
 }

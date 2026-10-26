@@ -238,7 +238,7 @@ struct ExploreView: View {
                 .padding(.vertical, 8)
         }
         .buttonStyle(.borderedProminent)
-        .tint(selected ? Color.closerIndigo : Color.secondary.opacity(0.35))
+        .tint(selected ? Color.closerIndigoFill : Color.secondary.opacity(0.35))
         .accessibilityValue(
             selected
                 ? AppText.localized("Ausgewählt")

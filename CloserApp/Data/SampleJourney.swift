@@ -3,8 +3,23 @@ import Foundation
 enum SampleJourney {
     static var today: Journey { journey(on: .now) }
 
-    static func journey(on date: Date, calendar: Calendar = .current) -> Journey {
-        journey(for: LiturgicalSeason.current(on: date, calendar: calendar), date: date)
+    /// Sundays, Holy Week and Pentecost keep the season's own journey. Every other day follows
+    /// the Psalm of the Day, so the daily ritual changes from one day to the next.
+    static func journey(on date: Date, calendar: Calendar = .liturgical) -> Journey {
+        let season = LiturgicalSeason.current(on: date, calendar: calendar)
+        if !usesSeasonalJourney(on: date, season: season, calendar: calendar),
+           let psalmJourney = PsalmJourneys.journey(
+               for: DailyPsalm.current(on: date, calendar: calendar),
+               date: date,
+               calendar: calendar
+           ) {
+            return psalmJourney
+        }
+        return journey(for: season, date: calendar.startOfDay(for: date))
+    }
+
+    static func usesSeasonalJourney(on date: Date, season: LiturgicalSeason, calendar: Calendar = .liturgical) -> Bool {
+        season == .holyWeek || season == .pentecost || calendar.component(.weekday, from: date) == 1
     }
 
     static func journey(for season: LiturgicalSeason, date: Date = .now) -> Journey {

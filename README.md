@@ -33,7 +33,7 @@ Closer ist ein nativer täglicher geistlicher Begleiter für iPhone, iPad und Ap
 
 ## Status
 
-Nativer SwiftUI-Prototyp mit Onboarding, sieben zum Kirchenjahr passenden Journey-Varianten, saisonalem Psalm des Tages, lokaler Psalm-Sammlung und Share-Sheet, deutscher und englischer Lokalisierung, lokaler Reflexion, textfreier Gebetsfokus-Liste, sanften Fortschritts-Insights, optionalem Catholic Mode, Rückblick, Datenlöschung und einer begleitenden watchOS-App. Die Watch zeigt den Tagesimpuls und Psalm, synchronisiert abgeschlossene Gebetsmomente; private Reflexionen und Gebetsfokusse verlassen das iPhone nicht.
+Version 1.1: werktags eine eigene Journey zum Psalm des Tages (34 Psalmen), Psalm-Widget für Home- und Sperrbildschirm, Vorlesen mit Gerätestimme, Stille mit Atemgebet, Wochenleiste, Tage-mit-Gott-Kalender, Siri-Kurzbefehle und vollständiger Dunkelmodus. Dazu Onboarding, sieben zum Kirchenjahr passende Journey-Varianten für Sonntage, saisonalem Psalm des Tages, lokaler Psalm-Sammlung und Share-Sheet, deutscher und englischer Lokalisierung, lokaler Reflexion, textfreier Gebetsfokus-Liste, sanften Fortschritts-Insights, optionalem Catholic Mode, Rückblick, Datenlöschung und einer begleitenden watchOS-App. Die Watch zeigt den Tagesimpuls und Psalm, synchronisiert abgeschlossene Gebetsmomente; private Reflexionen und Gebetsfokusse verlassen das iPhone nicht.
 
 ## Lokale Entwicklung
 
@@ -41,7 +41,9 @@ Nativer SwiftUI-Prototyp mit Onboarding, sieben zum Kirchenjahr passenden Journe
 2. Im Target `Closer` ein Apple Development Team und eine eigene Bundle-ID auswählen.
 3. Einen iPhone- oder iPad-Simulator auswählen und die App starten.
 
-Für die Watch-App das Scheme `Closer Watch App` und einen watchOS-Simulator auswählen. Das iPhone-Scheme bettet die Watch-App automatisch ein.
+Für die Watch-App das Scheme `Closer Watch App` und einen watchOS-Simulator auswählen. Das iPhone-Scheme bettet die Watch-App und die Widget-Erweiterung `CloserWidgets` automatisch ein.
+
+Wichtig: Liegt das Repository in einem iCloud-Drive-Ordner (z. B. `Documents`), kann `xcodebuild` beim Laden hängen bleiben. Dann das Projekt in einen lokalen Ordner spiegeln und dort bauen.
 
 Voraussetzung ist eine vollständige Xcode-Installation. Die alleinstehenden Apple Command Line Tools reichen für iOS-Simulator- und Archiv-Builds nicht aus.
 

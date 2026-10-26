@@ -125,7 +125,7 @@ final class JourneyStoreTests: XCTestCase {
         XCTAssertEqual(LiturgicalSeason.current(on: date(12, 25), calendar: calendar), .christmas)
     }
 
-    func testLiturgicalReadingCyclesChangeWithAdventAndCalendarYear() {
+    func testLiturgicalReadingCyclesChangeWithAdvent() {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(secondsFromGMT: 0)!
         func date(_ year: Int, _ month: Int, _ day: Int) -> Date {
@@ -138,7 +138,8 @@ final class JourneyStoreTests: XCTestCase {
         )
         XCTAssertEqual(
             LiturgicalReadingCycle.current(on: date(2026, 12, 1), calendar: calendar),
-            LiturgicalReadingCycle(sunday: .b, weekday: .two)
+            // Liturgical year 2027 begins on 29 November 2026: Sunday cycle B, weekday cycle I.
+            LiturgicalReadingCycle(sunday: .b, weekday: .one)
         )
         XCTAssertEqual(
             LiturgicalReadingCycle.current(on: date(2027, 1, 10), calendar: calendar),
@@ -157,6 +158,25 @@ final class JourneyStoreTests: XCTestCase {
         XCTAssertEqual(DailyPsalm.current(on: date(4, 5), calendar: calendar).number, 118)
         XCTAssertEqual(DailyPsalm.current(on: date(5, 24), calendar: calendar).number, 104)
         XCTAssertEqual(DailyPsalm.current(on: date(12, 25), calendar: calendar).number, 96)
+    }
+
+    func testAppReviewIsEligibleOnlyAfterPositiveRepeatedUse() {
+        let store = JourneyStore(defaults: makeDefaults())
+        let now = Date.now
+        store.completions = (0..<3).map { offset in
+            JourneyCompletion(
+                id: UUID(),
+                journeyID: "journey-\(offset)",
+                journeyTitle: "Journey",
+                completedAt: now.addingTimeInterval(TimeInterval(-offset * 86_400)),
+                reflection: "",
+                feedback: offset == 0 ? .helpful : nil
+            )
+        }
+
+        XCTAssertTrue(store.isEligibleForAppReview)
+        store.markAppReviewRequested()
+        XCTAssertFalse(store.isEligibleForAppReview)
     }
 
     func testDailyPsalmIsStableAndIncludesPublicDomainEdition() {

@@ -46,8 +46,27 @@ if [[ "$app_version" != "$watch_version" ]]; then
   exit 1
 fi
 
+widget_path="$app_path/PlugIns/CloserWidgets.appex"
+if [[ ! -d "$widget_path" ]]; then
+  print "Archive is missing the embedded widget extension: $widget_path" >&2
+  exit 1
+fi
+
+widget_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$widget_path/Info.plist")"
+widget_build="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$widget_path/Info.plist")"
+if [[ "$widget_version" != "$app_version" || "$widget_build" != "$app_build" ]]; then
+  print "Widget version/build ($widget_version, $widget_build) does not match iPhone $app_version ($app_build)." >&2
+  exit 1
+fi
+
+if [[ ! -d "$widget_path/de.lproj" || ! -d "$widget_path/en.lproj" ]]; then
+  print "Widget extension is missing its German or English strings." >&2
+  exit 1
+fi
+
 print "Signed archive verified."
 print "Embedded Watch app verified (version $watch_version, build $watch_build)."
+print "Embedded widget extension verified (version $widget_version, build $widget_build)."
 
 print "Validating and uploading archive to App Store Connect …"
 xcodebuild \

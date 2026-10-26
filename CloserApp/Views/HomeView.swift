@@ -1,54 +1,77 @@
 import SwiftUI
+import StoreKit
 
 struct HomeView: View {
     @Environment(JourneyStore.self) private var store
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-    private let season = LiturgicalSeason.current()
-    private var journey: Journey { SampleJourney.journey(for: season) }
+    @Environment(\.requestReview) private var requestReview
+    @State private var router = AppRouter.shared
+    @State private var reader = SpeechReader.shared
+    /// Captured when the journey opens, so a re-render after midnight never swaps it underneath the reader.
+    @State private var openJourney: Journey?
+    @State private var showingStillness = false
+    @State private var reviewDay: ReviewDay?
+    @State private var psalmScrollRequest = 0
+
+    private var season: LiturgicalSeason { LiturgicalSeason.current() }
+    private var journey: Journey { SampleJourney.today }
     private var dailyPsalm: DailyPsalm { DailyPsalm.current(catholicMode: store.catholicMode) }
     private var naturalSeason: NaturalSeason {
         NaturalSeason.current(hemisphere: store.hemisphere)
     }
 
     var body: some View {
+        TimelineView(.periodic(from: .now, by: 60)) { _ in
+            homeContent
+        }
+        .navigationDestination(item: $openJourney) { journey in
+            JourneyView(journey: journey)
+        }
+        .navigationDestination(item: $reviewDay) { day in
+            JourneyView(journey: SampleJourney.journey(on: day.date), isReview: true)
+        }
+        .fullScreenCover(isPresented: $showingStillness) {
+            StillnessView(season: season)
+        }
+        .onAppear(perform: handlePendingDestination)
+        .onChange(of: router.pendingDestination) { _, _ in handlePendingDestination() }
+    }
+
+    private var homeContent: some View {
+        ScrollViewReader { proxy in
         ScrollView {
-            VStack(alignment: .leading, spacing: 28) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(Date.now.formatted(.dateTime.weekday(.wide).day().month(.wide)))
-                        .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.closerIndigo)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.72)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Text(greeting)
-                        .font(.system(.largeTitle, design: .serif, weight: .semibold))
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.72)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-                .padding(.horizontal, dynamicTypeSize.isAccessibilitySize ? 12 : 0)
+            VStack(alignment: .leading, spacing: 24) {
+                header
 
                 if usesWideLayout {
-                    HStack(alignment: .top, spacing: 28) {
-                        seasonHero
-                        journeyCard
+                    HStack(alignment: .top, spacing: 24) {
+                        todayHero
+                        VStack(spacing: 24) {
+                            dailyPsalmCard
+                            stillnessCard
+                        }
                     }
-                    dailyPsalmCard
+                    feedbackCardIfNeeded
+                    weekStrip
                     journeyOverview
                 } else {
-                    seasonHero
+                    todayHero
+                    feedbackCardIfNeeded
                     dailyPsalmCard
-                    journeyCard
+                    weekStrip
+                    stillnessCard
                 }
-
             }
             .frame(maxWidth: 1100)
-            .padding(24)
+            .padding(.horizontal, dynamicTypeSize.isAccessibilitySize ? 16 : 20)
+            .padding(.top, 8)
             .padding(.bottom, 88)
             .frame(maxWidth: .infinity)
+        }
+        .onChange(of: psalmScrollRequest) { _, _ in
+            withAnimation { proxy.scrollTo(Self.psalmCardID, anchor: .top) }
+        }
         }
         .background {
             LinearGradient(
@@ -56,98 +79,182 @@ struct HomeView: View {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-            .opacity(0.7)
+            .ignoresSafeArea()
         }
         .navigationTitle("Heute")
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    private var seasonHero: some View {
-        ZStack(alignment: .bottomLeading) {
-            Image(season.imageName)
-                .resizable()
-                .scaledToFill()
-                .frame(height: seasonalCardHeight)
-                .frame(maxWidth: .infinity)
-                .clipped()
-                .colorMultiply(naturalSeason.heroTint)
+    // MARK: Header
 
-            LinearGradient(
-                colors: [naturalSeason.heroTint.opacity(0.26), .clear],
-                startPoint: .topLeading,
-                endPoint: .center
-            )
-
-            LinearGradient(
-                colors: [.clear, .black.opacity(0.72)],
-                startPoint: .center,
-                endPoint: .bottom
-            )
-
-            VStack(alignment: .leading, spacing: 5) {
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 8) { seasonLabels }
-                    VStack(alignment: .leading, spacing: 4) { seasonLabels }
-                }
-                Text(season.emotion)
-                    .font(.system(.title3, design: .serif, weight: .semibold))
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(Date.now.formatted(.dateTime.weekday(.wide).day().month(.wide)))
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color.closerIndigo)
+            Text(greeting)
+                .font(.system(.largeTitle, design: .serif, weight: .semibold))
+                .lineLimit(2)
+                .minimumScaleFactor(0.72)
+            if store.isWelcomeBack() {
+                Text("Schön, dass du wieder da bist. Es gibt nichts nachzuholen.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
             }
-            .foregroundStyle(.white)
-            .padding(20)
         }
-        .frame(height: seasonalCardHeight)
-        .frame(maxWidth: .infinity)
-        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(naturalSeason.title), \(season.title), \(season.emotion)")
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    // MARK: Today
+
+    private var todayHero: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 8) { seasonLabels }
+                VStack(alignment: .leading, spacing: 4) { seasonLabels }
+            }
+
+            Spacer(minLength: usesWideLayout ? 120 : 70)
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text(store.hasCompletedToday ? AppText.localized("Für heute bewahrt") : journey.title)
+                    .font(.system(.title, design: .serif, weight: .semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(store.hasCompletedToday ? AppText.localized("Dein Moment mit Gott ist sicher bewahrt.") : journey.subtitle)
+                    .font(.headline.weight(.regular))
+                    .foregroundStyle(.white.opacity(0.85))
+            }
+
+            stepDots
+
+            if store.hasCompletedToday {
+                Button {
+                    reviewDay = ReviewDay(date: .now)
+                } label: {
+                    Label(AppText.localized("Noch einmal lesen"), systemImage: "book")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(HeroButtonStyle(prominent: false))
+            } else {
+                Button {
+                    openJourney = SampleJourney.today
+                } label: {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 8) {
+                            heroStartTitle
+                            Text("·")
+                            heroMinutes
+                        }
+                        VStack(spacing: 2) {
+                            heroStartTitle
+                            heroMinutes
+                        }
+                    }
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(HeroButtonStyle(prominent: true))
+            }
+        }
+        .foregroundStyle(.white)
+        .padding(22)
+        .frame(maxWidth: .infinity, minHeight: usesWideLayout ? 460 : 380, alignment: .topLeading)
+        .background {
+            ZStack {
+                Image(season.imageName)
+                    .resizable()
+                    .scaledToFill()
+                    .colorMultiply(naturalSeason.heroTint)
+                LinearGradient(
+                    colors: [.black.opacity(0.35), .clear, .black.opacity(0.78)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            }
+            .accessibilityHidden(true)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .shadow(color: .black.opacity(0.12), radius: 18, y: 10)
+        .accessibilityElement(children: .contain)
+    }
+
+    private var heroStartTitle: some View {
+        Text(
+            store.activeStep(for: journey) > 0
+                ? AppText.localized("Journey fortsetzen")
+                : AppText.localized("Journey beginnen")
+        )
+    }
+
+    private var heroMinutes: some View {
+        Text(String(format: AppText.localized("%d Min."), journey.estimatedMinutes))
+            .fontWeight(.regular)
     }
 
     @ViewBuilder
     private var seasonLabels: some View {
-        Label(naturalSeason.title, systemImage: naturalSeason.systemImage)
-            .font(.caption.weight(.bold))
-            .textCase(.uppercase)
-            .tracking(1.1)
-        Text(season.title)
-            .font(.caption.weight(.bold))
-            .textCase(.uppercase)
-            .tracking(1.1)
+        Group {
+            Label(naturalSeason.title, systemImage: naturalSeason.systemImage)
+            Text(season.title)
+        }
+        .font(.caption.weight(.bold))
+        .textCase(.uppercase)
+        .tracking(1.1)
     }
 
-    private var seasonalCardHeight: CGFloat {
-        if dynamicTypeSize.isAccessibilitySize { return 300 }
-        return usesWideLayout ? 330 : 220
+    private var stepDots: some View {
+        let completed = store.hasCompletedToday ? journey.steps.count : store.activeStep(for: journey)
+        return HStack(spacing: 6) {
+            ForEach(Array(journey.steps.enumerated()), id: \.element.id) { index, _ in
+                Capsule()
+                    .fill(.white.opacity(index < completed ? 0.95 : 0.35))
+                    .frame(height: 4)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(
+            String(format: AppText.localized("%d von %d Schritten"), completed, journey.steps.count)
+        )
     }
 
-    private var usesWideLayout: Bool {
-        horizontalSizeClass == .regular && !dynamicTypeSize.isAccessibilitySize
+    @ViewBuilder
+    private var feedbackCardIfNeeded: some View {
+        if let completion = store.completions.first,
+           Calendar.current.isDateInToday(completion.completedAt),
+           completion.feedback == nil || completion.feedbackReason == nil {
+            feedbackPrompt(for: completion)
+                .padding(22)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Color.closerCard)
+                .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        }
     }
 
     private var journeyOverview: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: 14) {
             Text("Deine Journey heute")
-                .font(.system(.title2, design: .serif, weight: .semibold))
+                .font(.system(.title3, design: .serif, weight: .semibold))
 
-            LazyVGrid(
-                columns: Array(
-                    repeating: GridItem(.flexible(), spacing: 14),
-                    count: dynamicTypeSize.isAccessibilitySize ? 1 : 3
-                ),
-                spacing: 14
-            ) {
-                ForEach(journey.steps) { step in
-                    Label(step.kind.title, systemImage: step.kind.systemImage)
-                        .font(.headline)
-                        .foregroundStyle(season.accentColor)
-                        .frame(maxWidth: .infinity, minHeight: 54, alignment: .leading)
-                        .padding(.horizontal, 16)
-                        .background(season.accentColor.opacity(0.08))
-                        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 12) {
+                ForEach(Array(journey.steps.enumerated()), id: \.element.id) { index, step in
+                    VStack(alignment: .leading, spacing: 6) {
+                        Label(step.kind.title, systemImage: step.kind.systemImage)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(season.accentColor)
+                        Text(step.heading)
+                            .font(.system(.headline, design: .serif))
+                            .lineLimit(2)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 72, alignment: .topLeading)
+                    .padding(16)
+                    .background(Color.closerCard.opacity(index < store.activeStep(for: journey) ? 0.4 : 0.75))
+                    .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
             }
         }
-        .padding(.top, 6)
     }
+
+    // MARK: Psalm
 
     private var dailyPsalmCard: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -185,14 +292,20 @@ struct HomeView: View {
         }
         .padding(22)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(season.accentColor.opacity(0.09))
+        .background(Color.closerCard.opacity(0.75))
+        .background(season.accentColor.opacity(0.08))
         .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .stroke(season.accentColor.opacity(0.16), lineWidth: 1)
+                .stroke(season.accentColor.opacity(0.18), lineWidth: 1)
         }
         .accessibilityElement(children: .contain)
+        .id(Self.psalmCardID)
     }
+
+    private static let psalmCardID = "daily-psalm-card"
+
+    private var psalmReaderID: String { "psalm-\(dailyPsalm.number)" }
 
     @ViewBuilder
     private var dailyPsalmActions: some View {
@@ -202,70 +315,145 @@ struct HomeView: View {
             Label(
                 store.isPsalmSaved(dailyPsalm)
                     ? AppText.localized("Gemerkt")
-                    : AppText.localized("Psalm merken"),
+                    : AppText.localized("Merken"),
                 systemImage: store.isPsalmSaved(dailyPsalm) ? "heart.fill" : "heart"
             )
         }
         .buttonStyle(.bordered)
         .tint(season.accentColor)
+        .sensoryFeedback(.selection, trigger: store.isPsalmSaved(dailyPsalm))
 
-        ShareLink(item: "\(dailyPsalm.text)\n\n\(dailyPsalm.citation)\n\nCloser – A Daily Journey with God") {
-            Label(AppText.localized("Psalm teilen"), systemImage: "square.and.arrow.up")
+        Button {
+            reader.toggle(
+                id: psalmReaderID,
+                text: "\(dailyPsalm.text)\n\(dailyPsalm.citation)",
+                pace: store.readingPace
+            )
+        } label: {
+            Label(
+                reader.isSpeaking(psalmReaderID) ? AppText.localized("Stopp") : AppText.localized("Anhören"),
+                systemImage: reader.isSpeaking(psalmReaderID) ? "stop.fill" : "speaker.wave.2"
+            )
+        }
+        .buttonStyle(.bordered)
+        .tint(season.accentColor)
+
+        Menu {
+            ShareLink(
+                item: PsalmShareImage(
+                    text: dailyPsalm.text,
+                    citation: dailyPsalm.citation,
+                    theme: dailyPsalm.theme,
+                    season: season,
+                    naturalSeason: naturalSeason
+                ),
+                preview: SharePreview(dailyPsalm.citation, image: Image(systemName: "text.book.closed.fill"))
+            ) {
+                Label(AppText.localized("Als Bild teilen"), systemImage: "photo")
+            }
+            ShareLink(item: "\(dailyPsalm.text)\n\n\(dailyPsalm.citation)\n\nCloser – A Daily Journey with God") {
+                Label(AppText.localized("Als Text teilen"), systemImage: "text.quote")
+            }
+        } label: {
+            Label(AppText.localized("Teilen"), systemImage: "square.and.arrow.up")
         }
         .buttonStyle(.bordered)
         .tint(season.accentColor)
     }
 
-    private var journeyCard: some View {
-        VStack(alignment: .leading, spacing: 22) {
-            Image(systemName: store.hasCompletedToday ? "checkmark.circle.fill" : "sun.horizon.fill")
-                .font(.system(size: 38, weight: .light))
-                .foregroundStyle(Color.closerIndigo)
-                .accessibilityHidden(true)
+    // MARK: Week
 
-            VStack(alignment: .leading, spacing: 8) {
-                Text(store.hasCompletedToday ? AppText.localized("Journey abgeschlossen") : journey.title)
-                    .font(.system(.title, design: .serif, weight: .semibold))
-                Text(store.hasCompletedToday ? AppText.localized("Dein Moment mit Gott ist sicher bewahrt.") : journey.subtitle)
-                    .font(.title3)
+    private var weekStrip: some View {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: .now)
+        let days = (0..<7).reversed().compactMap { calendar.date(byAdding: .day, value: -$0, to: today) }
+        let momentDays = store.daysWithMoments(calendar: calendar)
+
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Diese Woche")
+                    .font(.system(.title3, design: .serif, weight: .semibold))
+                Spacer()
+                Text("Frühere Tage nachlesen")
+                    .font(.caption)
                     .foregroundStyle(.secondary)
             }
 
-            Label(
-                String(
-                    format: AppText.localized("Etwa %d Minuten"),
-                    journey.estimatedMinutes
-                ),
-                systemImage: "clock"
-            )
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.secondary)
-
-            if !store.hasCompletedToday {
-                NavigationLink {
-                    JourneyView(journey: journey)
-                } label: {
-                    Text(
-                        store.activeStep > 0
-                            ? AppText.localized("Journey fortsetzen")
-                            : AppText.localized("Journey beginnen")
-                    )
-                        .frame(maxWidth: .infinity)
+            HStack(spacing: 8) {
+                ForEach(days, id: \.self) { day in
+                    let isToday = calendar.isDate(day, inSameDayAs: today)
+                    Button {
+                        if isToday, !store.hasCompletedToday {
+                            openJourney = SampleJourney.today
+                        } else {
+                            reviewDay = ReviewDay(date: day)
+                        }
+                    } label: {
+                        VStack(spacing: 6) {
+                            Text(day.formatted(.dateTime.weekday(.narrow)))
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                            Text(day.formatted(.dateTime.day()))
+                                .font(.callout.weight(isToday ? .bold : .medium))
+                            Circle()
+                                .fill(momentDays.contains(day) ? season.accentColor : .clear)
+                                .frame(width: 6, height: 6)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 64)
+                        .background(isToday ? season.accentColor.opacity(0.16) : Color.closerCard.opacity(0.6))
+                        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(dayAccessibilityLabel(day, isToday: isToday, hasMoment: momentDays.contains(day)))
+                    .accessibilityHint(AppText.localized("Öffnet die Journey dieses Tages"))
                 }
-                .buttonStyle(PrimaryButtonStyle())
-            } else if let completion = store.completions.first,
-                      Calendar.current.isDateInToday(completion.completedAt),
-                      completion.feedback == nil || completion.feedbackReason == nil {
-                feedbackPrompt(for: completion)
             }
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         }
-        .padding(28)
-        .frame(minHeight: usesWideLayout ? seasonalCardHeight : 0, alignment: .top)
-        .frame(maxWidth: .infinity)
-        .background(.background)
-        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-        .shadow(color: .black.opacity(0.07), radius: 20, y: 10)
     }
+
+    private func dayAccessibilityLabel(_ day: Date, isToday: Bool, hasMoment: Bool) -> String {
+        var parts = [day.formatted(.dateTime.weekday(.wide).day().month(.wide))]
+        if isToday { parts.append(AppText.localized("Heute")) }
+        if hasMoment { parts.append(AppText.localized("Moment bewahrt")) }
+        return parts.joined(separator: ", ")
+    }
+
+    // MARK: Stillness
+
+    private var stillnessCard: some View {
+        Button {
+            showingStillness = true
+        } label: {
+            HStack(spacing: 16) {
+                Image(systemName: "wind")
+                    .font(.title2)
+                    .foregroundStyle(Color.closerIndigo)
+                    .frame(width: 48, height: 48)
+                    .background(Color.closerLavender.opacity(0.7))
+                    .clipShape(Circle())
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Eine Minute Stille")
+                        .font(.headline)
+                    Text("Atemgebet, wenn wenig Zeit ist")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right")
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+            .padding(18)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.closerCard.opacity(0.85))
+            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: Feedback
 
     private func feedbackPrompt(for completion: JourneyCompletion) -> some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -308,11 +496,12 @@ struct HomeView: View {
     private func feedbackButtons(for completion: JourneyCompletion) -> some View {
         Button {
             store.setFeedback(.helpful, for: completion.id)
+            requestAppReviewIfEligible()
         } label: {
             Label("Hilfreich", systemImage: "hand.thumbsup")
         }
         .buttonStyle(.borderedProminent)
-        .tint(season.accentColor)
+        .tint(season.fillColor)
 
         Button {
             store.setFeedback(.notHelpful, for: completion.id)
@@ -322,10 +511,71 @@ struct HomeView: View {
         .buttonStyle(.bordered)
     }
 
+    private func requestAppReviewIfEligible() {
+        guard store.isEligibleForAppReview else { return }
+        store.markAppReviewRequested()
+        requestReview()
+    }
+
+    // MARK: Helpers
+
+    /// Siri, Shortcuts and widget links first close whatever is open, then show the requested moment.
+    private func handlePendingDestination() {
+        guard let destination = router.pendingDestination else { return }
+        router.pendingDestination = nil
+
+        let wasCovered = showingStillness
+        showingStillness = false
+        openJourney = nil
+        reviewDay = nil
+
+        Task { @MainActor in
+            // Let a dismissing cover or pop finish before presenting something new.
+            if wasCovered { try? await Task.sleep(for: .milliseconds(450)) }
+            switch destination {
+            case .journey:
+                if store.hasCompletedToday {
+                    reviewDay = ReviewDay(date: .now)
+                } else {
+                    openJourney = SampleJourney.today
+                }
+            case .stillness:
+                showingStillness = true
+            case .psalm:
+                psalmScrollRequest += 1
+            }
+        }
+    }
+
+    private var usesWideLayout: Bool {
+        horizontalSizeClass == .regular && !dynamicTypeSize.isAccessibilitySize
+    }
+
     private var greeting: String {
         let hour = Calendar.current.component(.hour, from: .now)
         if hour < 11 { return AppText.localized("Guten Morgen") }
         if hour < 18 { return AppText.localized("Schön, dass du da bist") }
         return AppText.localized("Komm zur Ruhe")
+    }
+}
+
+struct ReviewDay: Identifiable, Hashable {
+    let date: Date
+    var id: Date { date }
+}
+
+private struct HeroButtonStyle: ButtonStyle {
+    let prominent: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.headline)
+            .foregroundStyle(prominent ? Color(red: 0.16, green: 0.14, blue: 0.30) : .white)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 15)
+            .background(
+                prominent ? AnyShapeStyle(.white.opacity(configuration.isPressed ? 0.82 : 0.96)) : AnyShapeStyle(.white.opacity(0.18)),
+                in: RoundedRectangle(cornerRadius: 16, style: .continuous)
+            )
     }
 }

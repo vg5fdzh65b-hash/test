@@ -17,6 +17,9 @@ final class JourneyStore {
         static let topicInteractions = "topicInteractions"
         static let savedPsalms = "savedPsalms"
         static let prayerIntentions = "prayerIntentions"
+        static let hasRequestedAppReview = "hasRequestedAppReview"
+        static let activeJourneyKey = "activeJourneyKey"
+        static let readingPace = "readingPace"
     }
 
     private let defaults: UserDefaults
@@ -61,6 +64,17 @@ final class JourneyStore {
     }
     var prayerIntentions: [PrayerIntention] = [] {
         didSet { savePrayerIntentions() }
+    }
+    var hasRequestedAppReview: Bool = false {
+        didSet { defaults.set(hasRequestedAppReview, forKey: Keys.hasRequestedAppReview) }
+    }
+    /// Identifies which day's journey `activeStep` belongs to, so yesterday's progress
+    /// never carries over into a different journey today.
+    var activeJourneyKey: String = "" {
+        didSet { defaults.set(activeJourneyKey, forKey: Keys.activeJourneyKey) }
+    }
+    var readingPace: ReadingPace = .calm {
+        didSet { defaults.set(readingPace.rawValue, forKey: Keys.readingPace) }
     }
 
     init(defaults: UserDefaults = .standard) {
@@ -153,7 +167,15 @@ final class JourneyStore {
             return
         }
         if ProcessInfo.processInfo.arguments.contains("-closerScreenshotMode") {
-            activeStep = 0
+            let arguments = ProcessInfo.processInfo.arguments
+            if let flag = arguments.firstIndex(of: "-closerJourneyStep"),
+               arguments.indices.contains(flag + 1),
+               let step = Int(arguments[flag + 1]) {
+                activeStep = step
+                activeJourneyKey = Self.progressKey(for: SampleJourney.today)
+            } else {
+                activeStep = 0
+            }
             reflection = ""
             hasSeenWelcome = true
             hemisphere = .northern
@@ -175,6 +197,9 @@ final class JourneyStore {
         reminderHour = defaults.object(forKey: Keys.reminderHour) == nil ? 8 : defaults.integer(forKey: Keys.reminderHour)
         reminderMinute = defaults.integer(forKey: Keys.reminderMinute)
         catholicMode = defaults.bool(forKey: Keys.catholicMode)
+        hasRequestedAppReview = defaults.bool(forKey: Keys.hasRequestedAppReview)
+        activeJourneyKey = defaults.string(forKey: Keys.activeJourneyKey) ?? ""
+        readingPace = ReadingPace(rawValue: defaults.string(forKey: Keys.readingPace) ?? "") ?? .calm
 
         if let data = defaults.data(forKey: Keys.topicInteractions),
            let decoded = try? JSONDecoder().decode([TopicInteraction].self, from: data) {
@@ -219,6 +244,15 @@ final class JourneyStore {
         completions.filter { $0.feedback == .notHelpful }.count
     }
 
+    /// A review request is reserved for a real, positive experience and shown at most once.
+    var isEligibleForAppReview: Bool {
+        !hasRequestedAppReview && completions.count >= 3 && helpfulCount >= 1
+    }
+
+    func markAppReviewRequested() {
+        hasRequestedAppReview = true
+    }
+
     func feedbackCount(for reason: JourneyFeedbackReason, outcome: JourneyFeedback) -> Int {
         completions.filter { $0.feedbackReason == reason && $0.feedback == outcome }.count
     }
@@ -236,18 +270,71 @@ final class JourneyStore {
         return completions.filter { $0.completedAt >= startOfWindow && $0.completedAt < endOfToday }.count
     }
 
-    func complete(_ journey: Journey) {
-        if !hasCompletedToday {
-            completions.insert(
+    /// The progress key combines journey and calendar day because Psalm journeys return
+    /// after a full rotation and must then start fresh.
+    static func progressKey(for journey: Journey, calendar: Calendar = .liturgical) -> String {
+        let day = calendar.dateComponents([.year, .month, .day], from: journey.date)
+        return "\(journey.id)@\(day.year ?? 0)-\(day.month ?? 0)-\(day.day ?? 0)"
+    }
+
+    func activeStep(for journey: Journey) -> Int {
+        activeJourneyKey == Self.progressKey(for: journey) ? activeStep : 0
+    }
+
+    func prepareProgress(for journey: Journey) {
+        let key = Self.progressKey(for: journey)
+        guard activeJourneyKey != key else { return }
+        activeJourneyKey = key
+        activeStep = 0
+    }
+
+    /// Moves within a journey. Re-binds progress first, so a key that changed while the
+    /// journey was open (for example after a time-zone change) can never freeze the steps.
+    func setActiveStep(_ step: Int, for journey: Journey) {
+        prepareProgress(for: journey)
+        activeStep = step
+    }
+
+    /// Calendar days with at least one completed moment. Gaps are never stored or shown as failure.
+    func daysWithMoments(calendar: Calendar = .current) -> Set<Date> {
+        Set(completions.map { calendar.startOfDay(for: $0.completedAt) })
+    }
+
+    /// Whole days since the latest moment, used only for a warm welcome after a pause.
+    func daysSinceLastMoment(now: Date = .now, calendar: Calendar = .current) -> Int? {
+        guard let latest = completions.map(\.completedAt).max() else { return nil }
+        return calendar.dateComponents(
+            [.day],
+            from: calendar.startOfDay(for: latest),
+            to: calendar.startOfDay(for: now)
+        ).day
+    }
+
+    func isWelcomeBack(now: Date = .now, calendar: Calendar = .current) -> Bool {
+        guard !hasCompletedToday, let days = daysSinceLastMoment(now: now, calendar: calendar) else {
+            return false
+        }
+        return days >= 3
+    }
+
+    /// Records the moment for the day the journey belongs to. A journey opened before midnight
+    /// and finished after it counts for its own day and leaves the new day's journey open.
+    func complete(_ journey: Journey, now: Date = .now, calendar: Calendar = .current) {
+        let journeyDay = calendar.startOfDay(for: journey.date)
+        let completedAt = journeyDay < calendar.startOfDay(for: now)
+            ? calendar.date(byAdding: DateComponents(day: 1, second: -1), to: journeyDay) ?? now
+            : now
+
+        if !completions.contains(where: { calendar.isDate($0.completedAt, inSameDayAs: completedAt) }) {
+            insertCompletion(
                 JourneyCompletion(
                     id: UUID(),
                     journeyID: journey.id,
                     journeyTitle: journey.title,
-                    completedAt: .now,
+                    completedAt: completedAt,
                     reflection: reflection.trimmingCharacters(in: .whitespacesAndNewlines),
                     feedback: nil
-                ),
-                at: 0
+                )
             )
         }
         activeStep = 0
@@ -258,7 +345,7 @@ final class JourneyStore {
         guard !completions.contains(where: { Calendar.current.isDate($0.completedAt, inSameDayAs: now) }) else {
             return
         }
-        completions.insert(
+        insertCompletion(
             JourneyCompletion(
                 id: UUID(),
                 journeyID: journeyID,
@@ -266,10 +353,18 @@ final class JourneyStore {
                 completedAt: now,
                 reflection: "",
                 feedback: nil
-            ),
-            at: 0
+            )
         )
-        activeStep = 0
+        // A moment queued on the Watch yesterday must not reset today's progress on the phone.
+        if Calendar.current.isDateInToday(now) {
+            activeStep = 0
+        }
+    }
+
+    /// Keeps `completions` newest first, which Home and Reflect rely on.
+    private func insertCompletion(_ completion: JourneyCompletion) {
+        let index = completions.firstIndex { $0.completedAt < completion.completedAt } ?? completions.endIndex
+        completions.insert(completion, at: index)
     }
 
     func setFeedback(_ feedback: JourneyFeedback, for completionID: UUID) {
@@ -418,6 +513,9 @@ final class JourneyStore {
         topicInteractions = []
         savedPsalms = []
         prayerIntentions = []
+        hasRequestedAppReview = false
+        activeJourneyKey = ""
+        readingPace = .calm
     }
 
     private func saveCompletions() {

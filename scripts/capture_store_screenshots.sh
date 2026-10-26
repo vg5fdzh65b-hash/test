@@ -44,6 +44,8 @@ capture() {
   local locale="$2"
   local language="$3"
   local filename="$4"
+  local appearance="$5"
+  shift 5
   local udid
   local png_path
   local jpg_path
@@ -59,10 +61,11 @@ capture() {
     --batteryLevel 100 \
     --wifiBars 3 \
     --cellularBars 4
+  xcrun simctl ui "$udid" appearance "$appearance"
   xcrun simctl uninstall "$udid" "$bundle_id" 2>/dev/null || true
   xcrun simctl install "$udid" "$app_path"
   xcrun simctl launch "$udid" "$bundle_id" \
-    -closerScreenshotMode \
+    "$@" \
     -AppleLanguages "($language)" \
     -AppleLocale "$locale" >/dev/null
   # A freshly installed simulator app can need several seconds before its first
@@ -74,9 +77,21 @@ capture() {
   xcrun simctl terminate "$udid" "$bundle_id" >/dev/null
 }
 
-capture "iPhone 17 Pro Max" "de_DE" "de" "de-DE/iphone-home.png"
-capture "iPhone 17 Pro Max" "en_US" "en" "en-US/iphone-home.png"
-capture "iPad Pro 13-inch (M5)" "de_DE" "de" "de-DE/ipad-home.png"
-capture "iPad Pro 13-inch (M5)" "en_US" "en" "en-US/ipad-home.png"
+for device in "iPhone 17 Pro Max:iphone" "iPad Pro 13-inch (M5):ipad"; do
+  device_name="${device%%:*}"
+  prefix="${device##*:}"
+  for language_pair in "de_DE:de:de-DE" "en_US:en:en-US"; do
+    locale="${language_pair%%:*}"
+    rest="${language_pair#*:}"
+    language="${rest%%:*}"
+    folder="${rest#*:}"
+    capture "$device_name" "$locale" "$language" "$folder/$prefix-home.png" light -closerScreenshotMode
+    capture "$device_name" "$locale" "$language" "$folder/$prefix-02-journey.png" light -closerScreenshotMode -closerJourneyMode -closerJourneyStep 1
+    capture "$device_name" "$locale" "$language" "$folder/$prefix-03-stillness.png" light -closerScreenshotMode -closerStillnessMode -closerStillnessRunning
+    capture "$device_name" "$locale" "$language" "$folder/$prefix-04-night.png" dark -closerScreenshotMode
+    capture "$device_name" "$locale" "$language" "$folder/$prefix-05-reflect.png" light -closerInsightsMode
+    xcrun simctl ui "$(device_id "$device_name")" appearance light
+  done
+done
 
 echo "Store screenshots written to $output_dir"

@@ -1,5 +1,16 @@
 import Foundation
 
+extension Calendar {
+    /// Church-year dates are Gregorian even when the device uses a Buddhist or Japanese calendar.
+    /// The time zone still follows the device so days turn over at local midnight.
+    nonisolated static var liturgical: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = .current
+        calendar.locale = .current
+        return calendar
+    }
+}
+
 enum LiturgicalSeason: String, Codable, CaseIterable {
     case advent
     case christmas
@@ -33,7 +44,7 @@ enum LiturgicalSeason: String, Codable, CaseIterable {
         }
     }
 
-    static func current(on date: Date = .now, calendar: Calendar = .current) -> Self {
+    static func current(on date: Date = .now, calendar: Calendar = .liturgical) -> Self {
         let day = calendar.startOfDay(for: date)
         let year = calendar.component(.year, from: day)
         let easter = easterSunday(year: year, calendar: calendar)

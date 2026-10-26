@@ -39,6 +39,20 @@ Thank you for reviewing Closer. Please find the requested information below.
 
 We have also copied these details into the App Review Information notes for future submissions. Please let us know if any further information is required.
 
+## App Review Notes – Version 1.1.0 (English)
+
+Version 1.1 adds features that all run on the device. No account, network service, purchase, or data collection was added.
+
+- Daily journeys: on weekdays the six-step journey follows the Psalm of the Day; Sundays, Holy Week and Pentecost keep the seasonal journey.
+- Home Screen and Lock Screen widget “Psalm of the Day” (WidgetKit extension `de.matthiasdirks.closer.widgets`). It computes the Psalm from the date only and reads no user data.
+- Read aloud: the speaker button in a journey step and “Listen” on the Psalm card use Apple’s on-device AVSpeechSynthesizer.
+- Stillness: Today › “A minute of stillness” opens an optional 1/3/5-minute breath prayer with gentle haptics. Nothing is recorded.
+- “This week” lets people reread the last seven days; past days cannot be completed retroactively.
+- App Shortcuts: “Psalm of the day in Closer”, “Start my journey in Closer”, “A minute of stillness with Closer”.
+- Share as image renders the Psalm card locally and opens the system share sheet.
+
+App Privacy answers are unchanged: no data is collected.
+
 ## App Review Notes (English)
 
 Closer is a bilingual Christian daily reflection app for iPhone and iPad. No account, sign-in, subscription, purchase, or network connection is required.

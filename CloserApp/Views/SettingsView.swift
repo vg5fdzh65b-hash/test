@@ -28,6 +28,23 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
             }
 
+            Section("Vorlesen") {
+                Picker("Tempo", selection: $store.readingPace) {
+                    ForEach(ReadingPace.allCases) { pace in
+                        Text(pace.title).tag(pace)
+                    }
+                }
+                Text("Closer nutzt die Stimme deines Geräts. Eine natürlichere Stimme kannst du unter Einstellungen > Bedienungshilfen > Gesprochene Inhalte > Stimmen laden.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section("Widget & Siri") {
+                Label("Halte den Home- oder Sperrbildschirm gedrückt, tippe auf Bearbeiten und füge das Closer-Widget „Psalm des Tages“ hinzu.", systemImage: "square.grid.2x2")
+                Label("Sag zum Beispiel: „Psalm des Tages in Closer“ oder „Eine Minute Stille mit Closer“.", systemImage: "mic")
+            }
+            .font(.subheadline)
+
             Section("Jahreszeiten") {
                 Picker("Halbkugel", selection: $store.hemisphere) {
                     ForEach(Hemisphere.allCases, id: \.self) { hemisphere in

@@ -29,6 +29,15 @@ struct HistoryView: View {
                 .listRowBackground(Color.clear)
             }
 
+            Section {
+                MomentsCalendar(days: store.daysWithMoments())
+                    .padding(.vertical, 6)
+            } header: {
+                Text("Tage mit Gott")
+            } footer: {
+                Text("Jeder Punkt ist ein bewahrter Moment. Lücken zählen nicht – es gibt nichts nachzuholen.")
+            }
+
             if !reasonsWithFeedback.isEmpty {
                 Section("Was wirkt?") {
                     ForEach(reasonsWithFeedback) { reason in
@@ -266,5 +275,55 @@ struct HistoryView: View {
         .background(Color.closerIndigo.opacity(0.08))
         .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// The last twelve weeks as soft dots. Empty days stay quiet instead of looking like failures.
+private struct MomentsCalendar: View {
+    let days: Set<Date>
+    private let weeks = 12
+
+    var body: some View {
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: .now)
+        let weekStart = calendar.dateInterval(of: .weekOfYear, for: today)?.start ?? today
+        let firstDay = calendar.date(byAdding: .weekOfYear, value: -(weeks - 1), to: weekStart) ?? today
+        let columns = (0..<weeks).map { week in
+            (0..<7).compactMap { offset in
+                calendar.date(byAdding: .day, value: week * 7 + offset, to: firstDay)
+            }
+        }
+        let visibleCount = days.filter { $0 >= firstDay && $0 <= today }.count
+
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 5) {
+                ForEach(columns.indices, id: \.self) { index in
+                    VStack(spacing: 5) {
+                        ForEach(columns[index], id: \.self) { day in
+                            Circle()
+                                .fill(fill(for: day, today: today))
+                                .overlay {
+                                    if calendar.isDate(day, inSameDayAs: today) {
+                                        Circle().stroke(Color.closerIndigo, lineWidth: 1.5)
+                                    }
+                                }
+                                .aspectRatio(1, contentMode: .fit)
+                        }
+                    }
+                }
+            }
+            .frame(maxWidth: 340)
+            .accessibilityHidden(true)
+
+            Text(String.localizedStringWithFormat(AppText.localized("%d Tage mit einem Moment in den letzten 12 Wochen"), visibleCount))
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func fill(for day: Date, today: Date) -> Color {
+        if day > today { return .clear }
+        return days.contains(day) ? Color.closerIndigo : Color.closerIndigo.opacity(0.08)
     }
 }
